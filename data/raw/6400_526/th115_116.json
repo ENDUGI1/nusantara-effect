@@ -1,0 +1,116 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-07-03 03:34:03",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 526,
+      "label": "[Seri 2010] PDRB Perkapita Atas Dasar Harga Konstan Menurut Kabupaten/Kota",
+      "unit": "Juta Rupiah",
+      "subj": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+      "def": "",
+      "decimal": 2,
+      "note": "Sumber: Badan Pusat Statistik"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kabupaten/Kota",
+  "vervar": [
+    {
+      "val": 6401,
+      "label": "Paser"
+    },
+    {
+      "val": 6402,
+      "label": "Kutai Barat"
+    },
+    {
+      "val": 6403,
+      "label": "Kutai Kartanegara"
+    },
+    {
+      "val": 6404,
+      "label": "Kutai Timur"
+    },
+    {
+      "val": 6405,
+      "label": "Berau"
+    },
+    {
+      "val": 6409,
+      "label": "Penajam Paser Utara"
+    },
+    {
+      "val": 6411,
+      "label": "Mahakam Ulu"
+    },
+    {
+      "val": 6471,
+      "label": "Balikpapan"
+    },
+    {
+      "val": 6472,
+      "label": "Samarinda"
+    },
+    {
+      "val": 6474,
+      "label": "Bontang"
+    },
+    {
+      "val": 6499,
+      "label": "Kalimantan Timur"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 115,
+      "label": "2015"
+    },
+    {
+      "val": 116,
+      "label": "2016"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "640152601150": 131.42,
+    "640152601160": 122.1,
+    "640252601150": 127.7,
+    "640252601160": 126.23,
+    "640352601150": 166.33,
+    "640352601160": 159.23,
+    "640452601150": 264.56,
+    "640452601160": 251.12,
+    "640552601150": 124,
+    "640552601160": 118.52,
+    "640952601150": 41.38,
+    "640952601160": 40.72,
+    "641152601150": 56.75,
+    "641152601160": 58.42,
+    "647152601150": 113.37,
+    "647152601160": 116.97,
+    "647252601150": 48.64,
+    "647252601160": 47.98,
+    "647452601150": 265.95,
+    "647452601160": 256.7,
+    "649952601150": 128.6,
+    "649952601160": 125.39
+  },
+  "related": []
+}

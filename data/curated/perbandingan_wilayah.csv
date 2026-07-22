@@ -1,0 +1,495 @@
+layer,domain,wilayah_id,wilayah,sektor_id,sektor,var_id,indikator,satuan,tahun,periode,nilai,fokus
+A,6400,6403,Kutai Kartanegara,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,128798.43,ya
+A,6400,6403,Kutai Kartanegara,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,135406.05,ya
+A,6400,6403,Kutai Kartanegara,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,143008.83,ya
+A,6400,6403,Kutai Kartanegara,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2025,Tahunan,147909.34,ya
+A,6400,6409,Penajam Paser Utara,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,7433.57,ya
+A,6400,6409,Penajam Paser Utara,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,9619.37,ya
+A,6400,6409,Penajam Paser Utara,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,12570.74,ya
+A,6400,6409,Penajam Paser Utara,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2025,Tahunan,13390.71,ya
+A,6400,6471,Balikpapan,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,91142.16,ya
+A,6400,6471,Balikpapan,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,97060.15,ya
+A,6400,6471,Balikpapan,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,100191.74,ya
+A,6400,6471,Balikpapan,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2025,Tahunan,110447.41,ya
+A,6400,6472,Samarinda,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,49349.59,ya
+A,6400,6472,Samarinda,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,53604.33,ya
+A,6400,6472,Samarinda,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,58247.55,ya
+A,6400,6472,Samarinda,,,1018,PDRB ADHK triwulanan menurut kab/kota (Miliar Rp),Miliar Rupiah,2025,Tahunan,61870.65,ya
+A,6400,6403,Kutai Kartanegara,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2023,Tahunan,5.13,ya
+A,6400,6403,Kutai Kartanegara,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2024,Tahunan,5.61,ya
+A,6400,6403,Kutai Kartanegara,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2025,Tahunan,3.43,ya
+A,6400,6409,Penajam Paser Utara,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2023,Tahunan,29.4,ya
+A,6400,6409,Penajam Paser Utara,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2024,Tahunan,30.68,ya
+A,6400,6409,Penajam Paser Utara,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2025,Tahunan,6.52,ya
+A,6400,6471,Balikpapan,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2023,Tahunan,6.49,ya
+A,6400,6471,Balikpapan,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2024,Tahunan,3.23,ya
+A,6400,6471,Balikpapan,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2025,Tahunan,10.24,ya
+A,6400,6472,Samarinda,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2023,Tahunan,8.62,ya
+A,6400,6472,Samarinda,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2024,Tahunan,8.66,ya
+A,6400,6472,Samarinda,,,1022,Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen),Persen,2025,Tahunan,6.22,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2015,Tahunan,389195,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2016,Tahunan,424717,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2017,Tahunan,450581,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2018,Tahunan,485435,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2019,Tahunan,503968,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2020,Tahunan,548423,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2021,Tahunan,569640,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2022,Tahunan,605321,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2023,Tahunan,644570,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2024,Tahunan,682490,ya
+A,6400,6403,Kutai Kartanegara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2025,Tahunan,705397,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2015,Tahunan,360245,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2016,Tahunan,391083,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2017,Tahunan,426111,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2018,Tahunan,447539,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2019,Tahunan,466918,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2020,Tahunan,499807,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2021,Tahunan,513666,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2022,Tahunan,538022,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2023,Tahunan,583239,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2024,Tahunan,617673,ya
+A,6400,6409,Penajam Paser Utara,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2025,Tahunan,633181,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2015,Tahunan,485665,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2016,Tahunan,498721,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2017,Tahunan,530710,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2018,Tahunan,545971,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2019,Tahunan,572108,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2020,Tahunan,613622,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2021,Tahunan,657521,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2022,Tahunan,680499,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2023,Tahunan,743084,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2024,Tahunan,782248,ya
+A,6400,6471,Balikpapan,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2025,Tahunan,836374,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2015,Tahunan,533401,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2016,Tahunan,566392,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2017,Tahunan,594645,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2018,Tahunan,616365,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2019,Tahunan,658307,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2020,Tahunan,719710,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2021,Tahunan,750055,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2022,Tahunan,784198,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2023,Tahunan,850842,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2024,Tahunan,877945,ya
+A,6400,6472,Samarinda,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2025,Tahunan,909746,ya
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2015,Tahunan,473710,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2016,Tahunan,511205,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2017,Tahunan,548094,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2018,Tahunan,574704,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2019,Tahunan,609155,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2020,Tahunan,662302,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2021,Tahunan,689035,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2022,Tahunan,728208,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2023,Tahunan,790186,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2024,Tahunan,833955,tidak
+A,6400,6499,Kalimantan Timur,,,110,Garis kemiskinan menurut kab/kota (Rp/kapita/bulan),Rp/kapita/bulan,2025,Tahunan,866193,tidak
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2015,Tahunan,7.99,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2016,Tahunan,7.63,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2017,Tahunan,7.57,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2018,Tahunan,7.41,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2019,Tahunan,7.2,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2020,Tahunan,7.31,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2021,Tahunan,7.99,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2022,Tahunan,7.96,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2023,Tahunan,7.61,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2024,Tahunan,7.28,ya
+A,6400,6403,Kutai Kartanegara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2025,Tahunan,6.72,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2015,Tahunan,7.92,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2016,Tahunan,7.49,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2017,Tahunan,7.63,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2018,Tahunan,7.4,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2019,Tahunan,7.18,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2020,Tahunan,7.36,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2021,Tahunan,7.61,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2022,Tahunan,7.25,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2023,Tahunan,6.97,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2024,Tahunan,6.69,ya
+A,6400,6409,Penajam Paser Utara,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2025,Tahunan,5.78,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2015,Tahunan,2.91,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2016,Tahunan,2.81,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2017,Tahunan,2.82,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2018,Tahunan,2.64,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2019,Tahunan,2.42,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2020,Tahunan,2.57,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2021,Tahunan,2.89,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2022,Tahunan,2.45,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2023,Tahunan,2.31,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2024,Tahunan,2.23,ya
+A,6400,6471,Balikpapan,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2025,Tahunan,1.97,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2015,Tahunan,4.82,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2016,Tahunan,4.72,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2017,Tahunan,4.77,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2018,Tahunan,4.59,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2019,Tahunan,4.59,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2020,Tahunan,4.76,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2021,Tahunan,4.99,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2022,Tahunan,4.85,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2023,Tahunan,4.81,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2024,Tahunan,4.3,ya
+A,6400,6472,Samarinda,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2025,Tahunan,3.45,ya
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2015,Tahunan,6.23,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2016,Tahunan,6.11,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2017,Tahunan,6.19,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2018,Tahunan,6.03,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2019,Tahunan,5.94,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2020,Tahunan,6.1,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2021,Tahunan,6.54,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2022,Tahunan,6.31,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2023,Tahunan,6.11,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2024,Tahunan,5.78,tidak
+A,6400,6499,Kalimantan Timur,,,111,Persentase penduduk miskin P0 menurut kab/kota (persen),Persen,2025,Tahunan,5.17,tidak
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2015,Tahunan,25.25,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2016,Tahunan,25.02,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2017,Tahunan,25.26,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2018,Tahunan,25.48,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2019,Tahunan,24.76,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2020,Tahunan,24.5,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2021,Tahunan,25.47,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2022,Tahunan,26.09,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2023,Tahunan,24.27,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2024,Tahunan,23.87,ya
+A,6400,6403,Kutai Kartanegara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2025,Tahunan,23.68,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2015,Tahunan,1.48,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2016,Tahunan,1.5,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2017,Tahunan,1.44,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2018,Tahunan,1.4,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2019,Tahunan,1.39,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2020,Tahunan,1.49,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2021,Tahunan,1.45,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2022,Tahunan,1.42,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2023,Tahunan,2.04,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2024,Tahunan,2.72,ya
+A,6400,6409,Penajam Paser Utara,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2025,Tahunan,2.87,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2015,Tahunan,14.76,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2016,Tahunan,15.69,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2017,Tahunan,14.85,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2018,Tahunan,15.38,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2019,Tahunan,16.06,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2020,Tahunan,17.08,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2021,Tahunan,15.99,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2022,Tahunan,13.82,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2023,Tahunan,16.96,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2024,Tahunan,17.91,ya
+A,6400,6471,Balikpapan,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2025,Tahunan,19.03,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2015,Tahunan,10.09,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2016,Tahunan,10.3,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2017,Tahunan,9.89,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2018,Tahunan,10,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2019,Tahunan,10.32,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2020,Tahunan,10.93,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2021,Tahunan,10.21,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2022,Tahunan,9.05,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2023,Tahunan,10.58,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2024,Tahunan,11.47,ya
+A,6400,6472,Samarinda,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2025,Tahunan,11.98,ya
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2015,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2016,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2017,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2018,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2019,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2020,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2021,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2022,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2023,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2024,Tahunan,100,tidak
+A,6400,6499,Kalimantan Timur,,,158,Kontribusi PDRB kab/kota terhadap provinsi (persen),Persen,2025,Tahunan,100,tidak
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2015,Tahunan,166.33,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2016,Tahunan,159.23,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2017,Tahunan,158.15,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2018,Tahunan,157.94,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2019,Tahunan,165.73,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2020,Tahunan,165.96,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2021,Tahunan,168.75,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2022,Tahunan,172.57,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2023,Tahunan,178.92,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2024,Tahunan,181.08,ya
+A,6400,6403,Kutai Kartanegara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2025,Tahunan,174.91,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2015,Tahunan,41.38,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2016,Tahunan,40.72,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2017,Tahunan,41.26,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2018,Tahunan,41.35,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2019,Tahunan,42.8,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2020,Tahunan,37.06,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2021,Tahunan,35.95,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2022,Tahunan,39.35,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2023,Tahunan,48.67,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2024,Tahunan,46.96,ya
+A,6400,6409,Penajam Paser Utara,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2025,Tahunan,33.47,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2015,Tahunan,113.37,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2016,Tahunan,116.97,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2017,Tahunan,119.55,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2018,Tahunan,123.59,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2019,Tahunan,132.06,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2020,Tahunan,120.9,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2021,Tahunan,124.95,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2022,Tahunan,129.72,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2023,Tahunan,136.7,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2024,Tahunan,139.69,ya
+A,6400,6471,Balikpapan,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2025,Tahunan,152.25,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2015,Tahunan,48.64,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2016,Tahunan,47.98,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2017,Tahunan,48.94,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2018,Tahunan,50.49,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2019,Tahunan,53.8,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2020,Tahunan,54.41,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2021,Tahunan,55.43,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2022,Tahunan,58.54,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2023,Tahunan,63.02,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2024,Tahunan,67.88,ya
+A,6400,6472,Samarinda,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2025,Tahunan,71.5,ya
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2015,Tahunan,128.6,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2016,Tahunan,125.39,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2017,Tahunan,126.63,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2018,Tahunan,127.35,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2019,Tahunan,134.41,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2020,Tahunan,125.76,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2021,Tahunan,127.37,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2022,Tahunan,131.24,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2023,Tahunan,137.51,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2024,Tahunan,141.09,tidak
+A,6400,6499,Kalimantan Timur,,,526,PDRB per kapita ADHK menurut kab/kota (Juta Rp),Juta Rupiah,2025,Tahunan,139.81,tidak
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2015,Tahunan,10.22,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2017,Tahunan,5.72,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2018,Tahunan,5.74,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2019,Tahunan,5.79,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2020,Tahunan,5.7,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2021,Tahunan,5.66,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2022,Tahunan,4.14,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2023,Tahunan,4.05,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2024,Tahunan,4.11,ya
+A,6400,6403,Kutai Kartanegara,,,59,TPT menurut kab/kota (persen),Persen,2025,Tahunan,4.4,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2015,Tahunan,7.28,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2017,Tahunan,4.75,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2018,Tahunan,4.62,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2019,Tahunan,6.03,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2020,Tahunan,6.22,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2021,Tahunan,2.95,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2022,Tahunan,2.12,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2023,Tahunan,2.07,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2024,Tahunan,2.05,ya
+A,6400,6409,Penajam Paser Utara,,,59,TPT menurut kab/kota (persen),Persen,2025,Tahunan,4.26,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2015,Tahunan,5.95,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2017,Tahunan,10.39,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2018,Tahunan,9.27,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2019,Tahunan,7.15,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2020,Tahunan,9,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2021,Tahunan,8.94,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2022,Tahunan,6.9,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2023,Tahunan,6.09,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2024,Tahunan,6.22,ya
+A,6400,6471,Balikpapan,,,59,TPT menurut kab/kota (persen),Persen,2025,Tahunan,5.84,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2015,Tahunan,5.61,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2017,Tahunan,6.19,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2018,Tahunan,5.99,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2019,Tahunan,5.73,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2020,Tahunan,8.26,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2021,Tahunan,8.16,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2022,Tahunan,6.78,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2023,Tahunan,5.92,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2024,Tahunan,5.75,ya
+A,6400,6472,Samarinda,,,59,TPT menurut kab/kota (persen),Persen,2025,Tahunan,5.31,ya
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2015,Tahunan,7.5,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2016,Tahunan,7.95,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2017,Tahunan,6.91,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2018,Tahunan,6.41,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2019,Tahunan,5.94,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2020,Tahunan,6.87,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2021,Tahunan,6.83,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2022,Tahunan,5.71,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2023,Tahunan,5.31,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2024,Tahunan,5.14,tidak
+A,6400,6499,Kalimantan Timur,,,59,TPT menurut kab/kota (persen),Persen,2025,Tahunan,5.18,tidak
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2015,Tahunan,56.99,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2016,Tahunan,55.82,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2017,Tahunan,56.57,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2018,Tahunan,56.56,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2019,Tahunan,56.34,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2020,Tahunan,58.42,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2021,Tahunan,62.36,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2022,Tahunan,62.87,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2023,Tahunan,60.86,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2024,Tahunan,59,ya
+A,6400,6403,Kutai Kartanegara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2025,Tahunan,54.99,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2015,Tahunan,12.17,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2016,Tahunan,11.66,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2017,Tahunan,12,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2018,Tahunan,11.76,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2019,Tahunan,11.52,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2020,Tahunan,11.93,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2021,Tahunan,12.13,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2022,Tahunan,11.59,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2023,Tahunan,11.19,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2024,Tahunan,10.78,ya
+A,6400,6409,Penajam Paser Utara,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2025,Tahunan,9.34,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2015,Tahunan,17.89,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2016,Tahunan,17.55,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2017,Tahunan,17.86,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2018,Tahunan,17.01,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2019,Tahunan,15.78,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2020,Tahunan,17.02,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2021,Tahunan,18.53,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2022,Tahunan,15.83,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2023,Tahunan,14.99,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2024,Tahunan,14.53,ya
+A,6400,6471,Balikpapan,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2025,Tahunan,12.88,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2015,Tahunan,39.25,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2016,Tahunan,38.95,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2017,Tahunan,40.01,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2018,Tahunan,39.23,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2019,Tahunan,39.8,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2020,Tahunan,41.92,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2021,Tahunan,42.84,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2022,Tahunan,41.95,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2023,Tahunan,41.89,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2024,Tahunan,37.8,ya
+A,6400,6472,Samarinda,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2025,Tahunan,30.45,ya
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2015,Tahunan,212.89,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2016,Tahunan,212.92,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2017,Tahunan,220.17,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2018,Tahunan,218.9,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2019,Tahunan,219.92,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2020,Tahunan,230.27,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2021,Tahunan,241.77,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2022,Tahunan,236.25,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2023,Tahunan,231.07,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2024,Tahunan,221.34,tidak
+A,6400,6499,Kalimantan Timur,,,84,Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa),Ribu Jiwa,2025,Tahunan,199.71,tidak
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2015,Tahunan,119388.78,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2016,Tahunan,117035.58,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2017,Tahunan,118943.99,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2018,Tahunan,121509.48,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2019,Tahunan,126272.37,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2020,Tahunan,120953.68,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2021,Tahunan,124197.1,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,128798.43,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,135406.05,ya
+A,6400,6403,Kutai Kartanegara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,143009.77,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2015,Tahunan,6382.22,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2016,Tahunan,6351.93,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2017,Tahunan,6506.88,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2018,Tahunan,6590.45,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2019,Tahunan,6762.58,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2020,Tahunan,6604.62,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2021,Tahunan,6492.68,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,7433.57,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,9619.21,ya
+A,6400,6409,Penajam Paser Utara,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,12570.19,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2015,Tahunan,69785.74,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2016,Tahunan,73221.46,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2017,Tahunan,76032.08,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2018,Tahunan,79807.11,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2019,Tahunan,83793.41,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2020,Tahunan,83034.71,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2021,Tahunan,86831.69,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,91142.16,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,97060.15,ya
+A,6400,6471,Balikpapan,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,100191.74,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2015,Tahunan,39523.55,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2016,Tahunan,39744.72,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2017,Tahunan,41274.97,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2018,Tahunan,43323.57,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2019,Tahunan,45491.36,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2020,Tahunan,45041.33,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2021,Tahunan,46294.41,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,49349.59,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,53604.33,ya
+A,6400,6472,Samarinda,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,58247.25,ya
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2015,Tahunan,440676.36,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2016,Tahunan,439003.83,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2017,Tahunan,452741.91,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2018,Tahunan,464694.43,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2019,Tahunan,486523.18,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2020,Tahunan,472393.33,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2021,Tahunan,484439.61,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2022,Tahunan,506158.91,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2023,Tahunan,537630.01,tidak
+A,6400,6499,Kalimantan Timur,,,93,PDRB ADHK menurut kab/kota (Miliar Rp),Miliar Rupiah,2024,Tahunan,570824.01,tidak
+A,6400,6403,Kutai Kartanegara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2020,Tahunan,727.61,ya
+A,6400,6403,Kutai Kartanegara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2021,Tahunan,735.97,ya
+A,6400,6403,Kutai Kartanegara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2022,Tahunan,746.37,ya
+A,6400,6403,Kutai Kartanegara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2023,Tahunan,756.79,ya
+A,6400,6403,Kutai Kartanegara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2024,Tahunan,789.77,ya
+A,6400,6403,Kutai Kartanegara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2025,Tahunan,845.62,ya
+A,6400,6403,Kutai Kartanegara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2026,Tahunan,897.92,ya
+A,6400,6409,Penajam Paser Utara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2020,Tahunan,178.06,ya
+A,6400,6409,Penajam Paser Utara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2021,Tahunan,180.59,ya
+A,6400,6409,Penajam Paser Utara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2022,Tahunan,188.9,ya
+A,6400,6409,Penajam Paser Utara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2023,Tahunan,197.63,ya
+A,6400,6409,Penajam Paser Utara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2024,Tahunan,267.69,ya
+A,6400,6409,Penajam Paser Utara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2025,Tahunan,400.03,ya
+A,6400,6409,Penajam Paser Utara,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2026,Tahunan,523.29,ya
+A,6400,6471,Balikpapan,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2020,Tahunan,687.06,ya
+A,6400,6471,Balikpapan,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2021,Tahunan,694.94,ya
+A,6400,6471,Balikpapan,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2022,Tahunan,702.6,ya
+A,6400,6471,Balikpapan,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2023,Tahunan,710.04,ya
+A,6400,6471,Balikpapan,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2024,Tahunan,717.23,ya
+A,6400,6471,Balikpapan,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2025,Tahunan,725.44,ya
+A,6400,6471,Balikpapan,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2026,Tahunan,735.91,ya
+A,6400,6472,Samarinda,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2020,Tahunan,827.07,ya
+A,6400,6472,Samarinda,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2021,Tahunan,835.15,ya
+A,6400,6472,Samarinda,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2022,Tahunan,843.01,ya
+A,6400,6472,Samarinda,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2023,Tahunan,850.63,ya
+A,6400,6472,Samarinda,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2024,Tahunan,858.08,ya
+A,6400,6472,Samarinda,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2025,Tahunan,865.31,ya
+A,6400,6472,Samarinda,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2026,Tahunan,872.31,ya
+A,6400,6499,Kalimantan Timur,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2020,Tahunan,3757.22,tidak
+A,6400,6499,Kalimantan Timur,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2021,Tahunan,3803.46,tidak
+A,6400,6499,Kalimantan Timur,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2022,Tahunan,3856.78,tidak
+A,6400,6499,Kalimantan Timur,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2023,Tahunan,3909.74,tidak
+A,6400,6499,Kalimantan Timur,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2024,Tahunan,4045.86,tidak
+A,6400,6499,Kalimantan Timur,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2025,Tahunan,4267.6,tidak
+A,6400,6499,Kalimantan Timur,,,943,Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+),Ribu Jiwa,2026,Tahunan,4478.36,tidak
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2015,Tahunan,-7.17,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2016,Tahunan,-1.97,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2017,Tahunan,1.63,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2018,Tahunan,2.16,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2019,Tahunan,3.92,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2020,Tahunan,-4.21,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2021,Tahunan,2.68,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2022,Tahunan,3.7,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2023,Tahunan,5.13,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2024,Tahunan,5.61,ya
+A,6400,6403,Kutai Kartanegara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2025,Tahunan,3.43,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2015,Tahunan,0.14,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2016,Tahunan,-0.47,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2017,Tahunan,2.44,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2018,Tahunan,1.28,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2019,Tahunan,2.61,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2020,Tahunan,-2.34,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2021,Tahunan,-1.69,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2022,Tahunan,14.49,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2023,Tahunan,29.4,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2024,Tahunan,30.68,ya
+A,6400,6409,Penajam Paser Utara,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2025,Tahunan,6.52,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2015,Tahunan,1.19,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2016,Tahunan,4.92,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2017,Tahunan,3.84,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2018,Tahunan,4.97,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2019,Tahunan,4.99,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2020,Tahunan,-0.91,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2021,Tahunan,4.57,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2022,Tahunan,4.96,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2023,Tahunan,6.49,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2024,Tahunan,3.23,ya
+A,6400,6471,Balikpapan,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2025,Tahunan,10.24,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2015,Tahunan,0.04,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2016,Tahunan,0.56,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2017,Tahunan,3.85,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2018,Tahunan,4.96,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2019,Tahunan,5,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2020,Tahunan,-0.99,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2021,Tahunan,2.78,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2022,Tahunan,6.6,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2023,Tahunan,8.62,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2024,Tahunan,8.66,ya
+A,6400,6472,Samarinda,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2025,Tahunan,6.22,ya
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2015,Tahunan,-1.2,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2016,Tahunan,-0.38,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2017,Tahunan,3.13,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2018,Tahunan,2.64,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2019,Tahunan,4.7,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2020,Tahunan,-2.9,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2021,Tahunan,2.55,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2022,Tahunan,4.48,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2023,Tahunan,6.22,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2024,Tahunan,6.17,tidak
+A,6400,6499,Kalimantan Timur,,,95,Laju pertumbuhan PDRB ADHK menurut kab/kota (persen),Persen,2025,Tahunan,4.53,tidak

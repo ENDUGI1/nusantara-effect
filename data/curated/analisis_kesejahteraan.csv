@@ -1,0 +1,23 @@
+indikator,wilayah_id,wilayah,grup,pra_2015_2021,pasca_2022_2025,selisih,did_vs_kontrol
+Penduduk miskin P0 (%),6409,Penajam Paser Utara,perlakuan-inti,7.51,6.67,-0.84,-0.56
+Penduduk miskin P0 (%),6471,Balikpapan,perlakuan-ring,2.72,2.24,-0.48,-0.2
+Penduduk miskin P0 (%),6472,Samarinda,perlakuan-ring,4.75,4.35,-0.4,-0.12
+Penduduk miskin P0 (%),6403,Kutai Kartanegara,perlakuan-ring,7.59,7.39,-0.19,0.09
+Penduduk miskin P0 (%),6401,Paser,kontrol,9.09,8.82,-0.27,
+Penduduk miskin P0 (%),6402,Kutai Barat,kontrol,9.07,9.55,0.48,
+Penduduk miskin P0 (%),6404,Kutai Timur,kontrol,9.4,8.8,-0.6,
+Penduduk miskin P0 (%),6405,Berau,kontrol,5.32,5.18,-0.15,
+Penduduk miskin P0 (%),6411,Mahakam Ulu,kontrol,11.24,10.94,-0.29,
+Penduduk miskin P0 (%),6474,Bontang,kontrol,4.76,3.9,-0.86,
+Penduduk miskin P0 (%),6499,Kalimantan Timur,agregat-provinsi,6.16,5.84,-0.32,
+TPT (%),6409,Penajam Paser Utara,perlakuan-inti,5.31,2.62,-2.68,-1.51
+TPT (%),6471,Balikpapan,perlakuan-ring,8.45,6.26,-2.19,-1.01
+TPT (%),6472,Samarinda,perlakuan-ring,6.66,5.94,-0.72,0.46
+TPT (%),6403,Kutai Kartanegara,perlakuan-ring,6.47,4.17,-2.3,-1.12
+TPT (%),6401,Paser,kontrol,5.67,4.69,-0.99,
+TPT (%),6402,Kutai Barat,kontrol,6.21,5.39,-0.81,
+TPT (%),6404,Kutai Timur,kontrol,5.31,6.09,0.78,
+TPT (%),6405,Berau,kontrol,5.58,4.88,-0.7,
+TPT (%),6411,Mahakam Ulu,kontrol,4.67,2.47,-2.2,
+TPT (%),6474,Bontang,kontrol,10.39,7.24,-3.14,
+TPT (%),6499,Kalimantan Timur,agregat-provinsi,6.92,5.33,-1.58,

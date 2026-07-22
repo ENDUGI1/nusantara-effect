@@ -1,0 +1,86 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  deskripsi: string;
+}
+const { title, deskripsi } = Astro.props;
+const REPO = "https://github.com/anfauzan/nusantara-effect";
+const nav = [
+  { href: "/", label: "Temuan" },
+  { href: "/data", label: "Data & Metode" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={deskripsi} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:type" content="article" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a
+      href="#utama"
+      class="sr-table focus:not-sr-only"
+      style="position:absolute;left:1rem;top:1rem;">Lompat ke isi</a
+    >
+
+    <header
+      style="border-bottom:1px solid var(--rule)"
+      class="sticky top-0 z-10 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl items-baseline gap-6 px-5 py-3"
+        style="background:color-mix(in srgb, var(--paper) 88%, transparent)"
+      >
+        <a
+          href="/"
+          class="font-[family-name:var(--font-display)] text-lg font-semibold no-underline"
+          style="color:var(--ink)">Efek Nusantara</a
+        >
+        <nav class="ml-auto flex gap-5 text-sm">
+          {
+            nav.map((n) => (
+              <a
+                href={n.href}
+                aria-current={path === n.href ? "page" : undefined}
+                style={`color:${path === n.href ? "var(--ink)" : "var(--muted)"};text-decoration:${path === n.href ? "underline" : "none"};text-underline-offset:5px`}
+              >
+                {n.label}
+              </a>
+            ))
+          }
+          <a href={REPO} rel="noopener" style="color:var(--muted)">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="utama">
+      <slot />
+    </main>
+
+    <footer
+      style="border-top:1px solid var(--rule);color:var(--muted)"
+      class="mt-24 py-10 text-sm"
+    >
+      <div class="mx-auto max-w-5xl space-y-3 px-5">
+        <p style="color:var(--ink)">
+          Layanan ini menggunakan API Badan Pusat Statistik (BPS).
+        </p>
+        <p>
+          Proyek non-komersial untuk portofolio. Seluruh angka berasal langsung
+          dari BPS tanpa imputasi. Kode dan data mentah tersedia di
+          <a href={REPO} rel="noopener" style="color:var(--c-inti)">GitHub</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

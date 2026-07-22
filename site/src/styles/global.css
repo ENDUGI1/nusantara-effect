@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/*
+  Sistem desain.
+
+  Tipografi: Fraunces (display serif berkarakter) + IBM Plex Sans (body) +
+  IBM Plex Mono (angka & kode). Sengaja BUKAN Inter/Roboto/system-ui -- pasangan
+  font generik adalah penanda paling cepat bahwa sebuah halaman dibuat mesin.
+
+  Warna: satu aksen dikunci HANYA untuk PPU (wilayah perlakuan). Kontrol abu
+  hangat, ring teal redup. Begitu pembaca menangkap "jingga = PPU", semua chart
+  berikutnya terbaca tanpa perlu legenda -- ini keputusan komunikasi analisis,
+  bukan sekadar selera.
+*/
+
+@theme {
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #f7f3ec;
+  --color-ink: #17140f;
+  --color-muted: #6f665a;
+  --color-rule: #ddd4c6;
+  --color-accent: #c0431a;
+  --color-ring: #2f6b6b;
+}
+
+:root {
+  --paper: #f7f3ec;
+  --paper-raised: #fffdf9;
+  --ink: #17140f;
+  --muted: #6f665a;
+  --rule: #ddd4c6;
+
+  --c-inti: #c0431a; /* PPU -- lokasi IKN */
+  --c-ring: #2f6b6b; /* Balikpapan, Samarinda, Kukar */
+  --c-kontrol: #a8a094; /* 6 kab/kota pembanding */
+  --c-provinsi: #4a4238; /* agregat Kaltim */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14110d;
+    --paper-raised: #1c1813;
+    --ink: #ece5d8;
+    --muted: #9a9080;
+    --rule: #302a22;
+
+    --c-inti: #e2643a;
+    --c-ring: #58a09c;
+    --c-kontrol: #6b6358;
+    --c-provinsi: #b3a998;
+  }
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+/* Angka selalu tabular supaya kolom tabel tidak goyang antar baris. */
+.tabular,
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ---- Chart: SVG hasil build diwarnai dari sini, bukan di-hardcode ---- */
+figure.chart svg {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+figure.chart svg text {
+  font-family: var(--font-sans);
+  fill: var(--muted);
+}
+
+figure.chart svg [aria-label="y-axis tick"] line,
+figure.chart svg [aria-label="x-axis tick"] line {
+  stroke: var(--rule);
+}
+
+figure.chart svg [aria-label="y-grid"] line,
+figure.chart svg [aria-label="x-grid"] line {
+  stroke: var(--rule);
+  stroke-opacity: 0.7;
+}
+
+/* Tabel padanan chart: disembunyikan visual, tetap terbaca screen reader.
+   Aturan `data-table` dari ui-ux-pro-max -- chart saja tidak aksesibel. */
+.sr-table {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Fokus keyboard harus selalu terlihat. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--c-inti);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

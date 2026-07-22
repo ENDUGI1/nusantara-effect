@@ -1,0 +1,158 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 09:26:17",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 70,
+      "label": "Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan (ADHK) 2010 Kota Samarinda menurut Lapangan Usaha",
+      "unit": "Miliar Rupiah",
+      "subj": "Produk Domestik Regional Bruto <b>(Lapangan Usaha)</b>",
+      "def": "<div style=\"text-align:justify\">Catatan : Data tersedia di <a href=\"https://samarindakota.bps.go.id/id/publication?keyword=Produk%20Domestik%20Regional%20Bruto%20Kota%20Samarinda%20Menurut%20Lapangan%20Usaha&onlyTitle=true&sort=latest\"><b style=\"color: rgb(0, 43, 106)\">publikasi PDRB menurut Lapangan Usaha</b></a>.\n<br>\n<br>\nMisalnya, pada tahun 2024 data PDRB yang disajikan adalah series tahun (2021, 2022*, dan 2023**). \n<br>\n<br>\nDimana\n<br>\n** : angka sangat sementara\n<br>\n*  : angka sementara\n<br>\n<br>\nSehingga tahun 2025 nanti, angka tersebut akan dimutakhirkan lagi menjadi PDRB tahun (2022, 2023*, dan 2024**). Begitu seterusnya pada periode tahun berikutnya.</div>\n",
+      "decimal": 2,
+      "note": "Sumber : Diolah dari hasil Sensus, Survei, dan Berbagai Sumber Lainnya"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan, dan Perikanan  "
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian "
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan "
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas "
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang "
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi "
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor "
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan "
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum "
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi "
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan "
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estate "
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan "
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib "
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan "
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial "
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa Lainnya "
+    },
+    {
+      "val": 18,
+      "label": "<b>Produk Domestik Regional Bruto (PDRB)</b>"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 115,
+      "label": "2015"
+    },
+    {
+      "val": 116,
+      "label": "2016"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahunan"
+    }
+  ],
+  "datacontent": {
+    "107001150": 1538.83,
+    "107001160": 1667.22,
+    "117001150": 3115.6,
+    "117001160": 3128.6,
+    "127001150": 1176.18,
+    "127001160": 1069.77,
+    "137001150": 334.06,
+    "137001160": 316.58,
+    "147001150": 2657.1,
+    "147001160": 2505.61,
+    "157001150": 1297.52,
+    "157001160": 1410.45,
+    "167001150": 466.99,
+    "167001160": 509.83,
+    "17001150": 677.31,
+    "17001160": 668.86,
+    "177001150": 872.2,
+    "177001160": 948.1,
+    "187001150": 39523.55,
+    "187001160": 39744.72,
+    "27001150": 5923.92,
+    "27001160": 6062.06,
+    "37001150": 3254.85,
+    "37001160": 3240.36,
+    "47001150": 55.64,
+    "47001160": 58.96,
+    "57001150": 60.26,
+    "57001160": 65.02,
+    "67001150": 7949.67,
+    "67001160": 7683.96,
+    "77001150": 6160.56,
+    "77001160": 6383.22,
+    "87001150": 2644.86,
+    "87001160": 2599.68,
+    "97001150": 1338,
+    "97001160": 1426.44
+  },
+  "related": []
+}

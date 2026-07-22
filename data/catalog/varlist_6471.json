@@ -1,0 +1,2672 @@
+[
+  {
+    "var_id": "1",
+    "title": "[2018=100] Inflasi Bulanan (M-to-M) ",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "94",
+    "title": "[2018=100] Indeks Harga Konsumen Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "97",
+    "title": "Inflasi Tahun Kalender",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "98",
+    "title": "[2012=100] Indeks Harga Konsumen",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "100",
+    "title": "[2018=100] Laju Inflasi Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "173",
+    "title": "[2022=100] Inflasi Bulanan (M-to-M) Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "175",
+    "title": "[2022=100] Indeks Harga Konsumen Y-on-Y",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "311",
+    "title": "[2022=100] Indeks Harga Konsumen Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "312",
+    "title": "[2022=100] Inflasi Tahunan (Y-on-Y) Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "313",
+    "title": "[2022=100] Inflasi Bulanan (M-to-M)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "314",
+    "title": "[2022=100] Inflasi Kumulatif (Y-to-D) Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "315",
+    "title": "[2022=100] Inflasi Tahunan (Y-on-Y)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "316",
+    "title": "[2022=100] Inflasi Kumulatif (Y-to-D)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "141",
+    "title": "Pengeluaran Rata-rata Per Kapita Per Bulan Menurut Kelompok Makanan di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "142",
+    "title": "Persentase Pengeluaran Per Kapita Menurut Jenis Pengeluaran di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "143",
+    "title": "Pengeluaran Rata-rata Per Kapita Per Bulan Menurut Kelompok Bukan Makanan di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "194",
+    "title": "Prevalensi Ketidakcukupan Konsumsi Pangan di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "195",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Padi-Padian di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "196",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Daging di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "197",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Telur dan Susu di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "198",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Sayur-Sayuran di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "199",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Umbi-Umbian di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "200",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Rokok dan Tembakau di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "201",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bahan Makanan Lainnya di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "202",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bumbu-Bumbuan di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "203",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Makanan dan Minuman Jadi di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "204",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Minyak dan Kelapa di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "206",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Kacang-Kacangan di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "207",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Bahan Minuman di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "209",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Buah-Buahan di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "212",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Ikan di Kota Balikpapan (Satuan Komoditas)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "213",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Daging di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "214",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Rokok dan Tembakau di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "215",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Umbi-Umbian di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "216",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Bumbu-Bumbuan di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "217",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Bahan Makanan Lainnya di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "218",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Bahan Minuman di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "219",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Padi-Padian di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "220",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Buah-Buahan di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "221",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Ikan di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "222",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Kacang-Kacangan di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "223",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Makanan dan Minuman Jadi di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "224",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Minyak dan Kelapa di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "225",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Sayur-Sayuran di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "226",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Telur dan Susu di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "305",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Air Minum Sebagian Besar Keluarga di Kecamatan Balikpapan Kota",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "306",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Air Minum Sebagian Besar Keluarga di Kecamatan Balikpapan Selatan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "307",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Air Minum Sebagian Besar Keluarga di Kecamatan Balikpapan Utara",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "308",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Air Minum Sebagian Besar Keluarga di Kecamatan Balikpapan Tengah",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "309",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Air Minum Sebagian Besar Keluarga di Kecamatan Balikpapan Timur",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "310",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Air Minum Sebagian Besar Keluarga di Kecamatan Balikpapan Barat",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "444",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Tahun Mulai Beropersi/Berproduksi Secara Komersil ",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "474",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Nilai Agunan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "479",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Jenis Kesulitan Utama Bahan Baku",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "481",
+    "title": "Banyaknya Usaha Mikro dan Kecil yang Menjalin Kemitraan dengan Usaha Lain menurut Provinsi dan Jenis Kemitraan yang Diterima",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "483",
+    "title": " Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Badan/Lembaga yang Menjalin Kemitraan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "484",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Pola Kemitraan yang Dijalankan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "485",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota , kepemilikan Sertifikat dan Jenis Sertifikasi yang Dimiliki",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "486",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota , kepemilikan Sertifikat dan Jenis Sertifikasi yang Dimiliki",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "490",
+    "title": "Jumlah Perusahaan Menurut Status Penanaman Modal di Kota Balikpapan, 2019",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "491",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Badan/Lembaga yang Memberi Bantuan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "501",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Asal Perolehan Bahan Baku",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "504",
+    "title": "Nilai Penjualan/Pengurangan Barang Modal Tetap di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "505",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Pemanfaatan Internet",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "506",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Konsumen Utama",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "508",
+    "title": " Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Alokasi Pemasaran",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "511",
+    "title": "Nilai Tambah di Kota Balikpapan, 2019",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "512",
+    "title": "Nilai Tambah di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "513",
+    "title": " Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Provinsi, Alokasi Utama Pemasaran, dan Pemasaran Ke Luar Negeri",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "516",
+    "title": "Nilai Output di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "519",
+    "title": "Biaya Input di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "521",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Provinsi, Jenis Platform Pemasaran, dan Jenis Platform Pembelian Bahan Baku",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "523",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Bentuk Inovasi",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "524",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Pengembang Inovasi",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "525",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Dampak Pandemi COVID-19 yang Dirasakan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "527",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Strategi Menghadapi Dampak Pandemi COVID-19",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "529",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Alasan Utama Tidak Meminjam dari Bank",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "530",
+    "title": "Banyaknya Usaha/Perusahaan Industri Mikro dan Kecil menurut Provinsi dan Besarnya Balas Jasa per Pekerja Dibayar per Jam (Rupiah)\t",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "533",
+    "title": "Nilai Pembelian/Penambahan, Pembuatan/Perbaikan Barang Modal Tetap  di Kota Balikpapan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "535",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Alasan Utama Tidak Meminjam dari Bank.",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "537",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Provinsi, Perjanjian Formal dalam Kemitraan, dan Status Kemitraan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "541",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Jenis Pelayanan yang Diterima dari Koperasi,",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "552",
+    "title": "Pengeluaran untuk Pekerja menurut Kabupaten-Kota dan Jenis Pengeluaran",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "561",
+    "title": "Jumlah Perusahaan menurut Kepemilikan Modal dan Skala Industri ",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "565",
+    "title": "Jumlah Perusahaan menurut Kepemilikan Modal dan Kabupaten ",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "567",
+    "title": "Jumlah Perusahaan menurut Kepemilikan Modal dan Kabupatenㅤ",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "619",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Buah-Buahan di Kota Balikpapan, 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "621",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Ikan di Kota Balikpapan, 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "622",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Sayur-Sayuran di Kota Balikpapan, 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "625",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Telur dan Susu di Kota Balikpapan, 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "626",
+    "title": "Rata-rata Pengeluaran Perkapita Seminggu Menurut Kelompok Daging di Kota Balikpapan, 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah/Kapita/Minggu"
+  },
+  {
+    "var_id": "666",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Buah-Buahan di Kota Balikpapan (Satuan Komoditas), 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "667",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Sayur-Sayuran di Kota Balikpapan (Satuan Komoditas), 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "668",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Telur dan Susu di Kota Balikpapan (Satuan Komoditas), 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "669",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Daging di Kota Balikpapan (Satuan Komoditas), 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "670",
+    "title": "Rata-rata Konsumsi Perkapita Seminggu Menurut Kelompok Ikan di Kota Balikpapan (Satuan Komoditas), 2025",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "32",
+    "title": "Banyaknya Pencari Kerja Menurut Jenjang Pendidikan",
+    "subject": "Tenaga Kerja",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "107",
+    "title": "Jumlah Penduduk Berusia 15 Tahun Keatas Menurut Jenis Kegiatan Selama Seminggu yang Lalu",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "110",
+    "title": "Tingkat Pengangguran Terbuka (TPT), Tingkat Kesempatan Kerja (TKK), dan Tingkat Partisipasi Angkatan Kerja (TPAK)",
+    "subject": "Tenaga Kerja",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "112",
+    "title": "Penduduk Berumur 15 Tahun ke Atas Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Kegiatan Selama Seminggu Terakhir di Kota Balikpapan",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "114",
+    "title": "Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Status Pekerjaan Utama dan Jenis Kelamin",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "115",
+    "title": "Jumlah Penduduk Berumur 15 Tahun Keatas yang Menganggur (Pengangguran) Menurut Pendidikan Tertinggi yang Ditamatkan",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "116",
+    "title": "Jumlah Penduduk Angkatan Kerja dan Bukan Angkatan Kerja Menurut Pendidikan Tertinggi yang Ditamatkan",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "439",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Kelompok Pekerja\t",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "441",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota ",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "442",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota ",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "445",
+    "title": "Banyaknya Usaha Mikro dan Kecil dan Rata-rata Jam Kerja per Hari menurut Provinsi dan Jumlah Hari Kerja dalam Sebulan",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "456",
+    "title": "Banyaknya Tenaga Kerja pada Usaha Mikro dan Kecil menurut Kabupaten/Kota, Jenis Kelamin dan Kelompok Umur Pekerja\t\t",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "458",
+    "title": " Banyaknya Tenaga Kerja pada Usaha Mikro dan Kecil menurut Jenis Kelamin dan Jenis Tenaga Kerja",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "464",
+    "title": "Banyaknya Tenaga Kerja pada Usaha Mikro dan Kecil menurut Provinsi, Status Pekerja dan Jenis Kelamin, 2019 \t",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "466",
+    "title": "Banyaknya Usaha/Perusahaan Industri Mikro dan Kecil menurut Provinsi dan Besarnya Balas Jasa per Pekerja Dibayar per Jam (Rupiah)\t\t",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "468",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Besaran Pendapatan Setahun",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "470",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Besaran Pendapatan Setahun, 2021-2023",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "471",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Sumber Modal",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "472",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Sumber Modal Utama, 2019-2023",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "477",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Jenis Kesulitan.",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "495",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Jenis Bimbingan/Pelatihan/Penyuluhan (BPP)",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "497",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil yang Mengikuti Bimbingan/Pelatihan/Penyuluhan (BPP) menurut Kabupaten/Kota dan Penyelenggara BPP",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "540",
+    "title": "Banyaknya anggota DPRD Menurut Kelompok Umur dan Jenis kelamin",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "557",
+    "title": "Jenis Tenaga Kerja menurut Kabupaten dan Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "569",
+    "title": "Jumlah Perusahaan dan Banyaknya Pekerja menurut Skala Usaha dan Kabupaten Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "636",
+    "title": "Penduduk Berumur 15 Tahun ke Atas Menurut Pendidikan Tertinggi yang Ditamatkan dan Jenis Kegiatan Selama Seminggu Terakhir di Kota Balikpapan, 2025",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "176",
+    "title": "Daya Terpasang, Produksi, dan Distribusi Listrik PT. PLN",
+    "subject": "Energi",
+    "unit": "KWh"
+  },
+  {
+    "var_id": "177",
+    "title": "Jumlah Pelanggan Listrik PLN",
+    "subject": "Energi",
+    "unit": "Pelanggan"
+  },
+  {
+    "var_id": "499",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Kabupaten/Kota dan Sumber Perolehan Air",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "542",
+    "title": "Nilai Pemakaian Bahan Bakar dan Pelumas menurut Kabupaten",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "544",
+    "title": "Nilai Pemakaian Bahan Bakar dan Pelumas menurut Kabupatenㅤ",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "546",
+    "title": "Nilai Pemakaian Bahan Bakar dan Pelumas menurut Kabupaten,",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "549",
+    "title": "Banyaknya Pemakaian Bahan Bakar dan Pelumas menurut Kabupaten",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "554",
+    "title": "Banyaknya Pemakaian Bahan Bakar dan Pelumas menurut Kabupatenㅤ",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "559",
+    "title": "Banyaknya Pemakaian Bahan Bakar dan Pelumas menurut Kabupaten,",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "563",
+    "title": "Tenaga Listrik yang Dibangkitkan, yang Dibeli, dan Dijual menurut Kabupaten/Kota",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "570",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Air Minum Sebagian Besar Keluarga di Kota Balikpapan",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "606",
+    "title": "Banyaknya Keluarga Menurut Desa/Kelurahan Balikpapan Selatan dan Penggunaan Listrik PLN di Kota Balikpapan",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "607",
+    "title": "Banyaknya Keluarga Menurut Desa/Kelurahan di kecamatan Balikpapan Kota dan Penggunaan Listrik PLN di Kota Balikpapan",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "608",
+    "title": "Banyaknya Keluarga Menurut Desa/Kelurahan Balikpapan Utara dan Penggunaan Listrik PLN di Kota Balikpapan",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "609",
+    "title": "Banyaknya Keluarga Menurut Desa/Kelurahan di kecamatan Balikpapan Barat dan Penggunaan Listrik PLN di Kota Balikpapan",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "610",
+    "title": "Banyaknya Keluarga Menurut Desa/Kelurahan Balikpapan Tengah dan Penggunaan Listrik PLN di Kota Balikpapan",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "611",
+    "title": "Banyaknya Keluarga Menurut Desa/Kelurahan di Kecamatan Balikpapan Timur dan Penggunaan Listrik PLN di Kota Balikpapan",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "26",
+    "title": "[SP2010] Proyeksi Penduduk Kota Balikpapan (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "27",
+    "title": "[SP2010] Proyeksi Penduduk Kota Balikpapan (Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "28",
+    "title": "[SP2010] Proyeksi Penduduk Kota Balikpapan (Perempuan+Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "31",
+    "title": "Jumlah Penduduk Berdasarkan Kecamatan di Kota Balikpapan",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "118",
+    "title": "Proyeksi Penduduk berdasarkan Kecamatan dan Jenis Kelamin di Balikpapan",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "120",
+    "title": "Rasio Jenis Kelamin Menurut Kecamatan",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "121",
+    "title": "Proyeksi Penduduk Menurut Jenis Kelamin dan Kelompok Umur (Laki-Laki + Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "269",
+    "title": "Jumlah Rukun Tetangga (RT) dan Kepala Keluarga (KK) Menurut Desa/Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "270",
+    "title": "Jumlah Rukun Tetangga (RT) dan Kepala Keluarga (KK) Menurut Desa/Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "271",
+    "title": "Jumlah Rukun Tetangga (RT) dan Kepala Keluarga (KK) Menurut Desa/Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "272",
+    "title": "Jumlah Rukun Tetangga (RT) dan Kepala Keluarga (KK) Menurut Desa/Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "273",
+    "title": "Jumlah Rukun Tetangga (RT) dan Kepala Keluarga (KK) Menurut Desa/Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "274",
+    "title": "Jumlah Rukun Tetangga (RT) dan Kepala Keluarga (KK) Menurut Desa/Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "317",
+    "title": "Jumlah Penduduk Menurut Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "318",
+    "title": "Jumlah Penduduk Menurut Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "319",
+    "title": "Jumlah Peduduk Menurut Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "320",
+    "title": "Jumlah Peduduk Menurut Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "321",
+    "title": "Jumlah Peduduk Menurut Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "322",
+    "title": "Jumlah Peduduk Menurut Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "323",
+    "title": "Kepadatan Penduduk Menurut Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Kependudukan",
+    "unit": "km²"
+  },
+  {
+    "var_id": "324",
+    "title": "Kepadatan Penduduk Menurut Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Kependudukan",
+    "unit": "km²"
+  },
+  {
+    "var_id": "325",
+    "title": "Kepadatan Penduduk Menurut Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Kependudukan",
+    "unit": "km²"
+  },
+  {
+    "var_id": "326",
+    "title": "Kepadatan Penduduk Menurut Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Kependudukan",
+    "unit": "km²"
+  },
+  {
+    "var_id": "327",
+    "title": "Kepadatan Penduduk Menurut Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Kependudukan",
+    "unit": "km²"
+  },
+  {
+    "var_id": "328",
+    "title": "Kepadatan Penduduk Menurut Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Kependudukan",
+    "unit": "km²"
+  },
+  {
+    "var_id": "329",
+    "title": "Rasio Jenis Kelamin Penduduk Menurut Kecamatan Balikpapan Barat",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "330",
+    "title": "Rasio Jenis Kelamin Penduduk Menurut Kecamatan Balikpapan Tengah",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "331",
+    "title": "Rasio Jenis Kelamin Penduduk Menurut Kecamatan Balikpapan Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "332",
+    "title": "Rasio Jenis Kelamin Penduduk Menurut Kecamatan Balikpapan Selatan",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "333",
+    "title": "Rasio Jenis Kelamin Penduduk Menurut Kecamatan Balikpapan Timur",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "334",
+    "title": "Rasio Jenis Kelamin Penduduk Menurut Kecamatan Balikpapan Utara",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "359",
+    "title": "Jumlah Menara Telepon Seluler dan Operator Layanan Komunikasi Telepon Seluler Menurut Desa/Kelurahan di Kecamatan Balikpapan Selatan ",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "361",
+    "title": "Jumlah Menara Telepon Seluler dan Operator Layanan Komunikasi Telepon Seluler Menurut Desa/Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "362",
+    "title": "Jumlah Menara Telepon Seluler dan Operator Layanan Komunikasi Telepon Seluler Menurut Desa/Kelurahan di Kecamatan Balikpapan timur",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "364",
+    "title": "Jumlah Menara Telepon Seluler dan Operator Layanan Komunikasi Telepon Seluler Menurut Desa/Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "365",
+    "title": "Jumlah Menara Telepon Seluler dan Operator Layanan Komunikasi Telepon Seluler Menurut Desa/Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "366",
+    "title": "Jumlah Menara Telepon Seluler dan Operator Layanan Komunikasi Telepon Seluler Menurut Desa/Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "618",
+    "title": "[SP2010] Laju Pertumbuhan Penduduk Kota Balikpapan (Perempuan+Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "627",
+    "title": "[SP2020] Proyeksi Penduduk Kota Balikpapan (Perempuan+Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "628",
+    "title": "[SP2020] Proyeksi Penduduk Kota Balikpapan (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "629",
+    "title": "[SP2020] Proyeksi Penduduk Kota Balikpapan (Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "630",
+    "title": "[SUPAS2015] Proyeksi Penduduk Kota Balikpapan  (Perempuan+Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "631",
+    "title": "[SUPAS2015] Proyeksi Penduduk Kota Balikpapan  (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "632",
+    "title": "[SUPAS2015] Proyeksi Penduduk Kota Balikpapan  (Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "633",
+    "title": "[SUPAS2015] Rasio Jenis Kelamin Kota Balikpapan",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "634",
+    "title": "[SUPAS2015] Resio Ketergantungan Kota Balikpapan",
+    "subject": "Kependudukan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "257",
+    "title": "Jumlah Sarana Akomodasi Menurut Desa/Kelurahan dan Jenis Akomodasi di Kecamatan Balikpapan Timur",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "258",
+    "title": "Jumlah Sarana Akomodasi Menurut Desa/Kelurahan dan Jenis Akomodasi di Kecamatan Balikpapan Barat",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "259",
+    "title": "Jumlah Sarana Akomodasi Menurut Desa/Kelurahan dan Jenis Akomodasi di Kecamatan Balikpapan Selatan",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "260",
+    "title": "Jumlah Sarana Akomodasi Menurut Desa/Kelurahan dan Jenis Akomodasi di Kecamatan Balikpapan Kota",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "261",
+    "title": "Jumlah Sarana Akomodasi Menurut Desa/Kelurahan dan Jenis Akomodasi di Kecamatan Balikpapan Utara",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "262",
+    "title": "Jumlah Sarana Akomodasi Menurut Desa/Kelurahan dan Jenis Akomodasi di Kecamatan Balikpapan Tengah",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "657",
+    "title": "Jumlah Akomodasi, Kamar, dan Tempat Tidur yang Tersedia pada Hotel Non Bintang dan Akomodasi Lainnya di Kota Balikpapan",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "658",
+    "title": "Jumlah Akomodasi, Kamar, dan Tempat Tidur yang Tersedia pada Hotel Bintang di Kota Balikpapan",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "663",
+    "title": "Rata-Rata Lama Menginap Tamu Hotel Berbintang di Kota Balikpapan",
+    "subject": "Pariwisata",
+    "unit": "Hari"
+  },
+  {
+    "var_id": "664",
+    "title": "Tingkat Penghunian Kamar (TPK) Menurut Klasifikasi Hotel di Balikpapan",
+    "subject": "Pariwisata",
+    "unit": "Hari"
+  },
+  {
+    "var_id": "174",
+    "title": "Pergerakan Pesawat  per Bulan di  Bandar Udara Internasional Sultan Aji Muhammad Sulaiman Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "180",
+    "title": "Pergerakan Penumpang Pesawat per Bulan di Bandar Udara Internasional Sultan Aji Muhammad Sulaiman Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "181",
+    "title": "Banyaknya Bagasi per Bulan di Bandar Udara Internasional Sultan Aji Muhammad Sulaiman Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "KG"
+  },
+  {
+    "var_id": "182",
+    "title": "Banyaknya Kargo per Bulan di Bandar Udara Internasional Sultan Aji Muhammad Sulaiman Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "KG"
+  },
+  {
+    "var_id": "183",
+    "title": "Jumlah Keberangkatan dan Kedatangan Penumpang pada Pelayaran Dalam Negeri Pelabuhan Semayang Menurut Bulan di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "184",
+    "title": "Panjang Jalan Menurut Tingkat Kewenangan Pemerintahan di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "km"
+  },
+  {
+    "var_id": "185",
+    "title": "Panjang Jalan Negara Menurut Jenis Permukaan Jalan di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "km"
+  },
+  {
+    "var_id": "186",
+    "title": "Panjang Jalan Provinsi Menurut Jenis Permukaan Jalan di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "km"
+  },
+  {
+    "var_id": "187",
+    "title": "Panjang Jalan Kota Menurut Jenis Permukaan Jalan di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "km"
+  },
+  {
+    "var_id": "188",
+    "title": "Panjang Jalan Kota Menurut Kondisi Jalan di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "km"
+  },
+  {
+    "var_id": "189",
+    "title": "Panjang Jalan Negara Menurut Kondisi Jalan di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "km"
+  },
+  {
+    "var_id": "190",
+    "title": "Panjang Jalan Provinsi Menurut Kondisi Jalan di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "km"
+  },
+  {
+    "var_id": "240",
+    "title": "Banyaknya Angkutan Umum Menurut Jenisnya di Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "241",
+    "title": "Banyaknya Angkutan Umum Laut di Dermaga Kampung Baru Menurut Jenisnya",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "661",
+    "title": "Jumlah Penumpang Domestik di Bandara SAMS Sepinggan Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "Orang"
+  },
+  {
+    "var_id": "662",
+    "title": "Jumlah Penumpang Internasional di Bandara SAMS Sepinggan Kota Balikpapan",
+    "subject": "Transportasi",
+    "unit": "Orang"
+  },
+  {
+    "var_id": "103",
+    "title": "Garis Kemiskinan, Jumlah, dan Persentase Penduduk Miskin",
+    "subject": "Kemiskinan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "104",
+    "title": "Indeks Kedalaman Kemiskinan dan Indeks Keparahan Kemiskinan",
+    "subject": "Kemiskinan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "656",
+    "title": "Gini Ratio di Kota Balikpapan",
+    "subject": "Kemiskinan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "71",
+    "title": "Populasi Ternak",
+    "subject": "Peternakan",
+    "unit": "Ekor"
+  },
+  {
+    "var_id": "74",
+    "title": "Populasi Unggas",
+    "subject": "Peternakan",
+    "unit": "Ekor"
+  },
+  {
+    "var_id": "78",
+    "title": "Produksi Daging Ternak",
+    "subject": "Peternakan",
+    "unit": "KG"
+  },
+  {
+    "var_id": "82",
+    "title": "Produksi Daging Unggas",
+    "subject": "Peternakan",
+    "unit": "KG"
+  },
+  {
+    "var_id": "599",
+    "title": "Populasi Ternak Menurut Kecamatan dan Jenis Ternak di Kota Balikpapan",
+    "subject": "Peternakan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "601",
+    "title": "Populasi Ternak Menurut Kecamatan dan Jenis Ternak di Kota Balikpapan",
+    "subject": "Peternakan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "602",
+    "title": "Populasi Unggas  Menurut Kecamatan dan Jenis Ternak di Kota Balikpapan",
+    "subject": "Peternakan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "605",
+    "title": "Jumlah Ternak yang Dipotong Menurut Kecamatan dan Jenis Ternak di Kota Balikpapan",
+    "subject": "Peternakan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "35",
+    "title": "IPM Menurut Kabupaten/Kota di Provinsi Kalimantan Timur",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "131",
+    "title": "[Metode Baru] Harapan Lama Sekolah (HLS)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "133",
+    "title": "[Metode Baru] Rata-Rata Lama Sekolah (RLS)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "134",
+    "title": "[Metode Baru] Umur Harapan Hidup (UHH)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "154",
+    "title": "Pengeluaran per Kapita Menurut Kabupaten/Kota di Provinsi Kalimantan Timur",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Ribu Rupiah/Kapita/Tahun"
+  },
+  {
+    "var_id": "179",
+    "title": "Perkembangan Indeks Pembangunan Manusia Kota Balikpapan",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "192",
+    "title": "[Metode Baru] Selisih IPM Menurut Kabupaten/Kota di Provinsi Kalimantan Timur",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "356",
+    "title": "[Metode Baru] Indeks Pembangunan Manusia (IPM menggunakan UHH Long Form SP2020)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "360",
+    "title": "[Metode Baru] Umur Harapan Hidup (menggunakan UHH Long Form SP2020)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "363",
+    "title": "[Metode Baru] Indeks Pembangunan Manusia (IPM menggunakan UHH SP2010)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "367",
+    "title": "[Metode Baru] Pengeluaran Per Kapita",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Ribu Rupiah/Kapita/Tahun"
+  },
+  {
+    "var_id": "617",
+    "title": "Indeks Pembangunan Gender (menggunakan UHH Long Form SP2020)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "211",
+    "title": "Banyaknya Jemaah Haji yang Berangkat Berdasarkan Kecamatan di Kota Balikpapan",
+    "subject": "Sosial Budaya",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "227",
+    "title": "Jumlah Tempat Peribadatan Kota Balikpapan",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "228",
+    "title": "Statistik Jemaah Haji Menurut Kota Balikpapan ",
+    "subject": "Sosial Budaya",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "229",
+    "title": "Jumlah Penyuluh Agama PNS di Kota Balikpapan",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "230",
+    "title": "Jumlah Penyuluh Agama Non PNS di Kota Balikpapan",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "231",
+    "title": "Jumlah Pondok Pesantren, Kyai dan Santri di Kota Balikpapan",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "239",
+    "title": "Presentase Penduduk Berumur 5 Tahun Ke Atas Yang Mengakses Internet dalam 3 bulan terakhir menurut kabupaten/kota di Provinsi Kalimantan Timur",
+    "subject": "Sosial Budaya",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "249",
+    "title": "Banyaknya Pengunjung Perpustakaan Kota Balikpapan",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "250",
+    "title": "Jumlah Anggota Perpustakaan Kota Balikpapan Menurut Jenis Kelamin",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "281",
+    "title": "Jumlah Tempat Peribadatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "282",
+    "title": "Jumlah Tempat Peribadatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "283",
+    "title": "Jumlah Tempat Peribadatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "284",
+    "title": "Jumlah Tempat Peribadatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "285",
+    "title": "Jumlah Tempat Peribadatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "286",
+    "title": "Jumlah Tempat Peribadatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "659",
+    "title": "Persentase Rumah Tangga yang Memiliki Akses Terhadap Hunian Yang Layak di Kota Balikpapan",
+    "subject": "Sosial Budaya",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "150",
+    "title": "Angka Partisipasi Murni (APM) dan Angka Partisipasi  Kasar (APK) Menurut Jenjang Pendidikan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "151",
+    "title": "Angka Partisipasi Sekolah (APS) Menurut Kelompok Usia dan Jenis Kelamin di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "153",
+    "title": "Persentase Penduduk Berumur 15 Tahun ke Atas  yang Melek Huruf Menurut Kelompok Umur di Kota  Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "160",
+    "title": "Jumlah SekolahMenengah Kejuruan (SMK) Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "161",
+    "title": "Jumlah Sekolah Taman Kanak-Kanak (TK) Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "162",
+    "title": "Jumlah Sekolah Dasar (SD) Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "163",
+    "title": "Jumlah Sekolah Menengah Pertama (SMP) Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "164",
+    "title": "Jumlah Sekolah Menengah Atas (SMA) Menurut  Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "169",
+    "title": " Jumlah Sekolah, Guru, dan Murid Raudatul Athfal (RA) Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "170",
+    "title": "Jumlah Sekolah Madrasah Ibtidaiyah (MI) Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "171",
+    "title": "Jumlah Sekolah Madrasah Tsanawiyah (MTs) Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "172",
+    "title": "Jumlah Sekolah Madrasah Aliyah (MA) Menurut Kecamatan di  Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "410",
+    "title": "Jumlah Sekolah Raudatul Athfal (RA) Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "412",
+    "title": "Banyaknya Desa/Kelurahan yang Memiliki Fasilitas Sekolah Menurut Tingkat Pendidikan di Kota Balikpapan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "449",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Tingkat Pendidikan yang Ditamatkan Pengusaha ",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "452",
+    "title": "Banyaknya Usaha Mikro dan Kecil menurut Provinsi dan Kelompok Umur Pengusaha",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "461",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil menurut Provinsi dan Tingkat Pendidikan yang Ditamatkan Pekerja, 2021 \t",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "493",
+    "title": "Jumlah Perusahaan dan Tingkat Pendidikan Tenaga Kerja menurut Kabupaten/Kota, 2021",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "573",
+    "title": "Jumlah sekolah menurut tingkat pendidikan di Kota Balikpapan berdasarkan keccamatan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "575",
+    "title": "Jumlah Guru menurut tingkat pendidikan di Kota Balikpapan berdasarkan kecamatan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "580",
+    "title": "Jumlah Guru sekolah menurut tingkat pendidikan di Kota Balikpapan berdasarkan kecamatan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "583",
+    "title": "Jumlah murid di sekolah menurut tingkat pendidikan di Kota Balikpapan berdasarkan kecamatan",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "124",
+    "title": "Banyaknya Pendonor Darah Menurut Golongan Darah",
+    "subject": "Kesehatan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "126",
+    "title": "Banyaknya Pendonor Darah dan Jumlah Darah yang Terkumpul pada Palang Merah Indonesia (PMI)",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "127",
+    "title": "Jumlah Bayi Lahir, Bayi Berat Badan Lahir Rendah (BBLR) dan bergizi buruk ",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "128",
+    "title": "Jumlah Ibu Hamil, Melakukan Kunjungan K4, Kurang Energi Kronis (KEK), dan Mendapat Tablet zat Besi (Fe)",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "130",
+    "title": "Angka Kesakitan Menurut Jenis Kelamin",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "251",
+    "title": "Banyaknya Desa/Kelurahan yang Memiliki Sarana Kesehatan Menurut Jenis Sarana Kesehatan di Kecamatan Balikpapan Barat",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "252",
+    "title": "Banyaknya Desa/Kelurahan yang Memiliki Sarana Kesehatan Menurut Jenis Sarana Kesehatan di Kecamatan Balikpapan Selatan",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "253",
+    "title": "Banyaknya Desa/Kelurahan yang Memiliki Sarana Kesehatan Menurut Jenis Sarana Kesehatan di Kecamatan Balikpapan Tengah",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "254",
+    "title": "Banyaknya Desa/Kelurahan yang Memiliki Sarana Kesehatan Menurut Jenis Sarana Kesehatan di Kecamatan Balikpapan Utara",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "255",
+    "title": "Banyaknya Desa/Kelurahan yang Memiliki Sarana Kesehatan Menurut Jenis Sarana Kesehatan di Kecamatan Balikpapan Timur",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "256",
+    "title": "Banyaknya Desa/Kelurahan yang Memiliki Sarana Kesehatan Menurut Jenis Sarana Kesehatan di Kecamatan Balikpapan Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "275",
+    "title": "Banyaknya Warga Penderita Kekurangan Gizi Menurut Desa/Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "276",
+    "title": "Banyaknya Warga Penderita Kekurangan Gizi Menurut Desa/Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "277",
+    "title": "Banyaknya Warga Penderita Kekurangan Gizi Menurut Desa/Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "278",
+    "title": "Banyaknya Warga Penderita Kekurangan Gizi Menurut Desa/Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "279",
+    "title": "Banyaknya Warga Penderita Kekurangan Gizi Menurut Desa/Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "280",
+    "title": "Banyaknya Warga Penderita Kekurangan Gizi Menurut Desa/Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "299",
+    "title": "Jumlah Tenaga Kesehatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "300",
+    "title": "Jumlah Tenaga Kesehatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "301",
+    "title": "Jumlah Tenaga Kesehatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "302",
+    "title": "Jumlah Tenaga Kesehatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "303",
+    "title": "Jumlah Tenaga Kesehatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "304",
+    "title": "Jumlah Tenaga Kesehatan Menurut Desa/Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "155",
+    "title": "Banyaknya Anggota DPRD Kota Balikpapan Menurut komisi dan Jenis Kelamin",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "156",
+    "title": "Banyaknya Anggota DPRD Kota Balikpapan Menurut Tingkat Pendidikan dan Jenis Kelamin Menurut Pendidikan dan Jenis Kelamin",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "157",
+    "title": "Banyaknya Anggota DPRD Kota Balikpapan Menurut Kelompok Umur dan Jenis Kelamin",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "210",
+    "title": "Jumlah Organisasi dan Partai Politik yang Terdaftar di Kantor Kesbangpol Balikpapan",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "246",
+    "title": "Banyaknya Peristiwa Kejahatan dan Pelanggaran yang Dilaporkan dan Diselesaikan di Kota Balikpapan",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "248",
+    "title": "Jumlah Kasus dan Tersangka Kasus Narkoba yang Ditangani oleh BNN Kota Balikpapan",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "372",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Presiden RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "375",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Presiden RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "376",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Presiden RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "377",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Presiden RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "378",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Presiden RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "379",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Presiden RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "380",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Gubernur Kalimantan Timur di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "381",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Gubernur Kalimantan Timur di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "382",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Gubernur Kalimantan Timur di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "383",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Gubernur Kalimantan Timur di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "384",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Gubernur Kalimantan Timur di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "385",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Gubernur Kalimantan Timur di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "386",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Walikota Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "388",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Walikota Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "390",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Walikota Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "391",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Walikota Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "393",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Legislatif DPR RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "394",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Legislatif DPR-RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "395",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Legislatif DPR-RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "396",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Legislatif DPR-RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "397",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Legislatif DPR-RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "398",
+    "title": "Banyaknya Penduduk Punya Hak Pilih dan Penduduk Memilih pada Pemilihan Umum Calon Legislatif DPR-RI di Kota Balikpapan Menurut Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Politik dan Keamanan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "232",
+    "title": "[Metode Baru] Rata-Rata Lama Sekolah (RLS) Perempuan",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "233",
+    "title": "[Metode Baru] Rata-Rata Lama Sekolah (RLS) Laki-Laki ",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "234",
+    "title": "[Metode Baru] Indeks Pembangunan Manusia (IPM menggunakan UHH SP2010) Laki-Laki",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "235",
+    "title": "[Metode Baru] Indeks Pembangunan Manusia (IPM menggunakan UHH SP2010) Perempuan",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "236",
+    "title": "[Metode Baru] Harapan Lama Sekolah (HLS) Laki-Laki",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "237",
+    "title": "[Metode Baru] Harapan Lama Sekolah (HLS) Perempuan",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "238",
+    "title": "[Metode Baru] Pengeluaran Per Kapita Menurut Gender",
+    "subject": "Gender",
+    "unit": "Ribu Rupiah/Tahun"
+  },
+  {
+    "var_id": "639",
+    "title": "Indeks Ketimpangan Gender (IKG) di Kota Balikpapan",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "640",
+    "title": "Proporsi perempuan usia 15-49 tahun pernah kawin yang melahirkan tidak di fasilitas Kesehatan (MTF) di Kota Balikpapan",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "641",
+    "title": "Proporsi perempuan pernah kawin usia 15-49 tahun yang pernah melahirkan anak lahir hidup pada usia di bawah 20 tahun (MHPK20) di Kota Balikpapan",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "642",
+    "title": "Keterlibatan Perempuan di Parlemen di Kota Balikpapan",
+    "subject": "Gender",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "643",
+    "title": "Tingkat Partisipasi Angkatan Kerja (TPAK) Menurut Jenis Kelamin di Kota Balikpapan",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "660",
+    "title": "Proporsi Perempuan Pernah Kawin 15-49 tahun yang Pernah Melahirkan Anak Lahir Hidup dalam 2 Tahun Terakhir Tidak di Fasilitas Kesehatan Kota Balikpapan",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "57",
+    "title": "Luas Panen Padi dan Palawija",
+    "subject": "Tanaman Pangan",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "59",
+    "title": "Produksi Padi dan Palawija",
+    "subject": "Tanaman Pangan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "63",
+    "title": "Luas Panen Padi dan Palawija Menurut Kecamatan",
+    "subject": "Tanaman Pangan",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "83",
+    "title": "Produksi Padi dan Palawija Menurut Kecamatan",
+    "subject": "Tanaman Pangan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "84",
+    "title": "Luas Panen, Produksi, dan Hasil per Hektar Tanaman Padi Menurut Kecamatan",
+    "subject": "Tanaman Pangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "66",
+    "title": "Luas Tanaman Perkebunan Rakyat Menurut Jenis Tanaman",
+    "subject": "Perkebunan",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "67",
+    "title": "Produksi Perkebunan Rakyat Menurut Jenis Tanaman",
+    "subject": "Perkebunan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "584",
+    "title": "Luas panen sayur menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "585",
+    "title": "Luas panen biofarmaka menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "586",
+    "title": "Luas panen tanaman hias menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "587",
+    "title": "Luas panen buah menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "588",
+    "title": "Produksi panen sayur menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "589",
+    "title": "Produksi panen sayur menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "591",
+    "title": "Produksi panen buah menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "593",
+    "title": "Produksi panen buah menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "594",
+    "title": "Produksi panen tanaman biofarmaka menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "595",
+    "title": "Produksi panen tanaman hias menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "596",
+    "title": "Produksi panen buah-buahan menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "597",
+    "title": "Produksi panen buah- buahan (Kuintal)menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "598",
+    "title": "Produksi panen sayuran menurut kecamatan dan jenis tanaman di kota Balikpapan",
+    "subject": "Perkebunan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "85",
+    "title": "Luas Panen dan Produksi Tanaman Sayur-sayuran Menurut Kecamatan",
+    "subject": "Hortikultura",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "88",
+    "title": "Produksi Tanaman Sayur-sayuran Menurut Jenisnya",
+    "subject": "Hortikultura",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "89",
+    "title": "Total Luas Panen dan Produksi Tanaman Buah-buahan Menurut Kecamatan",
+    "subject": "Hortikultura",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "91",
+    "title": "Produksi Buah-buahan Menurut Jenisnya",
+    "subject": "Hortikultura",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "92",
+    "title": "Produksi Tanaman Biofarmaka Menurut Jenisnya",
+    "subject": "Hortikultura",
+    "unit": "KG"
+  },
+  {
+    "var_id": "54",
+    "title": "Produksi Perikanan Menurut Jenis Ikan",
+    "subject": "Perikanan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "243",
+    "title": "Produksi dan Nilai Produksi Perikanan Menurut Sub Sektor di Kota Balikpapan",
+    "subject": "Perikanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "149",
+    "title": "Jumlah Desa/Kelurahan Menurut Kecamatan di Kota Balikpapan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "158",
+    "title": "Jumlah Rukun Tetangga Menurut Kecamatan, di Kota Balikpapan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "159",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Dinas/Instansi Pemerintah dan Jenis Kelamin di Kota Balikpapan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "165",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Jabatan dan  Jenis Kelamin, di Kota Balikpapan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "166",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Golongan dan Jenis Kelamin di Kota Balikpapan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "168",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Tingkat Pendidikan dan Jenis Kelamin di Kota Balikpapan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "287",
+    "title": "Jumlah Pegawai Negeri Sipil Pemerintah Daerah Kecamatan Balikpapan Barat Menurut Tingkat Pendidikan dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "288",
+    "title": "Jumlah Pegawai Negeri Sipil Pemerintah Daerah Kecamatan Balikpapan Kota Menurut Tingkat Pendidikan dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "289",
+    "title": "Jumlah Pegawai Negeri Sipil Pemerintah Daerah Kecamatan Balikpapan Selatan Menurut Tingkat Pendidikan dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "290",
+    "title": "Jumlah Pegawai Negeri Sipil Pemerintah Daerah Kecamatan Balikpapan Tengah Menurut Tingkat Pendidikan dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "291",
+    "title": "Jumlah Pegawai Negeri Sipil Pemerintah Daerah Kecamatan Balikpapan Timur Menurut Tingkat Pendidikan dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "292",
+    "title": "Jumlah Pegawai Negeri Sipil Pemerintah Daerah Kecamatan Balikpapan Utara Menurut Tingkat Pendidikan dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "293",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Pemerintah Daerah dan Jenis Kelamin di Kecamatan Balikpapan Selatan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "294",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Pemerintah Daerah dan Jenis Kelamin di Kecamatan Balikpapan Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "295",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Pemerintah Daerah dan Jenis Kelamin di Kecamatan Balikpapan Timur",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "296",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Pemerintah Daerah dan Jenis Kelamin di Kecamatan Balikpapan Utara",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "297",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Pemerintah Daerah dan Jenis Kelamin di Kecamatan Balikpapan Barat",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "298",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Pemerintah Daerah dan Jenis Kelamin di Kecamatan Balikpapan Tengah",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "414",
+    "title": "Banyaknya Sarana Lembaga Keuangan Bank Menurut Desa/Kelurahan dan Jenis Bank Kecamatan Balikpapan Selatan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "415",
+    "title": "Banyaknya Sarana Lembaga Keuangan Bank Menurut Desa/Kelurahan dan Jenis Bank Kecamatan Balikpapan Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "416",
+    "title": "Banyaknya Sarana Lembaga Keuangan Bank Menurut Desa/Kelurahan dan Jenis Bank Kecamatan Balikpapan Timur",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "417",
+    "title": "Banyaknya Sarana Lembaga Keuangan Bank Menurut Desa/Kelurahan dan Jenis Bank Kecamatan Balikpapan Utara",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "418",
+    "title": "Banyaknya Sarana Lembaga Keuangan Bank Menurut Desa/Kelurahan dan Jenis Bank Kecamatan Balikpapan Tengah",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "419",
+    "title": "Banyaknya Sarana Lembaga Keuangan Bank Menurut Desa/Kelurahan dan Jenis Bank Kecamatan Balikpapan Barat",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "421",
+    "title": "Banyaknya Sarana Perdagangan menurut Desa/Kelurahan dan Jenis Sarana Perdagangan di Kecamatan Balikpapan Selatan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "422",
+    "title": "Banyaknya Sarana Perdagangan menurut Desa/Kelurahan dan Jenis Sarana Perdagangan di Kecamatan Balikpapan Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "423",
+    "title": "Banyaknya Sarana Perdagangan menurut Desa/Kelurahan dan Jenis Sarana Perdagangan di Kecamatan Balikpapan Timur",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "424",
+    "title": "Banyaknya Sarana Perdagangan menurut Desa/Kelurahan dan Jenis Sarana Perdagangan di Kecamatan Balikpapan Utara",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "425",
+    "title": "Banyaknya Sarana Perdagangan menurut Desa/Kelurahan dan Jenis Sarana Perdagangan di Kecamatan Balikpapan Tengah",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "426",
+    "title": "Banyaknya Sarana Perdagangan menurut Desa/Kelurahan dan Jenis Sarana Perdagangan di Kecamatan Balikpapan Barat",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "635",
+    "title": "Indeks Kemahalan Konstruksi di Kota Balikpapan",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "140",
+    "title": "Jumlah Curah Hujan Menurut Bulan di Kota Balikpapan",
+    "subject": "Iklim",
+    "unit": "mm/tahun"
+  },
+  {
+    "var_id": "144",
+    "title": "Suhu Udara Menurut Bulan di Kota Balikpapan",
+    "subject": "Iklim",
+    "unit": "Derajat Celcius"
+  },
+  {
+    "var_id": "145",
+    "title": "Kelembaban Menurut Bulan di Kota Balikpapan ",
+    "subject": "Iklim",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "146",
+    "title": "Tekanan Udara Menurut Bulan di Kota Balikpapan",
+    "subject": "Iklim",
+    "unit": "mb"
+  },
+  {
+    "var_id": "147",
+    "title": "Penyinaran Matahari Menurut Bulan di Kota Balikpapan",
+    "subject": "Iklim",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "148",
+    "title": "Jumlah Hari Hujan Menurut Bulan di Kota Balikpapan",
+    "subject": "Iklim",
+    "unit": "Hari"
+  },
+  {
+    "var_id": "137",
+    "title": "Luas Wilayah Kota Balikpapan Dirinci Menurut Kelas Kemiringan/Lereng (Ha)",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "139",
+    "title": "Luas Wilayah Kota Balikpapan Dirinci Menurut Ketinggian Diatas Permukaan Laut(Ha)",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "263",
+    "title": "Luas Daerah Menurut Desa/Kelurahan di Kecamatan Balikpapan Barat",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "264",
+    "title": "Luas Daerah Menurut Desa/Kelurahan di Kecamatan Balikpapan Tengah",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "265",
+    "title": "Luas Daerah Menurut Desa/Kelurahan di Kecamatan Balikpapan Kota",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "266",
+    "title": "Luas Daerah Menurut Desa/Kelurahan di Kecamatan Balikpapan Selatan",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "267",
+    "title": "Luas Daerah Menurut Desa/Kelurahan di Kecamatan Balikpapan Utara",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "268",
+    "title": "Luas Daerah Menurut Desa/Kelurahan di Kecamatan Balikpapan Timur",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "45",
+    "title": "[Seri 2010] Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "46",
+    "title": "[Seri 2010] Laju Pertumbuhan PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "47",
+    "title": "[Seri 2010] Laju Indeks Implisit PDRB Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "106",
+    "title": "[Seri 2010] Indeks Implisit PDRB Kota Balikpapan Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "337",
+    "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku Menurut Lapangan Usaha Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "338",
+    "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan Menurut Lapangan Usaha Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "339",
+    "title": "Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku  Menurut Lapangan Usaha Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "340",
+    "title": "Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Lapangan Usaha Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "341",
+    "title": "Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Lapangan Usaha Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "342",
+    "title": "Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Lapangan Usaha Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "615",
+    "title": "[Seri 2010] Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "616",
+    "title": "[Seri 2010] Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "637",
+    "title": "[Seri 2010] PDRB per Kapita Atas Dasar Harga Berlaku dan Atas Dasar Harga Konstan",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "644",
+    "title": "[Seri 2010] Triwulanan - Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Berlaku Menurut 17 Kategori Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "645",
+    "title": "[Seri 2010] Triwulanan - Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut 17 Kategori Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "646",
+    "title": "[Seri 2010] Triwulanan - Distribusi Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Berlaku Menurut 17 Kategori Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "647",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut 17 Kategori Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "648",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut 17 Kategori Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "649",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut 17 Kategori Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "48",
+    "title": "[Seri 2010] PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "50",
+    "title": "[Seri 2010] PDRB Atas Dasar Harga Konstan Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "51",
+    "title": "[Seri 2010] Laju Pertumbuhan PDRB Atas Dasar Harga Konstan 2010 Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "52",
+    "title": "[Seri 2010] Distribusi PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "336",
+    "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku Menurut Pengeluaran Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "343",
+    "title": "Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Konstan 2010 Menurut Pengeluaran Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "344",
+    "title": "Distribusi Produk Domestik Regional Bruto (PDRB) Triwulanan Atas Dasar Harga Berlaku Menurut Pengeluaran Kota Balikpapan",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "345",
+    "title": "Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "346",
+    "title": "Laju Pertumbuhan (y-o-y) Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "347",
+    "title": "Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Triwulanan Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "612",
+    "title": " Produk Domestik Regional Bruto Atas Dasar Harga Berlaku Menurut Pengeluaran ",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "613",
+    "title": "Produk Domestik Regional Bruto Atas Dasar Harga Konstan Menurut Pengeluaran ",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "650",
+    "title": "[Seri 2010] Triwulanan - Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Berlaku Menurut 6 Komponen Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "651",
+    "title": "[Seri 2010] Triwulanan - Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut 6 Komponen Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Milyar Rupiah"
+  },
+  {
+    "var_id": "652",
+    "title": "[Seri 2010] Triwulanan - Distribusi Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Berlaku Menurut 6 Komponen Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "653",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (q-to-q) Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut 6 Komponen Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "654",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (y-on-y) Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut 6 Komponen Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "655",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (c-to-c) Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Konstan Menurut 6 Komponen Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  }
+]

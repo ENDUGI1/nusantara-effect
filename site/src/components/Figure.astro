@@ -1,0 +1,55 @@
+---
+/**
+ * Pembungkus chart: SVG hasil build + judul + catatan + padanan tabel.
+ *
+ * Tabel padanan wajib ada (aturan `data-table` / `screen-reader-summary` di
+ * ui-ux-pro-max): chart SVG sendirian tidak terbaca screen reader. Tabelnya
+ * disembunyikan secara visual, bukan dihapus.
+ */
+interface Props {
+  judul: string;
+  sublabel?: string;
+  svg: string;
+  catatan?: string;
+  ringkasan: string;
+  kolom: string[];
+  baris: (string | number)[][];
+}
+const { judul, sublabel, svg, catatan, ringkasan, kolom, baris } = Astro.props;
+---
+
+<figure class="chart my-12" role="group" aria-label={judul}>
+  <figcaption class="mb-4">
+    <h3 class="m-0 text-xl">{judul}</h3>
+    {
+      sublabel && (
+        <p class="mt-1 mb-0 text-sm" style="color:var(--muted)">
+          {sublabel}
+        </p>
+      )
+    }
+  </figcaption>
+
+  <div class="overflow-x-auto">
+    <p class="sr-table">{ringkasan}</p>
+    <Fragment set:html={svg} />
+  </div>
+
+  {
+    catatan && (
+      <p class="mt-3 text-sm leading-relaxed" style="color:var(--muted)">
+        {catatan}
+      </p>
+    )
+  }
+
+  <table class="sr-table">
+    <caption>{judul} — data tabel</caption>
+    <thead>
+      <tr>{kolom.map((k) => <th scope="col">{k}</th>)}</tr>
+    </thead>
+    <tbody>
+      {baris.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
+    </tbody>
+  </table>
+</figure>

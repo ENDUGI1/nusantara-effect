@@ -1,0 +1,116 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-06-05 03:21:45",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 95,
+      "label": "[Seri 2010] Laju Pertumbuhan PDRB Kabupaten/Kota Atas Dasar Harga Konstan 2010",
+      "unit": "Persen",
+      "subj": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+      "def": "",
+      "decimal": 2,
+      "note": "Sumber: Badan Pusat Statistik"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kabupaten/Kota",
+  "vervar": [
+    {
+      "val": 6401,
+      "label": "Paser"
+    },
+    {
+      "val": 6402,
+      "label": "Kutai Barat"
+    },
+    {
+      "val": 6403,
+      "label": "Kutai Kartanegara"
+    },
+    {
+      "val": 6404,
+      "label": "Kutai Timur"
+    },
+    {
+      "val": 6405,
+      "label": "Berau"
+    },
+    {
+      "val": 6409,
+      "label": "Penajam Paser Utara"
+    },
+    {
+      "val": 6411,
+      "label": "Mahakam Ulu"
+    },
+    {
+      "val": 6471,
+      "label": "Balikpapan"
+    },
+    {
+      "val": 6472,
+      "label": "Samarinda"
+    },
+    {
+      "val": 6474,
+      "label": "Bontang"
+    },
+    {
+      "val": 6499,
+      "label": "Kalimantan Timur"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 117,
+      "label": "2017"
+    },
+    {
+      "val": 118,
+      "label": "2018"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "64019501170": 1.17,
+    "64019501180": 3.69,
+    "64029501170": 3.64,
+    "64029501180": 5.06,
+    "64039501170": 1.63,
+    "64039501180": 2.16,
+    "64049501170": 3.28,
+    "64049501180": 2.38,
+    "64059501170": 3.01,
+    "64059501180": 2.07,
+    "64099501170": 2.44,
+    "64099501180": 1.28,
+    "64119501170": 4.29,
+    "64119501180": 5.4,
+    "64719501170": 3.84,
+    "64719501180": 4.97,
+    "64729501170": 3.85,
+    "64729501180": 4.96,
+    "64749501170": 0.55,
+    "64749501180": -4.08,
+    "64999501170": 3.13,
+    "64999501180": 2.64
+  },
+  "related": []
+}

@@ -1,0 +1,116 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2025-02-28 07:12:27",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 93,
+      "label": "[Seri 2010] PDRB Kabupaten/Kota Atas Dasar Harga Konstan ",
+      "unit": "Miliar Rupiah",
+      "subj": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+      "def": "",
+      "decimal": 2,
+      "note": "Sumber: Badan Pusat Statistik"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kabupaten/Kota",
+  "vervar": [
+    {
+      "val": 6401,
+      "label": "Paser"
+    },
+    {
+      "val": 6402,
+      "label": "Kutai Barat"
+    },
+    {
+      "val": 6403,
+      "label": "Kutai Kartanegara"
+    },
+    {
+      "val": 6404,
+      "label": "Kutai Timur"
+    },
+    {
+      "val": 6405,
+      "label": "Berau"
+    },
+    {
+      "val": 6409,
+      "label": "Penajam Paser Utara"
+    },
+    {
+      "val": 6411,
+      "label": "Mahakam Ulu"
+    },
+    {
+      "val": 6471,
+      "label": "Balikpapan"
+    },
+    {
+      "val": 6472,
+      "label": "Samarinda"
+    },
+    {
+      "val": 6474,
+      "label": "Bontang"
+    },
+    {
+      "val": 6499,
+      "label": "Kalimantan Timur"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 119,
+      "label": "2019"
+    },
+    {
+      "val": 120,
+      "label": "2020"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "64019301190": 35734.75,
+    "64019301200": 34712.07,
+    "64029301190": 21253.83,
+    "64029301200": 20644.38,
+    "64039301190": 126272.37,
+    "64039301200": 120953.68,
+    "64049301190": 95815.41,
+    "64049301200": 92868.68,
+    "64059301190": 28275.57,
+    "64059301200": 27337.09,
+    "64099301190": 6762.58,
+    "64099301200": 6604.62,
+    "64119301190": 1767.8,
+    "64119301200": 1763.93,
+    "64719301190": 83793.41,
+    "64719301200": 83034.71,
+    "64729301190": 45491.36,
+    "64729301200": 45041.33,
+    "64749301190": 40427.7,
+    "64749301200": 39320.23,
+    "64999301190": 486523.18,
+    "64999301200": 472393.33
+  },
+  "related": []
+}

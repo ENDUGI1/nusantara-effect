@@ -1,0 +1,116 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2025-09-18 03:38:06",
+  "subject": [
+    {
+      "val": 563,
+      "label": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor"
+    }
+  ],
+  "var": [
+    {
+      "val": 111,
+      "label": "Persentase Penduduk Miskin (P0) menurut Kabupaten/Kota",
+      "unit": "Persen",
+      "subj": "Kemiskinan dan Ketimpangan",
+      "def": "",
+      "decimal": 2,
+      "note": "Referensi waktu adalah bulan Maret.\n<br/>\nSumber : Survei Sosial Ekonomi Nasional, Badan Pusat Statistik"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kabupaten/Kota",
+  "vervar": [
+    {
+      "val": 6401,
+      "label": "Paser"
+    },
+    {
+      "val": 6402,
+      "label": "Kutai Barat"
+    },
+    {
+      "val": 6403,
+      "label": "Kutai Kartanegara"
+    },
+    {
+      "val": 6404,
+      "label": "Kutai Timur"
+    },
+    {
+      "val": 6405,
+      "label": "Berau"
+    },
+    {
+      "val": 6409,
+      "label": "Penajam Paser Utara"
+    },
+    {
+      "val": 6411,
+      "label": "Mahakam Ulu"
+    },
+    {
+      "val": 6471,
+      "label": "Balikpapan"
+    },
+    {
+      "val": 6472,
+      "label": "Samarinda"
+    },
+    {
+      "val": 6474,
+      "label": "Bontang"
+    },
+    {
+      "val": 6499,
+      "label": "Kalimantan Timur"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 115,
+      "label": "2015"
+    },
+    {
+      "val": 116,
+      "label": "2016"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "640111101150": 8.76,
+    "640111101160": 8.68,
+    "640211101150": 8.33,
+    "640211101160": 8.65,
+    "640311101150": 7.99,
+    "640311101160": 7.63,
+    "640411101150": 9.31,
+    "640411101160": 9.16,
+    "640511101150": 5.33,
+    "640511101160": 5.37,
+    "640911101150": 7.92,
+    "640911101160": 7.49,
+    "641111101150": 10.5,
+    "641111101160": 10.65,
+    "647111101150": 2.91,
+    "647111101160": 2.81,
+    "647211101150": 4.82,
+    "647211101160": 4.72,
+    "647411101150": 5.06,
+    "647411101160": 5.18,
+    "649911101150": 6.23,
+    "649911101160": 6.11
+  },
+  "related": []
+}

@@ -1,0 +1,158 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-03-06 10:40:13",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 37,
+      "label": "[Seri 2010] Produk Domestik Regional Bruto Kabupaten Penajam Paser Utara Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+      "unit": "Milyar Rupiah",
+      "subj": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "def": "[Seri 2010] Produk Domestik Regional Bruto Kabupaten Penajam Paser Utara Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+      "decimal": 2,
+      "note": ""
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Ketegori/Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan, dan Perikanan"
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan "
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi "
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan"
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estate"
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan"
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib"
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan"
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial "
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa Lainnya"
+    },
+    {
+      "val": 18,
+      "label": "PRODUK DOMESTIK REGIONAL BRUTO"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 117,
+      "label": "2017"
+    },
+    {
+      "val": 118,
+      "label": "2018"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "103701170": 90.59,
+    "103701180": 97.14,
+    "113701170": 44.29,
+    "113701180": 45.93,
+    "123701170": 81.65,
+    "123701180": 86.91,
+    "133701170": 1.09,
+    "133701180": 1.12,
+    "13701170": 1325.42,
+    "13701180": 1334.5,
+    "143701170": 231.94,
+    "143701180": 239.31,
+    "153701170": 208.5,
+    "153701180": 217.24,
+    "163701170": 1.64,
+    "163701180": 1.74,
+    "173701170": 52.68,
+    "173701180": 55.81,
+    "183701170": 6506.88,
+    "183701180": 6590.45,
+    "23701170": 2174.07,
+    "23701180": 2154.94,
+    "33701170": 1046.01,
+    "33701180": 1019.35,
+    "43701170": 5.19,
+    "43701180": 5.11,
+    "53701170": 5.63,
+    "53701180": 5.93,
+    "63701170": 564,
+    "63701180": 609.45,
+    "73701170": 542.85,
+    "73701180": 579.2,
+    "83701170": 102.81,
+    "83701180": 107.43,
+    "93701170": 28.53,
+    "93701180": 29.34
+  },
+  "related": []
+}

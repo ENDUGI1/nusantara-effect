@@ -1,0 +1,171 @@
+indikator,var_id,title,subject,unit
+1_PDRB_ADHK,101,[Seri 2010] Tahunan - PDRB Atas Dasar Harga Berlaku (ADHB) Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Miliar Rupiah
+1_PDRB_ADHK,102,[Seri 2010] Tahunan - PDRB Atas Dasar Harga Konstan (ADHK) Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Miliar Rupiah
+1_PDRB_ADHK,104,[Seri 2010] Tahunan - Laju Pertumbuhan PDRB Atas Dasar Harga Konstan (ADHK) 2010 Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,105,[Seri 2010] Tahunan - Laju Indeks Implisit PDRB Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,263,[Seri 2010] Tahunan - Indeks Harga Implisit PDRB Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Tidak Ada Satuan
+1_PDRB_ADHK,400,[Seri 2010] Triwulanan - Laju Pertumbuhan PDRB Menurut Pengeluaran (q-to-q),Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,401,[Seri 2010] Triwulanan - Laju Pertumbuhan PDRB Menurut Pengeluaran (y-on-y),Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,550,[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Miliar Rupiah
+1_PDRB_ADHK,551,[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Konstan Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Miliar Rupiah
+1_PDRB_ADHK,567,[Seri 2010] Triwulanan - Distribusi PDRB Pengeluaran Atas Dasar Harga Berlaku,Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,568,[Seri 2010] Triwulanan - Sumber Pertumbuhan PDRB  Pengeluaran Atas Dasar Harga Konstan (y-on-y) ,Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,569,[Seri 2010] Triwulanan - Sumber Pertumbuhan PDRB  Pengeluaran Atas Dasar Harga Konstan (q-to-q),Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,570,[Seri 2010] Triwulanan - Laju Indeks Implisit (q-to-q) PDRB Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,571,[Seri 2010] Triwulanan - Laju Indeks Implisit (y-on-y) PDRB Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,911,[Seri 2010] Tahunan - Distribusi PDRB Atas Dasar Harga Berlaku (ADHB) Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,972,[Seri 2010] Triwulanan - Laju Pertumbuhan PDRB Menurut Pengeluaran (c-to-c),Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,986,[Seri 2010] Triwulanan - Indeks Harga Implisit PDRB Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Tidak Ada Satuan
+1_PDRB_ADHK,1001,[Seri 2010] Tahunan - Sumber Pertumbuhan PDRB Menurut Pengeluaran,Produk Domestik Regional Bruto (Pengeluaran),Persen
+1_PDRB_ADHK,8,[Seri 2010] Triwulanan - Laju Pertumbuhan (Y-on-Y) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,85,[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Miliar Rupiah
+1_PDRB_ADHK,88,[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Miliar Rupiah
+1_PDRB_ADHK,89,[Seri 2010] Triwulanan - Laju Pertumbuhan (Q-to-Q) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,90,[Seri 2010] Trwiulanan - Laju Implisit (Q-to-Q) PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,91,[Seri 2010] Triwulanan - Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,160,[Seri 2000] PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Juta Rupiah
+1_PDRB_ADHK,161,[Seri 2000] PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Juta Rupiah
+1_PDRB_ADHK,162,[Seri 2000] Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,163,[Seri 2000] Laju Pertumbuhan PDRB Atas Dasar Harga Konstan 2000 Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,164,[Seri 2000] Laju Indeks Implisit PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,176,[Seri 2010] Triwulanan - Laju Pertumbuhan (C-to-C) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,177,[Seri 2010] Triwulanan - Laju Implisit (Y-on-Y) PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,219,[Seri 2010] Triwulanan - Indeks Implisit PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+1_PDRB_ADHK,220,[Seri 2010] Triwulanan - Sumber Pertumbuhan (Y-on-Y) PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,221,[Seri 2010] Triwulanan - Sumber Pertumbuhan (Q-to-Q) PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,238,[Seri 2010] Tahunan - Produk Domestik Regional Bruto Provinsi Kalimantan Timur Atas Dasar Harga Berlaku Menurut kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Miliar Rupiah
+1_PDRB_ADHK,239,[Seri 2010] Tahunan - Produk Domestik Regional Bruto Provinsi Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Miliar Rupiah
+1_PDRB_ADHK,240,[Seri 2010] Tahunan - Distribusi Persentase Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Berlaku Menurut Kategori dan Lapangan Usaha ,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,241,[Seri 2010] Tahunan - Laju Pertumbuhan Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut Kategori dan  Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,242,[Seri 2010] Tahunan - Indeks Perkembangan Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+1_PDRB_ADHK,243,[Seri 2010] Tahunan - Indeks Harga Implisit Produk Domestik Regional Bruto Kalimantan Timur Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+1_PDRB_ADHK,244,[Seri 2010] Tahunan - Laju Pertumbuhan Indeks Harga Implisit Produk Domestik Regional Bruto Kalimantan Timur Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,463,[Seri 2000] Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Juta Rupiah
+1_PDRB_ADHK,464,[Seri 2000] Produk Domestik Regional Bruto Atas Dasar Harga Konstan 2000 Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Juta Rupiah
+1_PDRB_ADHK,465,[Seri 2000] Distribusi Persentase Produk Domestik Regional Bruto Atas Dasar Harga Berlaku Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,466,[Seri 2000] Laju Pertumbuhan Produk Domestik Regional Bruto Atas Dasar Harga Konstan 2000 Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+1_PDRB_ADHK,467,[Seri 2000] Indeks Implisit Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+1_PDRB_ADHK,468,[Seri 2000] Laju Indeks Implisit Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+1_PDRB_ADHK,525,[Seri 2010] Tahunan - PDRB per Kapita Atas Dasar Harga Berlaku dan Atas Dasar Harga Konstan,Produk Domestik Regional Bruto (Lapangan Usaha),Ribu Rupiah
+1_PDRB_ADHK,92,[Seri 2010] PDRB Kabupaten/Kota Atas Dasar Harga Berlaku,Produk Domestik Regional Bruto (Kabupaten/Kota),Miliar Rupiah
+1_PDRB_ADHK,93,[Seri 2010] PDRB Kabupaten/Kota Atas Dasar Harga Konstan ,Produk Domestik Regional Bruto (Kabupaten/Kota),Miliar Rupiah
+1_PDRB_ADHK,94,[Seri 2010] Indeks Implisit PDRB Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Tidak Ada Satuan
+1_PDRB_ADHK,95,[Seri 2010] Laju Pertumbuhan PDRB Kabupaten/Kota Atas Dasar Harga Konstan 2010,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,96,[Seri 2010] Laju Indeks Implisit PDRB Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,152,[Seri 2000] PDRB Kabupaten/Kota Atas Dasar Harga Berlaku,Produk Domestik Regional Bruto (Kabupaten/Kota),Juta Rupiah
+1_PDRB_ADHK,153,[Seri 2000] PDRB Kabupaten/Kota Atas Dasar Harga Konstan  ,Produk Domestik Regional Bruto (Kabupaten/Kota),Juta Rupiah
+1_PDRB_ADHK,154,[Seri 2000] Indeks Implisit PDRB Kabupaten/Kota Atas Dasar Harga Berlaku  ,Produk Domestik Regional Bruto (Kabupaten/Kota),Tidak Ada Satuan
+1_PDRB_ADHK,155,[Seri 2000] Laju Pertumbuhan PDRB Kabupaten/Kota Atas Dasar Harga Konstan 2000,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,156,[Seri 2000] Laju Indeks Implisit PDRB Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,157,[Seri 2000] Kontribusi PDRB Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,158,[Seri 2010] Kontribusi PDRB Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,262,[Seri 2010] PDRB Perkapita Atas Dasar Harga Berlaku Menurut Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Juta Rupiah
+1_PDRB_ADHK,526,[Seri 2010] PDRB Perkapita Atas Dasar Harga Konstan Menurut Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Juta Rupiah
+1_PDRB_ADHK,1017,[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Berlaku Menurut Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Miliar Rupiah
+1_PDRB_ADHK,1018,[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Konstan Menurut Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Miliar Rupiah
+1_PDRB_ADHK,1019,[Seri 2010] Triwulanan - Distribusi PDRB Atas Dasar Harga Berlaku Menurut Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,1021,[Seri 2010] Triwulanan - Laju Pertumbuhan (q-to-q) PDRB Menurut Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,1022,[Seri 2010] Triwulanan - Laju Pertumbuhan (y-on-y) PDRB Menurut Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+1_PDRB_ADHK,1023,[Seri 2010] Triwulanan - Laju Pertumbuhan (c-to-c) PDRB Menurut Kabupaten/Kota,Produk Domestik Regional Bruto (Kabupaten/Kota),Persen
+2_PDRB_sektoral,8,[Seri 2010] Triwulanan - Laju Pertumbuhan (Y-on-Y) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,85,[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Miliar Rupiah
+2_PDRB_sektoral,88,[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Miliar Rupiah
+2_PDRB_sektoral,89,[Seri 2010] Triwulanan - Laju Pertumbuhan (Q-to-Q) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,90,[Seri 2010] Trwiulanan - Laju Implisit (Q-to-Q) PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,91,[Seri 2010] Triwulanan - Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,160,[Seri 2000] PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Juta Rupiah
+2_PDRB_sektoral,161,[Seri 2000] PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Juta Rupiah
+2_PDRB_sektoral,162,[Seri 2000] Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,163,[Seri 2000] Laju Pertumbuhan PDRB Atas Dasar Harga Konstan 2000 Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,164,[Seri 2000] Laju Indeks Implisit PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,176,[Seri 2010] Triwulanan - Laju Pertumbuhan (C-to-C) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,177,[Seri 2010] Triwulanan - Laju Implisit (Y-on-Y) PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,219,[Seri 2010] Triwulanan - Indeks Implisit PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+2_PDRB_sektoral,220,[Seri 2010] Triwulanan - Sumber Pertumbuhan (Y-on-Y) PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,221,[Seri 2010] Triwulanan - Sumber Pertumbuhan (Q-to-Q) PDRB Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,238,[Seri 2010] Tahunan - Produk Domestik Regional Bruto Provinsi Kalimantan Timur Atas Dasar Harga Berlaku Menurut kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Miliar Rupiah
+2_PDRB_sektoral,239,[Seri 2010] Tahunan - Produk Domestik Regional Bruto Provinsi Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Miliar Rupiah
+2_PDRB_sektoral,240,[Seri 2010] Tahunan - Distribusi Persentase Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Berlaku Menurut Kategori dan Lapangan Usaha ,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,241,[Seri 2010] Tahunan - Laju Pertumbuhan Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut Kategori dan  Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,242,[Seri 2010] Tahunan - Indeks Perkembangan Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+2_PDRB_sektoral,243,[Seri 2010] Tahunan - Indeks Harga Implisit Produk Domestik Regional Bruto Kalimantan Timur Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+2_PDRB_sektoral,244,[Seri 2010] Tahunan - Laju Pertumbuhan Indeks Harga Implisit Produk Domestik Regional Bruto Kalimantan Timur Menurut Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,463,[Seri 2000] Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Juta Rupiah
+2_PDRB_sektoral,464,[Seri 2000] Produk Domestik Regional Bruto Atas Dasar Harga Konstan 2000 Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Juta Rupiah
+2_PDRB_sektoral,465,[Seri 2000] Distribusi Persentase Produk Domestik Regional Bruto Atas Dasar Harga Berlaku Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,466,[Seri 2000] Laju Pertumbuhan Produk Domestik Regional Bruto Atas Dasar Harga Konstan 2000 Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Persen
+2_PDRB_sektoral,467,[Seri 2000] Indeks Implisit Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+2_PDRB_sektoral,468,[Seri 2000] Laju Indeks Implisit Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha,Produk Domestik Regional Bruto (Lapangan Usaha),Tidak Ada Satuan
+2_PDRB_sektoral,1006,Indeks Daya Penyebaran Menurut 17 Lapangan Usaha,Input Output,Tidak Ada Satuan
+2_PDRB_sektoral,1007,Indeks Derajat Kepekaan Menurut 17 Lapangan Usaha,Input Output,Tidak Ada Satuan
+3_PDRB_per_kapita,588,Rata-Rata Pengeluaran per Kapita Sebulan - Kota Menurut Kelompok Komoditas ,Konsumsi dan Pengeluaran,Rupiah
+3_PDRB_per_kapita,590,Rata-Rata Pengeluaran per Kapita Sebulan - Desa Menurut Kelompok Komoditas ,Konsumsi dan Pengeluaran,Rupiah
+3_PDRB_per_kapita,591,Rata-Rata Pengeluaran per Kapita Sebulan (Kota+Desa) Menurut Kelompok Komoditas ,Konsumsi dan Pengeluaran,Rupiah
+3_PDRB_per_kapita,599,Pengeluaran per kapita Disesuaikan Menurut Kabupaten/Kota,Konsumsi dan Pengeluaran,Ribu Rupiah/Orang/Tahun
+3_PDRB_per_kapita,676,Persentase Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan dan Perdesaan Menurut Kabupaten/Kota,Konsumsi dan Pengeluaran,Persen
+3_PDRB_per_kapita,677,Persentase Pengeluaran per Kapita Sebulan Menurut Kelompok Komoditas dan Daerah Tempat Tinggal (Kota),Konsumsi dan Pengeluaran,Persen
+3_PDRB_per_kapita,679,Persentase Pengeluaran per Kapita Sebulan Menurut Kelompok Komoditas dan Daerah Tempat Tinggal (Desa),Konsumsi dan Pengeluaran,Persen
+3_PDRB_per_kapita,680,Persentase Pengeluaran per Kapita Sebulan Menurut Kelompok Komoditas dan Daerah Tempat Tinggal (Desa+Kota),Konsumsi dan Pengeluaran,Persen
+3_PDRB_per_kapita,973,Rata-Rata Pengeluaran Makanan per Kapita Sebulan menurut Kabupaten/Kota,Konsumsi dan Pengeluaran,Rupiah
+3_PDRB_per_kapita,974,Rata-Rata Pengeluaran Bukan Makanan per Kapita Sebulan menurut Kabupaten/Kota,Konsumsi dan Pengeluaran,Rupiah
+3_PDRB_per_kapita,975,Rata-Rata Pengeluaran Total (Makanan+Bukan Makanan) per Kapita Sebulan menurut Kabupaten/Kota,Konsumsi dan Pengeluaran,Rupiah
+3_PDRB_per_kapita,977,Persentase Penduduk Menurut Golongan Pengeluaran Per Kapita Sebulan,Konsumsi dan Pengeluaran,Persen
+3_PDRB_per_kapita,127,Pengeluaran per Kapita Disesuaikan,Indeks Pembangunan Manusia,Ribu Rupiah/Kapita/Tahun
+3_PDRB_per_kapita,129,[Metode Baru] Pengeluaran per Kapita Disesuaikan,Indeks Pembangunan Manusia,Ribu Rupiah/Kapita/Tahun
+3_PDRB_per_kapita,229,Pengeluaran per Kapita Laki-laki Menurut Kabupaten/Kota,Gender,Ribu Rupiah/Kapita/Tahun
+3_PDRB_per_kapita,234,Pengeluaran per Kapita Perempuan Menurut Kabupaten/Kota,Gender,Ribu Rupiah/Kapita/Tahun
+3_PDRB_per_kapita,525,[Seri 2010] Tahunan - PDRB per Kapita Atas Dasar Harga Berlaku dan Atas Dasar Harga Konstan,Produk Domestik Regional Bruto (Lapangan Usaha),Ribu Rupiah
+4_TPT_pengangguran,59,Tingkat Pengangguran Terbuka (TPT) Menurut Kabupaten/Kota,Tenaga Kerja,Persen
+4_TPT_pengangguran,191,Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK),Tenaga Kerja,Persen
+4_TPT_pengangguran,257,Tingkat Pengangguran Terbuka (TPT) Menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Tenaga Kerja,Persen
+5_Penduduk,37,Jumlah Penduduk Angkatan Kerja Menurut Kabupaten/Kota,Tenaga Kerja,Jiwa
+5_Penduduk,71,Jumlah Penduduk Bukan Angkatan Kerja Menurut Kabupaten/Kota,Tenaga Kerja,Jiwa
+5_Penduduk,194,Jumlah Penduduk Berumur 15 Tahun Keatas Menurut Jenis Kegiatan Selama Seminggu yang Lalu,Tenaga Kerja,Jiwa
+5_Penduduk,213,Jumlah Penduduk 15 Tahun ke Atas Menurut Kabupaten/Kota,Tenaga Kerja,Jiwa
+5_Penduduk,216,Jumlah Penduduk 15 Tahun ke Atas (Termasuk Kalimantan Utara),Tenaga Kerja,Jiwa
+5_Penduduk,254,Jumlah Penduduk Angkatan Kerja Menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Tenaga Kerja,Jiwa
+5_Penduduk,255,Jumlah Penduduk Bukan Angkatan Kerja Menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Tenaga Kerja,Jiwa
+5_Penduduk,258,Jumlah Penduduk Berusia 15 Tahun Keatas yang Bekerja Menurut Kabupaten/Kota,Tenaga Kerja,Jiwa
+5_Penduduk,259,Jumlah Penduduk Berusia 15 Tahun Keatas yang Bekerja Menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Tenaga Kerja,Jiwa
+5_Penduduk,260,Jumlah Penduduk Berusia 15 Tahun Keatas yang Menganggur (Pengangguran) Menurut Kabupaten/Kota,Tenaga Kerja,Jiwa
+5_Penduduk,261,Jumlah Penduduk Berusia 15 Tahun Keatas yang Menganggur (Pengangguran) Menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Tenaga Kerja,Jiwa
+5_Penduduk,312,Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Kelompok Umur dan Jenis Kelamin,Tenaga Kerja,Jiwa
+5_Penduduk,529,"Jumlah Penduduk Laki-Laki Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Semester, 9 Sektor)",Tenaga Kerja,Jiwa
+5_Penduduk,530,"Jumlah Penduduk Laki-Laki Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Tahunan, 9 Sektor)",Tenaga Kerja,Jiwa
+5_Penduduk,532,"Jumlah Penduduk Perempuan Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Semester, 9 Sektor)",Tenaga Kerja,Jiwa
+5_Penduduk,533,"Jumlah Penduduk Laki-Laki dan Perempuan Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Semester, 9 Sektor)",Tenaga Kerja,Jiwa
+5_Penduduk,534,"Jumlah Penduduk Perempuan Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Tahunan, 9 Sektor)",Tenaga Kerja,Jiwa
+5_Penduduk,535,"Jumlah Penduduk Laki-Laki dan Perempuan Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Tahunan, 9 Sektor)",Tenaga Kerja,Jiwa
+5_Penduduk,965,Jumlah Penduduk Berusia 15 Tahun Keatas Menurut Pendidikan Tertinggi dan Kabupaten/Kota,Tenaga Kerja,Jiwa
+5_Penduduk,968,Jumlah Penduduk Berusia 15 Tahun Keatas yang Bekerja Menurut Sektor Formal/Informal dan Kabupaten/Kota,Tenaga Kerja,Jiwa
+5_Penduduk,969,Jumlah Penduduk Berusia 15 Tahun Keatas yang Bekerja menurut Status Pekerjaan Utama,Tenaga Kerja,Jiwa
+5_Penduduk,169,Jumlah Penduduk Menurut Kabupaten/Kota (Laki-Laki) Termasuk Kalimantan Utara,Kependudukan,Jiwa
+5_Penduduk,170,Jumlah Penduduk Menurut Kabupaten/Kota (Perempuan) Termasuk Kalimantan Utara,Kependudukan,Jiwa
+5_Penduduk,171,Jumlah Penduduk Menurut Kabupaten/Kota (Laki-Laki+Perempuan) Termasuk Kalimantan Utara,Kependudukan,Jiwa
+5_Penduduk,201,[SP2010] Laju Pertumbuhan Penduduk Menurut Kabupaten/Kota (Perempuan+Laki-Laki),Kependudukan,Persen
+5_Penduduk,572,[SP2020] Jumlah Penduduk Hasil Sensus Penduduk Menurut Wilayah dan Jenis Kelamin di Provinsi Kalimantan Timur 2020,Kependudukan,Jiwa
+5_Penduduk,573,"[SP2020] Jumlah Penduduk Hasil Sensus Penduduk Menurut  Kelompok Umur,  Jenis Kelamin di Provinsi Kalimantan Timur,2020",Kependudukan,Tidak Ada Satuan
+5_Penduduk,84,Jumlah Penduduk Miskin menurut Kabupaten/Kota,Kemiskinan dan Ketimpangan,Ribu Jiwa
+5_Penduduk,106,Jumlah Penduduk Miskin menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Kemiskinan dan Ketimpangan,Ribu Jiwa
+5_Penduduk,142,Jumlah Penduduk Miskin menurut Perkotaan/Perdesaan,Kemiskinan dan Ketimpangan,Ribu Jiwa
+5_Penduduk,187,Jumlah Penduduk Miskin menurut Perkotaan/Perdesaan (Tahunan),Kemiskinan dan Ketimpangan,Ribu Jiwa
+6_Kemiskinan,82,Garis Kemiskinan menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Kemiskinan dan Ketimpangan,Rp/kapita/bulan
+6_Kemiskinan,84,Jumlah Penduduk Miskin menurut Kabupaten/Kota,Kemiskinan dan Ketimpangan,Ribu Jiwa
+6_Kemiskinan,106,Jumlah Penduduk Miskin menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Kemiskinan dan Ketimpangan,Ribu Jiwa
+6_Kemiskinan,107,Persentase Penduduk Miskin (P0) menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Kemiskinan dan Ketimpangan,Persen
+6_Kemiskinan,108,Indeks Kedalaman Kemiskinan (P1) menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Kemiskinan dan Ketimpangan,Tidak Ada Satuan
+6_Kemiskinan,109,Indeks Keparahan Kemiskinan (P2) menurut Kabupaten/Kota (Termasuk Kalimantan Utara),Kemiskinan dan Ketimpangan,Tidak Ada Satuan
+6_Kemiskinan,110,Garis Kemiskinan menurut Kabupaten/Kota,Kemiskinan dan Ketimpangan,Rp/kapita/bulan
+6_Kemiskinan,111,Persentase Penduduk Miskin (P0) menurut Kabupaten/Kota,Kemiskinan dan Ketimpangan,Persen
+6_Kemiskinan,112,Indeks Kedalaman Kemiskinan (P1) menurut Kabupaten/Kota,Kemiskinan dan Ketimpangan,Tidak Ada Satuan
+6_Kemiskinan,113,Indeks Keparahan Kemiskinan (P2) menurut Kabupaten/Kota,Kemiskinan dan Ketimpangan,Tidak Ada Satuan
+6_Kemiskinan,133,Garis Kemiskinan menurut Perkotaan/Perdesaan,Kemiskinan dan Ketimpangan,Rp/kapita/bulan
+6_Kemiskinan,136,Indeks Kedalaman Kemiskinan (P1) menurut Perkotaan/Perdesaan,Kemiskinan dan Ketimpangan,Tidak Ada Satuan
+6_Kemiskinan,140,Indeks Keparahan Kemiskinan (P2) menurut Perkotaan/Perdesaan,Kemiskinan dan Ketimpangan,Tidak Ada Satuan
+6_Kemiskinan,142,Jumlah Penduduk Miskin menurut Perkotaan/Perdesaan,Kemiskinan dan Ketimpangan,Ribu Jiwa
+6_Kemiskinan,146,Persentase Penduduk Miskin (P0) menurut Perkotaan/Perdesaan,Kemiskinan dan Ketimpangan,Persen
+6_Kemiskinan,184,Garis Kemiskinan menurut Perkotaan/Perdesaan (Tahunan),Kemiskinan dan Ketimpangan,Rp/kapita/bulan
+6_Kemiskinan,187,Jumlah Penduduk Miskin menurut Perkotaan/Perdesaan (Tahunan),Kemiskinan dan Ketimpangan,Ribu Jiwa
+6_Kemiskinan,188,Persentase Penduduk Miskin (P0) menurut Perkotaan/Perdesaan (Tahunan),Kemiskinan dan Ketimpangan,Persen
+6_Kemiskinan,189,Indeks Kedalaman Kemiskinan (P1) menurut Perkotaan/Perdesaan (Tahunan),Kemiskinan dan Ketimpangan,Tidak Ada Satuan
+6_Kemiskinan,190,Indeks Keparahan Kemiskinan (P2) menurut Perkotaan/Perdesaan (Tahunan),Kemiskinan dan Ketimpangan,Tidak Ada Satuan

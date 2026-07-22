@@ -1,0 +1,116 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2025-09-18 03:41:14",
+  "subject": [
+    {
+      "val": 563,
+      "label": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor"
+    }
+  ],
+  "var": [
+    {
+      "val": 84,
+      "label": "Jumlah Penduduk Miskin menurut Kabupaten/Kota",
+      "unit": "Ribu Jiwa",
+      "subj": "Kemiskinan dan Ketimpangan",
+      "def": "",
+      "decimal": 2,
+      "note": "Referensi waktu adalah bulan Maret.\n<br/>\nSumber : Survei Sosial Ekonomi Nasional, Badan Pusat Statistik"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kabupaten/Kota",
+  "vervar": [
+    {
+      "val": 6401,
+      "label": "Paser"
+    },
+    {
+      "val": 6402,
+      "label": "Kutai Barat"
+    },
+    {
+      "val": 6403,
+      "label": "Kutai Kartanegara"
+    },
+    {
+      "val": 6404,
+      "label": "Kutai Timur"
+    },
+    {
+      "val": 6405,
+      "label": "Berau"
+    },
+    {
+      "val": 6409,
+      "label": "Penajam Paser Utara"
+    },
+    {
+      "val": 6411,
+      "label": "Mahakam Ulu"
+    },
+    {
+      "val": 6471,
+      "label": "Balikpapan"
+    },
+    {
+      "val": 6472,
+      "label": "Samarinda"
+    },
+    {
+      "val": 6474,
+      "label": "Bontang"
+    },
+    {
+      "val": 6499,
+      "label": "Kalimantan Timur"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 121,
+      "label": "2021"
+    },
+    {
+      "val": 122,
+      "label": "2022"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "64018401210": 27.56,
+    "64018401220": 27.02,
+    "64028401210": 15.38,
+    "64028401220": 15.38,
+    "64038401210": 62.36,
+    "64038401220": 62.87,
+    "64048401210": 37.78,
+    "64048401220": 36.84,
+    "64058401210": 13.62,
+    "64058401220": 13.31,
+    "64098401210": 12.13,
+    "64098401220": 11.59,
+    "64118401210": 3.18,
+    "64118401220": 3.1,
+    "64718401210": 18.53,
+    "64718401220": 15.83,
+    "64728401210": 42.84,
+    "64728401220": 41.95,
+    "64748401210": 8.41,
+    "64748401220": 8.39,
+    "64998401210": 241.77,
+    "64998401220": 236.25
+  },
+  "related": []
+}

@@ -1,0 +1,116 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2023-10-20 04:10:51",
+  "subject": [
+    {
+      "val": 519,
+      "label": "Kependudukan dan Migrasi"
+    }
+  ],
+  "var": [
+    {
+      "val": 943,
+      "label": "[SP2020] Proyeksi Penduduk Menurut Kabupaten/Kota (Laki-Laki + Perempuan)",
+      "unit": "Ribu Jiwa",
+      "subj": "Kependudukan",
+      "def": "",
+      "decimal": 2,
+      "note": "Sumber: BPS, Proyeksi Penduduk Kabupaten/Kota Provinsi Kalimantan Timur, 2020-2035"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kabupaten/Kota",
+  "vervar": [
+    {
+      "val": 6401,
+      "label": "Paser"
+    },
+    {
+      "val": 6402,
+      "label": "Kutai Barat"
+    },
+    {
+      "val": 6403,
+      "label": "Kutai Kartanegara"
+    },
+    {
+      "val": 6404,
+      "label": "Kutai Timur"
+    },
+    {
+      "val": 6405,
+      "label": "Berau"
+    },
+    {
+      "val": 6409,
+      "label": "Penajam Paser Utara"
+    },
+    {
+      "val": 6411,
+      "label": "Mahakam Ulu"
+    },
+    {
+      "val": 6471,
+      "label": "Balikpapan"
+    },
+    {
+      "val": 6472,
+      "label": "Samarinda"
+    },
+    {
+      "val": 6474,
+      "label": "Bontang"
+    },
+    {
+      "val": 6499,
+      "label": "Kalimantan Timur"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 122,
+      "label": "2022"
+    },
+    {
+      "val": 123,
+      "label": "2023"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "640194301220": 281.14,
+    "640194301230": 284.11,
+    "640294301220": 175.47,
+    "640294301230": 177.13,
+    "640394301220": 746.37,
+    "640394301230": 756.79,
+    "640494301220": 447.94,
+    "640494301230": 455.5,
+    "640594301220": 254.66,
+    "640594301230": 258.29,
+    "640994301220": 188.9,
+    "640994301230": 197.63,
+    "641194301220": 33.32,
+    "641194301230": 33.77,
+    "647194301220": 702.6,
+    "647194301230": 710.04,
+    "647294301220": 843.01,
+    "647294301230": 850.63,
+    "647494301220": 183.37,
+    "647494301230": 185.85,
+    "649994301220": 3856.78,
+    "649994301230": 3909.74
+  },
+  "related": []
+}

@@ -1,0 +1,4190 @@
+[
+  {
+    "var_id": "1",
+    "title": "Inflasi (Termasuk Tarakan)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "2",
+    "title": "Indeks Harga Konsumen (Termasuk Tarakan)",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "147",
+    "title": "Inflasi",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "202",
+    "title": "Inflasi Kumulatif (Inflasi Tahun Kalender)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "218",
+    "title": "Inflasi Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "222",
+    "title": "Indeks Harga Konsumen",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "298",
+    "title": "Indeks Harga Konsumen (2018=100)",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "299",
+    "title": "Inflasi Kumulatif (Termasuk Tarakan)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "547",
+    "title": "Inflasi Menurut Kelompok Pengeluaran (2018=100)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "548",
+    "title": "Indeks Harga Konsumen (2018=100) Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "980",
+    "title": "Indeks Harga Konsumen (2022=100) 4 Kabupaten/Kota",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "983",
+    "title": "Inflasi Bulanan (M-to-M) 4 Kabupaten/Kota (2022=100)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "984",
+    "title": "Inflasi Tahunan (Y-on-Y) 4 Kabupaten/Kota (2022=100)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "985",
+    "title": "Inflasi Kumulatif (Y-to-D) 4 Kabupaten/Kota (2022=100)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "987",
+    "title": "Indeks Harga Konsumen (2022=100) Menurut Kelompok Pengeluaran",
+    "subject": "Inflasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "988",
+    "title": "Inflasi Bulanan (M-to-M) Menurut Kelompok Pengeluaran (2022=100)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "989",
+    "title": "Inflasi Kumulatif (Y-to-D) Menurut Kelompok Pengeluaran (2022=100)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "990",
+    "title": "Inflasi Tahunan (Y-on-Y) Menurut Kelompok Pengeluaran (2022=100)",
+    "subject": "Inflasi",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "43",
+    "title": "Indeks Kemahalan Konstruksi",
+    "subject": "Konstruksi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "588",
+    "title": "Rata-Rata Pengeluaran per Kapita Sebulan - Kota Menurut Kelompok Komoditas ",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "590",
+    "title": "Rata-Rata Pengeluaran per Kapita Sebulan - Desa Menurut Kelompok Komoditas ",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "591",
+    "title": "Rata-Rata Pengeluaran per Kapita Sebulan (Kota+Desa) Menurut Kelompok Komoditas ",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "599",
+    "title": "Pengeluaran per kapita Disesuaikan Menurut Kabupaten/Kota",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Ribu Rupiah/Orang/Tahun"
+  },
+  {
+    "var_id": "676",
+    "title": "Persentase Pengeluaran per Kapita Sebulan Makanan dan Bukan Makanan di Daerah Perkotaan dan Perdesaan Menurut Kabupaten/Kota",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "677",
+    "title": "Persentase Pengeluaran per Kapita Sebulan Menurut Kelompok Komoditas dan Daerah Tempat Tinggal (Kota)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "679",
+    "title": "Persentase Pengeluaran per Kapita Sebulan Menurut Kelompok Komoditas dan Daerah Tempat Tinggal (Desa)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "680",
+    "title": "Persentase Pengeluaran per Kapita Sebulan Menurut Kelompok Komoditas dan Daerah Tempat Tinggal (Desa+Kota)",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "973",
+    "title": "Rata-Rata Pengeluaran Makanan per Kapita Sebulan menurut Kabupaten/Kota",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "974",
+    "title": "Rata-Rata Pengeluaran Bukan Makanan per Kapita Sebulan menurut Kabupaten/Kota",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "975",
+    "title": "Rata-Rata Pengeluaran Total (Makanan+Bukan Makanan) per Kapita Sebulan menurut Kabupaten/Kota",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "977",
+    "title": "Persentase Penduduk Menurut Golongan Pengeluaran Per Kapita Sebulan",
+    "subject": "Konsumsi dan Pengeluaran",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "37",
+    "title": "Jumlah Penduduk Angkatan Kerja Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "38",
+    "title": "Tingkat Partisipasi Angkatan Kerja (TPAK) Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "59",
+    "title": "Tingkat Pengangguran Terbuka (TPT) Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "71",
+    "title": "Jumlah Penduduk Bukan Angkatan Kerja Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "191",
+    "title": "Tingkat Pengangguran Terbuka (TPT) dan Tingkat Partisipasi Angkatan Kerja (TPAK)",
+    "subject": "Tenaga Kerja",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "194",
+    "title": "Jumlah Penduduk Berumur 15 Tahun Keatas Menurut Jenis Kegiatan Selama Seminggu yang Lalu",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "213",
+    "title": "Jumlah Penduduk 15 Tahun ke Atas Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "216",
+    "title": "Jumlah Penduduk 15 Tahun ke Atas (Termasuk Kalimantan Utara)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "254",
+    "title": "Jumlah Penduduk Angkatan Kerja Menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "255",
+    "title": "Jumlah Penduduk Bukan Angkatan Kerja Menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "256",
+    "title": "Tingkat Partisipasi Angkatan Kerja (TPAK) Menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Tenaga Kerja",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "257",
+    "title": "Tingkat Pengangguran Terbuka (TPT) Menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Tenaga Kerja",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "258",
+    "title": "Jumlah Penduduk Berusia 15 Tahun Keatas yang Bekerja Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "259",
+    "title": "Jumlah Penduduk Berusia 15 Tahun Keatas yang Bekerja Menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "260",
+    "title": "Jumlah Penduduk Berusia 15 Tahun Keatas yang Menganggur (Pengangguran) Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "261",
+    "title": "Jumlah Penduduk Berusia 15 Tahun Keatas yang Menganggur (Pengangguran) Menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "307",
+    "title": "Rata-rata Upah/Gaji Bersih Sebulan Pekerja Formal Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "308",
+    "title": "Rata-rata Pendapatan Bersih Sebulan Pekerja Informal Menurut Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "309",
+    "title": "Pendapatan Bersih Sebulan Pekerja Informal Menurut Pendidikan Tertinggi ",
+    "subject": "Tenaga Kerja",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "310",
+    "title": "Upah Minimum Regional",
+    "subject": "Tenaga Kerja",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "311",
+    "title": "Rata-rata Upah/Gaji Bersih Sebulan Pekerja Formal Menurut Kelompok Umur dan Lapangan Pekerjaan Utama",
+    "subject": "Tenaga Kerja",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "312",
+    "title": "Jumlah Penduduk Berumur 15 Tahun Keatas yang Bekerja Menurut Kelompok Umur dan Jenis Kelamin",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "313",
+    "title": "Penduduk Berumur 15 Tahun ke Atas yang Bekerja Selama Seminggu yang Lalu Menurut Kelompok Umur dan Jumlah Jam Kerja",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "431",
+    "title": "Jumlah Kepesertaan Perusahaan dan Tenaga Kerja pada BPJS Ketenagakerjaan",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "432",
+    "title": "Jumlah Klaim BPJS Ketenagakerjaan ",
+    "subject": "Tenaga Kerja",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "433",
+    "title": "Realisasi Pembayaran Jaminan BPJS Ketenagakerjaan",
+    "subject": "Tenaga Kerja",
+    "unit": "Rupiah"
+  },
+  {
+    "var_id": "529",
+    "title": "Jumlah Penduduk Laki-Laki Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Semester, 9 Sektor)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "530",
+    "title": "Jumlah Penduduk Laki-Laki Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Tahunan, 9 Sektor)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "532",
+    "title": "Jumlah Penduduk Perempuan Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Semester, 9 Sektor)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "533",
+    "title": "Jumlah Penduduk Laki-Laki dan Perempuan Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Semester, 9 Sektor)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "534",
+    "title": "Jumlah Penduduk Perempuan Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Tahunan, 9 Sektor)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "535",
+    "title": "Jumlah Penduduk Laki-Laki dan Perempuan Berusia 15 Tahun Ke Atas yang Bekerja Menurut Lapangan Pekerjaan Utama (Angka Tahunan, 9 Sektor)",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "600",
+    "title": "Jumlah Pencari Kerja Terdaftar Menurut Kabupaten/Kota dan Jenis/Kelamin di Kalimantan Timur",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "602",
+    "title": "Jumlah Lowongan Kerja Terdaftar Menurut Kabupaten/Kota dan Jenis Kelamin di Provinsi Kalimantan Timur",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "603",
+    "title": "Jumlah Penempatan/Pemenuhan Tenaga Kerja Menurut Kabupaten/Kota dan Jenis Kelamin di Kalimantan Timur",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "616",
+    "title": "Jumlah Pemutusan Hubungan Kerja (PHK) Menurut Kabupaten/Kota di Provinsi Kalimantan Timur",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "657",
+    "title": "Jumlah Pegawai Negeri Sipil di Lingkungan Pemerintah Provinsi Kalimantan Timur Menurut Tingkat Pendidikan dan Jenis Kelamin",
+    "subject": "Tenaga Kerja",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "965",
+    "title": "Jumlah Penduduk Berusia 15 Tahun Keatas Menurut Pendidikan Tertinggi dan Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "968",
+    "title": "Jumlah Penduduk Berusia 15 Tahun Keatas yang Bekerja Menurut Sektor Formal/Informal dan Kabupaten/Kota",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "969",
+    "title": "Jumlah Penduduk Berusia 15 Tahun Keatas yang Bekerja menurut Status Pekerjaan Utama",
+    "subject": "Tenaga Kerja",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "360",
+    "title": "Jumlah Pelanggan Listrik",
+    "subject": "Energi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "36",
+    "title": "Nilai Ekspor - Impor (Bulanan)",
+    "subject": "Ekspor-Impor",
+    "unit": "Juta US$"
+  },
+  {
+    "var_id": "115",
+    "title": "Nilai Ekspor - Impor (Tahunan)",
+    "subject": "Ekspor-Impor",
+    "unit": "Juta US$"
+  },
+  {
+    "var_id": "585",
+    "title": "Volume Impor Berdasarkan Kelompok Komoditi ",
+    "subject": "Ekspor-Impor",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "586",
+    "title": "Nilai Impor Berdasarkan Kelompok Komoditi (FOB) ",
+    "subject": "Ekspor-Impor",
+    "unit": "US$"
+  },
+  {
+    "var_id": "592",
+    "title": "Volume Ekspor Berdasarkan Kelompok Komoditi (HS 2 digit)",
+    "subject": "Ekspor-Impor",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "593",
+    "title": "Nilai Ekspor Berdasarkan Kelompok Komoditi (FOB) (HS 2 Digit)",
+    "subject": "Ekspor-Impor",
+    "unit": "US$"
+  },
+  {
+    "var_id": "172",
+    "title": "Pertumbuhan Produksi IBS (Q-to-Q)",
+    "subject": "Industri Besar dan Sedang (IBS)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "173",
+    "title": "Pertumbuhan Produksi IBS (Y-on-Y)",
+    "subject": "Industri Besar dan Sedang (IBS)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "1026",
+    "title": "Jumlah Perusahaan Industri Besar dan Sedang (BS) Menurut Kabupaten/Kota",
+    "subject": "Industri Besar dan Sedang (IBS)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1030",
+    "title": "Jumlah Perusahaan Industri Besar dan Sedang (BS) Menurut Kode KBLI",
+    "subject": "Industri Besar dan Sedang (IBS)",
+    "unit": "Usaha"
+  },
+  {
+    "var_id": "73",
+    "title": "Produksi Minyak Bumi dan Gas Bumi",
+    "subject": "Pertambangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "361",
+    "title": "Produksi Batubara",
+    "subject": "Pertambangan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "101",
+    "title": "[Seri 2010] Tahunan - PDRB Atas Dasar Harga Berlaku (ADHB) Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "102",
+    "title": "[Seri 2010] Tahunan - PDRB Atas Dasar Harga Konstan (ADHK) Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "104",
+    "title": "[Seri 2010] Tahunan - Laju Pertumbuhan PDRB Atas Dasar Harga Konstan (ADHK) 2010 Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "105",
+    "title": "[Seri 2010] Tahunan - Laju Indeks Implisit PDRB Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "263",
+    "title": "[Seri 2010] Tahunan - Indeks Harga Implisit PDRB Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "364",
+    "title": "[Seri 2010] Struktur Pengeluaran Konsumsi Akhir Rumah Tangga Atas Dasar Harga Berlaku",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "365",
+    "title": "[Seri 2010] Struktur Pengeluaran Konsumsi Akhir Pemerintah Atas Dasar Harga Berlaku",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "366",
+    "title": "[Seri 2010] Struktur Pembentukan Modal Tetap Bruto Atas Dasar Harga Berlaku",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "367",
+    "title": "[Seri 2010] Struktur Ekspor Luar Negeri Atas Dasar Harga Berlaku",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "368",
+    "title": "[Seri 2010] Struktur Impor Luar Negeri Atas Dasar Harga Berlaku",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "400",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan PDRB Menurut Pengeluaran (q-to-q)",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "401",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan PDRB Menurut Pengeluaran (y-on-y)",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "550",
+    "title": "[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Berlaku Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "551",
+    "title": "[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Konstan Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "567",
+    "title": "[Seri 2010] Triwulanan - Distribusi PDRB Pengeluaran Atas Dasar Harga Berlaku",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "568",
+    "title": "[Seri 2010] Triwulanan - Sumber Pertumbuhan PDRB  Pengeluaran Atas Dasar Harga Konstan (y-on-y) ",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "569",
+    "title": "[Seri 2010] Triwulanan - Sumber Pertumbuhan PDRB  Pengeluaran Atas Dasar Harga Konstan (q-to-q)",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "570",
+    "title": "[Seri 2010] Triwulanan - Laju Indeks Implisit (q-to-q) PDRB Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "571",
+    "title": "[Seri 2010] Triwulanan - Laju Indeks Implisit (y-on-y) PDRB Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "911",
+    "title": "[Seri 2010] Tahunan - Distribusi PDRB Atas Dasar Harga Berlaku (ADHB) Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "972",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan PDRB Menurut Pengeluaran (c-to-c)",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "986",
+    "title": "[Seri 2010] Triwulanan - Indeks Harga Implisit PDRB Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1001",
+    "title": "[Seri 2010] Tahunan - Sumber Pertumbuhan PDRB Menurut Pengeluaran",
+    "subject": "Produk Domestik Regional Bruto (Pengeluaran)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "26",
+    "title": "[SP2010] Proyeksi Penduduk Menurut Kabupaten/Kota (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "27",
+    "title": "[SP2010] Proyeksi Penduduk Menurut Kabupaten/Kota (Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "28",
+    "title": "[SP2010] Proyeksi Penduduk Menurut Kabupaten/Kota (Perempuan+Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "98",
+    "title": "[SP2010] Proyeksi Penduduk Menurut Kelompok Umur (Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "99",
+    "title": "[SP2010] Proyeksi Penduduk Menurut Kelompok Umur (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "100",
+    "title": "[SP2010] Proyeksi Penduduk Menurut Kelompok Umur (Perempuan+Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "169",
+    "title": "Jumlah Penduduk Menurut Kabupaten/Kota (Laki-Laki) Termasuk Kalimantan Utara",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "170",
+    "title": "Jumlah Penduduk Menurut Kabupaten/Kota (Perempuan) Termasuk Kalimantan Utara",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "171",
+    "title": "Jumlah Penduduk Menurut Kabupaten/Kota (Laki-Laki+Perempuan) Termasuk Kalimantan Utara",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "201",
+    "title": "[SP2010] Laju Pertumbuhan Penduduk Menurut Kabupaten/Kota (Perempuan+Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "300",
+    "title": "Jumlah Rumah Tangga Menurut Kabupaten/Kota",
+    "subject": "Kependudukan",
+    "unit": "rumah tangga"
+  },
+  {
+    "var_id": "301",
+    "title": "Rata-rata Banyaknya Anggota Rumah Tangga Menurut Kabupaten/Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "304",
+    "title": "Rata-Rata Umur Perkawinan Pertama Menurut Kabupaten/Kota",
+    "subject": "Kependudukan",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "305",
+    "title": "Persentase Penduduk Menurut Umur Perkawinan Pertama dan Kabupaten/Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "453",
+    "title": "Rasio Ketergantungan Menurut Kabupaten/Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "454",
+    "title": "Rasio Jenis Kelamin Penduduk Menurut Kabupaten/Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "455",
+    "title": "Kepadatan Penduduk Menurut Kabupaten/Kota",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "456",
+    "title": "Persentase Penduduk Menurut Kabupaten/Kota Terhadap Total Populasi Provinsi",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "538",
+    "title": "[SUPAS2015] Proyeksi Penduduk Menurut Kabupaten/Kota (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "539",
+    "title": "[SUPAS2015] Proyeksi Penduduk Menurut Kabupaten/Kota (Laki-laki)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "540",
+    "title": "[SUPAS2015] Proyeksi Penduduk Menurut Kabupaten/Kota (Laki-laki+Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "541",
+    "title": "[SUPAS2015] Rasio Jenis Kelamin Menurut Kabupaten/Kota ",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "542",
+    "title": "[SUPAS2015] Rasio Ketergantungan Menurut Kabupaten/Kota",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "543",
+    "title": "[SUPAS2015] Persentase Penduduk Lansia Menurut Kabupaten/Kota ",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "544",
+    "title": "[SUPAS2015] Proyeksi Penduduk Menurut Jenis Kelamin dan Kelompok Umur  (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "545",
+    "title": "[SUPAS2015] Proyeksi Penduduk Menurut Jenis Kelamin dan Kelompok Umur  (Male)",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "546",
+    "title": "[SUPAS2015] Proyeksi Penduduk Menurut Jenis Kelamin dan Kelompok Umur  (laki+Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "572",
+    "title": "[SP2020] Jumlah Penduduk Hasil Sensus Penduduk Menurut Wilayah dan Jenis Kelamin di Provinsi Kalimantan Timur 2020",
+    "subject": "Kependudukan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "573",
+    "title": "[SP2020] Jumlah Penduduk Hasil Sensus Penduduk Menurut  Kelompok Umur,  Jenis Kelamin di Provinsi Kalimantan Timur,2020",
+    "subject": "Kependudukan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "938",
+    "title": "[SP2020] Proyeksi Penduduk Menurut Jenis Kelamin dan Kelompok Umur (Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "939",
+    "title": "[SP2020] Proyeksi Penduduk Menurut Jenis Kelamin dan Kelompok Umur (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "940",
+    "title": "[SP2020] Proyeksi Penduduk Menurut Jenis Kelamin dan Kelompok Umur (Laki-Laki + Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "941",
+    "title": "[SP2020] Proyeksi Penduduk Menurut Kabupaten/Kota (Laki-Laki)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "942",
+    "title": "[SP2020] Proyeksi Penduduk Menurut Kabupaten/Kota (Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "943",
+    "title": "[SP2020] Proyeksi Penduduk Menurut Kabupaten/Kota (Laki-Laki + Perempuan)",
+    "subject": "Kependudukan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "197",
+    "title": "Realisasi Pendapatan Pemerintah Provinsi",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "198",
+    "title": "Realisasi Belanja Pemerintah Provinsi",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "253",
+    "title": "Realisasi Pendapatan Daerah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "264",
+    "title": "Realisasi Modal Investasi PMDN",
+    "subject": "Keuangan",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "265",
+    "title": "Realisasi Proyek PMDN",
+    "subject": "Keuangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "266",
+    "title": "Realisasi Tenaga Kerja Asing PMDN",
+    "subject": "Keuangan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "268",
+    "title": "Realisasi Modal Investasi PMDN (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "272",
+    "title": "Realisasi Modal Investasi PMA",
+    "subject": "Keuangan",
+    "unit": "Ribu US $"
+  },
+  {
+    "var_id": "273",
+    "title": "Penanaman Modal Asing",
+    "subject": "Keuangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "274",
+    "title": "Realisasi Tenaga Kerja Asing PMA",
+    "subject": "Keuangan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "275",
+    "title": "Realisasi Tenaga kerja Indonesia PMA",
+    "subject": "Keuangan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "276",
+    "title": "Realisasi Modal Investasi PMA (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu US $"
+  },
+  {
+    "var_id": "277",
+    "title": "Realisasi Jumlah Proyek PMA (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "278",
+    "title": "Realisasi Tenaga Kerja Asing PMA (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "279",
+    "title": "Realisasi Tenaga kerja Indonesia PMA (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "358",
+    "title": "Rasio Daya Serap Tenaga Kerja",
+    "subject": "Keuangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "458",
+    "title": "Realisasi Penerimaan Daerah Pemerintah Kab/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "459",
+    "title": "Realisasi Penerimaan Pendapatan Daerah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "460",
+    "title": "Realisasi Penerimaan Pendapatan Daerah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "461",
+    "title": "Realisasi Penerimaan Pendapatan Asli Daerah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "462",
+    "title": "Realisasi Penerimaan Pendapatan Asli Daerah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "469",
+    "title": "Realisasi Penerimaan Pajak Daerah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "470",
+    "title": "Realisasi Penerimaan Pajak Daerah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "471",
+    "title": "Realisasi Penerimaan Retribusi Daerah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "472",
+    "title": "Realisasi Penerimaan Retribusi Daerah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "473",
+    "title": "Realisasi Penerimaan Hasil Perusahaan Milik Daerah dan Pengelolaan Kekayaan Daerah yang Dipisahkan Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "474",
+    "title": "Realisasi Penerimaan Hasil Perusahaan Milik Daerah dan Pengelolaan Kekayaan Daerah yang Dipisahkan Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "475",
+    "title": "Realisasi Penerimaan Lain-lain PAD yang Sah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "476",
+    "title": "Realisasi Penerimaan Lain-lain PAD yang Sah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "477",
+    "title": "Realisasi Penerimaan Dana Perimbangan Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "478",
+    "title": "Realisasi Penerimaan Dana Perimbangan Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "479",
+    "title": "Realisasi Penerimaan Bagi Hasil Pajak Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "480",
+    "title": "Realisasi Penerimaan Bagi Hasil Pajak Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "481",
+    "title": "Realisasi Penerimaan Bagi Hasil Bukan Pajak/Sumber Daya Alam Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "482",
+    "title": "Realisasi Penerimaan Bagi Hasil Bukan Pajak/Sumber Daya Alam Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "483",
+    "title": "Realisasi Penerimaan Dana Alokasi Umum Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "484",
+    "title": "Realisasi Penerimaan Dana Alokasi Umum Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "485",
+    "title": "Realisasi Penerimaan Dana Alokasi Khusus Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "486",
+    "title": "Realisasi Penerimaan Dana Alokasi Khusus Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "487",
+    "title": "Realisasi Penerimaan Lain-lain Pendapatan yang Sah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "488",
+    "title": "Realisasi Penerimaan Lain-lain Pendapatan yang Sah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "489",
+    "title": "Realisasi Penerimaan Pembiayaan Daerah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "490",
+    "title": "Realisasi Penerimaan Pembiayaan Daerah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "491",
+    "title": "Realisasi Total Penerimaan Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "492",
+    "title": "Realisasi Total Penerimaan Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "493",
+    "title": "Realisasi Penerimaan Bagi Hasil Pajak dan Bantuan Keuangan Provinsi Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "494",
+    "title": "Realisasi Pengeluaran Belanja Tidak Langsung Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "495",
+    "title": "Realisasi Pengeluaran Belanja Tidak Langsung Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "496",
+    "title": "Realisasi Pengeluaran Belanja Tidak Langsung Pegawai Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "497",
+    "title": "Realisasi Pengeluaran Belanja Tidak Langsung Pegawai Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "498",
+    "title": "Realisasi Pengeluaran Belanja Bunga Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "499",
+    "title": "Realisasi Pengeluaran Belanja Bunga Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "500",
+    "title": "Realisasi Pengeluaran Belanja Subsidi Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "501",
+    "title": "Realisasi Pengeluaran Belanja Subsidi Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "502",
+    "title": "Realisasi Pengeluaran Belanja Hibah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "503",
+    "title": "Realisasi Pengeluaran Belanja Hibah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "504",
+    "title": "Realisasi Pengeluaran Belanja Bantuan Sosial Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "505",
+    "title": "Realisasi Pengeluaran Belanja Bantuan Sosial Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "506",
+    "title": "Realisasi Pengeluaran Belanja Bagi Hasil Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "507",
+    "title": "Realisasi Pengeluaran Belanja Bagi Hasil Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "508",
+    "title": "Realisasi Pengeluaran Belanja Bantuan Keuangan Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "509",
+    "title": "Realisasi Pengeluaran Belanja Bantuan Keuangan Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "510",
+    "title": "Realisasi Pengeluaran Tidak Terduga Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "511",
+    "title": "Realisasi Pengeluaran Tidak Terduga Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "512",
+    "title": "Realisasi Pengeluaran Belanja Langsung Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "513",
+    "title": "Realisasi Pengeluaran Belanja Langsung Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "514",
+    "title": "Realisasi Pengeluaran Belanja Langsung Pegawai Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "515",
+    "title": "Realisasi Pengeluaran Belanja Langsung Pegawai Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "516",
+    "title": "Realisasi Pengeluaran Belanja Barang dan Jasa Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "517",
+    "title": "Realisasi Pengeluaran Belanja Barang dan Jasa Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "518",
+    "title": "Realisasi Pengeluaran Belanja Modal Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "519",
+    "title": "Realisasi Pengeluaran Belanja Modal Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "520",
+    "title": "Realisasi Pengeluaran Pembiayaan Daerah Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "521",
+    "title": "Realisasi Pengeluaran Pembiayaan Daerah Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "522",
+    "title": "Realisasi Total Pengeluaran Pemerintah Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "523",
+    "title": "Realisasi Total Pengeluaran Pemerintah Kabupaten/Kota",
+    "subject": "Keuangan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "527",
+    "title": "Jumlah Proyek PMA ",
+    "subject": "Keuangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "620",
+    "title": "Jumlah Koperasi Unit Desa (KUD) dan Kegiatannya di Provinsi Kalimantan Timur",
+    "subject": "Keuangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "622",
+    "title": "Persentase Koperasi Aktif Provinsi Kalimantan Timur",
+    "subject": "Keuangan",
+    "unit": "Unit"
+  },
+  {
+    "var_id": "908",
+    "title": "Jumlah Bank Konvensional Menurut Kabupaten/Kota ",
+    "subject": "Keuangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "910",
+    "title": "Jumlah Kantor Bank Konvensional Menurut Kabupaten/Kota ",
+    "subject": "Keuangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "55",
+    "title": "Jumlah Restoran/Rumah Makan Menurut Kabupaten/Kota",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "165",
+    "title": "Tingkat Penghunian Kamar (TPK)",
+    "subject": "Pariwisata",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "167",
+    "title": "Jumlah Wisatawan",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "252",
+    "title": "Jumlah Wisatawan Mancanegara",
+    "subject": "Pariwisata",
+    "unit": "Kunjungan"
+  },
+  {
+    "var_id": "344",
+    "title": "Rata-Rata Lama Menginap Tamu Hotel Berbintang",
+    "subject": "Pariwisata",
+    "unit": "hari"
+  },
+  {
+    "var_id": "442",
+    "title": "Jumlah Restoran",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "443",
+    "title": "Jumlah Rumah Makan",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "444",
+    "title": "Jumlah Tenaga Kerja Restoran",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "445",
+    "title": "Jumlah Tenaga Kerja Rumah Makan",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "446",
+    "title": "Jumlah Biro Perjalanan Wisata",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "447",
+    "title": " Jumlah Agen Travel Wisata",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "448",
+    "title": " Jumlah Obyek Wisata",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "664",
+    "title": "Jumlah Akomodasi, Kamar, dan Tempat Tidur yang Tersedia pada Hotel Bintang",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "666",
+    "title": "Jumlah Akomodasi, Kamar, dan Tempat Tidur yang Tersedia pada Hotel NonBintang",
+    "subject": "Pariwisata",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1014",
+    "title": "Jumlah Perjalanan Wisatawan Nusantara Menurut Kabupaten/Kota Tujuan",
+    "subject": "Pariwisata",
+    "unit": "perjalanan"
+  },
+  {
+    "var_id": "1016",
+    "title": "Jumlah Perjalanan Wisatawan Nusantara Menurut Kabupaten/Kota Asal",
+    "subject": "Pariwisata",
+    "unit": "perjalanan"
+  },
+  {
+    "var_id": "50",
+    "title": "Panjang Jalan Provinsi Menurut Jenis Permukaan Jalan ",
+    "subject": "Transportasi",
+    "unit": "Km"
+  },
+  {
+    "var_id": "52",
+    "title": "Panjang Jalan Provinsi Menurut Kondisi Jalan",
+    "subject": "Transportasi",
+    "unit": "Km"
+  },
+  {
+    "var_id": "363",
+    "title": "Jumlah Menara  Telekomunikasi BTS",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "414",
+    "title": "Jumlah Kendaraan Bermotor ",
+    "subject": "Transportasi",
+    "unit": "Unit"
+  },
+  {
+    "var_id": "415",
+    "title": "Jumlah Jenis Kendaraan",
+    "subject": "Transportasi",
+    "unit": "Unit"
+  },
+  {
+    "var_id": "416",
+    "title": "Jumlah Kecelakaan Lalu Lintas ",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "417",
+    "title": " Jumlah Kerugian Material Kecelakaan Lalu Lintas ",
+    "subject": "Transportasi",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "418",
+    "title": "Jumlah Korban Kecelakaan Lalu Lintas",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "419",
+    "title": "Korban Kecelakaan Lalu Lintas",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "430",
+    "title": "Jumlah Kendaraan Bermotor Menurut Jenis Kendaraan",
+    "subject": "Transportasi",
+    "unit": "Unit"
+  },
+  {
+    "var_id": "449",
+    "title": "Jumlah Kantor Pos Pembantu",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "450",
+    "title": "Jumlah Agen Pos",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "644",
+    "title": " Panjang Jalan Menurut Kabupaten/Kota dan Tingkat Kewenangan Pemerintahan",
+    "subject": "Transportasi",
+    "unit": "Km"
+  },
+  {
+    "var_id": "646",
+    "title": "Panjang Jalan Negara Menurut Kondisi Jalan dan Kabupaten/Kota",
+    "subject": "Transportasi",
+    "unit": "Km"
+  },
+  {
+    "var_id": "658",
+    "title": "Banyak Desa/Kelurahan Menurut Kabupaten/Kota dan Penerimaan Sinyal Internet Telepon Seluler",
+    "subject": "Transportasi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1010",
+    "title": "Jumlah Penumpang Angkutan Udara Domestik Menurut Bandara Keberangkatan",
+    "subject": "Transportasi",
+    "unit": "orang"
+  },
+  {
+    "var_id": "1011",
+    "title": "Jumlah Penumpang Angkutan Udara Internasional Menurut Bandara Keberangkatan",
+    "subject": "Transportasi",
+    "unit": "orang"
+  },
+  {
+    "var_id": "1012",
+    "title": "Jumlah Penumpang Angkutan Laut Dalam Negeri menurut Pelabuhan Keberangkatan",
+    "subject": "Transportasi",
+    "unit": "orang"
+  },
+  {
+    "var_id": "1013",
+    "title": "Jumlah Barang Angkutan Laut Dalam Negeri menurut Pelabuhan Keberangkatan",
+    "subject": "Transportasi",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "68",
+    "title": "Nilai Tukar Petani (NTP)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "118",
+    "title": "Indeks Diterima Petani (It)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "119",
+    "title": "Indeks Dibayar Petani (Ib)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "120",
+    "title": "Nilai Tukar Usaha Pertanian (NTUP)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "121",
+    "title": "Rata-rata Indeks Diterima Petani (It)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "122",
+    "title": "Rata-rata Indeks Dibayar Petani (Ib)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "123",
+    "title": "Rata-rata Nilai Tukar Petani (NTP)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "124",
+    "title": "Rata-rata Nilai Tukar Usaha Pertanian (NTUP)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "314",
+    "title": "Nilai Tukar Petani (NTP) (2018=100)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "315",
+    "title": "Nilai Tukar Usaha Pertanian (NTUP) (2018=100)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "316",
+    "title": "Indeks Dibayar Petani (Ib) (2018=100)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "317",
+    "title": "Indeks Diterima Petani (It) (2018=100)",
+    "subject": "Nilai Tukar Petani",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "41",
+    "title": "Koefisien Gini menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "82",
+    "title": "Garis Kemiskinan menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Rp/kapita/bulan"
+  },
+  {
+    "var_id": "84",
+    "title": "Jumlah Penduduk Miskin menurut Kabupaten/Kota",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "106",
+    "title": "Jumlah Penduduk Miskin menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "107",
+    "title": "Persentase Penduduk Miskin (P0) menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "108",
+    "title": "Indeks Kedalaman Kemiskinan (P1) menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "109",
+    "title": "Indeks Keparahan Kemiskinan (P2) menurut Kabupaten/Kota (Termasuk Kalimantan Utara)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "110",
+    "title": "Garis Kemiskinan menurut Kabupaten/Kota",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Rp/kapita/bulan"
+  },
+  {
+    "var_id": "111",
+    "title": "Persentase Penduduk Miskin (P0) menurut Kabupaten/Kota",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "112",
+    "title": "Indeks Kedalaman Kemiskinan (P1) menurut Kabupaten/Kota",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "113",
+    "title": "Indeks Keparahan Kemiskinan (P2) menurut Kabupaten/Kota",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "133",
+    "title": "Garis Kemiskinan menurut Perkotaan/Perdesaan",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Rp/kapita/bulan"
+  },
+  {
+    "var_id": "136",
+    "title": "Indeks Kedalaman Kemiskinan (P1) menurut Perkotaan/Perdesaan",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "140",
+    "title": "Indeks Keparahan Kemiskinan (P2) menurut Perkotaan/Perdesaan",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "142",
+    "title": "Jumlah Penduduk Miskin menurut Perkotaan/Perdesaan",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "146",
+    "title": "Persentase Penduduk Miskin (P0) menurut Perkotaan/Perdesaan",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "184",
+    "title": "Garis Kemiskinan menurut Perkotaan/Perdesaan (Tahunan)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Rp/kapita/bulan"
+  },
+  {
+    "var_id": "185",
+    "title": "Koefisien Gini menurut Perkotaan/Perdesaan",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "186",
+    "title": "Koefisien Gini menurut Perkotaan/Perdesaan (Tahunan)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "187",
+    "title": "Jumlah Penduduk Miskin menurut Perkotaan/Perdesaan (Tahunan)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Ribu Jiwa"
+  },
+  {
+    "var_id": "188",
+    "title": "Persentase Penduduk Miskin (P0) menurut Perkotaan/Perdesaan (Tahunan)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "189",
+    "title": "Indeks Kedalaman Kemiskinan (P1) menurut Perkotaan/Perdesaan (Tahunan)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "190",
+    "title": "Indeks Keparahan Kemiskinan (P2) menurut Perkotaan/Perdesaan (Tahunan)",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "549",
+    "title": "Gini Ratio Menurut Kabupaten/Kota",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "928",
+    "title": "Rata-rata Pengeluaran Perkapita/bulan Menurut Kriteria Bank Dunia dan Menurut Perdesaan dan Perkotaan",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "929",
+    "title": "Distribusi Pengeluaran Perkapita Menurut Kriteria Bank Dunia dan Menurut Perdesaan dan Perkotaan",
+    "subject": "Kemiskinan dan Ketimpangan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "61",
+    "title": "Populasi Ternak",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "67",
+    "title": "Populasi Unggas",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "552",
+    "title": "Jumlah Populasi Ternak Sapi Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "553",
+    "title": "Jumlah Populasi Ternak Sapi Perah Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "554",
+    "title": "Jumlah Populasi Ternak Kerbau Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "555",
+    "title": "Jumlah Populasi Ternak Kambing Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "556",
+    "title": "Jumlah Populasi Ternak Babi Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "557",
+    "title": "Jumlah Populasi Ternak Domba Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "558",
+    "title": "Jumlah Populasi Ternak Ayam Buras Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "559",
+    "title": "Jumlah Populasi Ternak Ayam Petelur Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "560",
+    "title": "Jumlah Populasi Ternak Kuda Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "561",
+    "title": "Jumlah Populasi Ternak Kelinci Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "562",
+    "title": "Jumlah Populasi Ternak Itik Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "563",
+    "title": "Jumlah Populasi Ternak Ayam Pedaging Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "564",
+    "title": "Jumlah Populasi Ternak Merpati Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "565",
+    "title": "Jumlah Populasi Ternak Itik Manila Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "566",
+    "title": "Jumlah Populasi Ternak Puyuh Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "ekor"
+  },
+  {
+    "var_id": "690",
+    "title": "Jumlah Produksi Telur Unggas dan Susu Sapi Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "944",
+    "title": "Jumlah Produksi Daging Ternak Sapi Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "945",
+    "title": "Jumlah Produksi Daging Ternak Kerbau Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "946",
+    "title": "Jumlah Produksi Daging Ternak Kuda Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "947",
+    "title": "Jumlah Produksi Daging Ternak Kambing Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "948",
+    "title": "Jumlah Produksi Daging Ternak Domba Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "949",
+    "title": "Jumlah Produksi Daging Ternak Babi Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "950",
+    "title": "Jumlah Produksi Daging Ternak Ayam Buras Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "951",
+    "title": "Jumlah Produksi Daging Ternak Ayam Petelur Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "952",
+    "title": "Jumlah Produksi Daging Ternak Ayam Pedaging Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "953",
+    "title": "Jumlah Produksi Daging Ternak Itik Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "954",
+    "title": "Jumlah Produksi Daging Ternak Kelinci Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "955",
+    "title": "Jumlah Produksi Daging Ternak Puyuh Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "956",
+    "title": "Jumlah Produksi Daging Ternak Merpati Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "957",
+    "title": "Jumlah Produksi Daging Ternak Itik Manila Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "958",
+    "title": "Jumlah Produksi Telur Ayam Buras Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "959",
+    "title": "Jumlah Produksi Telur Ayam Petelur Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "960",
+    "title": "Jumlah Produksi Telur Itik Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "961",
+    "title": "Jumlah Produksi Telur Puyuh Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "962",
+    "title": "Jumlah Produksi Telur Itik Manila Menurut Kabupaten/Kota",
+    "subject": "Peternakan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "149",
+    "title": "ITK menurut Variabel Pembentuk",
+    "subject": "Indeks Tendensi Konsumen (ITK)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "29",
+    "title": "Indeks Pembangunan Manusia (IPM)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "65",
+    "title": "[Metode Baru] Rata-Rata Lama Sekolah (RLS)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "83",
+    "title": "[Metode Baru] Indeks Pembangunan Manusia (IPM)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "125",
+    "title": "Angka Harapan Hidup (AHH)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "126",
+    "title": "Angka Melek Huruf (AMH)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "127",
+    "title": "Pengeluaran per Kapita Disesuaikan",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Ribu Rupiah/Kapita/Tahun"
+  },
+  {
+    "var_id": "128",
+    "title": "Rata-Rata Lama Sekolah (RLS)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "129",
+    "title": "[Metode Baru] Pengeluaran per Kapita Disesuaikan",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Ribu Rupiah/Kapita/Tahun"
+  },
+  {
+    "var_id": "130",
+    "title": "[Metode Baru] Umur Harapan Hidup (UHH)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "131",
+    "title": "[Metode Baru] Harapan Lama Sekolah (HLS)",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "978",
+    "title": "[Metode Baru] Umur Harapan Hidup (UHH) Hasil Long Form SP2020",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "979",
+    "title": "[Metode Baru] Indeks Pembangunan Manusia (IPM) Hasil Long Form SP2020",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1039",
+    "title": "Angka Melek Huruf (AMH) Menurut Kabupaten/Kota",
+    "subject": "Indeks Pembangunan Manusia",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "323",
+    "title": "Persentase Penduduk Usia 7-24 Tahun Menurut Kelompok Umur Sekolah, dan Partisipasi Sekolah",
+    "subject": "Sosial Budaya",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "325",
+    "title": "Persentase Penduduk Berumur 15 Tahun ke Atas yang Melek Huruf",
+    "subject": "Sosial Budaya",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "326",
+    "title": "Jumlah Desa/Kelurahan yang Memiliki Fasilitas Sekolah Dasar",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "327",
+    "title": "Jumlah Desa/Kelurahan yang Memiliki Fasilitas Sekolah Menengah Pertama",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "328",
+    "title": "Jumlah Desa/Kelurahan yang Memiliki Fasilitas Sekolah Menengah Atas",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "329",
+    "title": "Jumlah Desa/Kelurahan yang Memiliki Fasilitas Sekolah Menengah Kejuruan",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "330",
+    "title": "Jumlah Desa/Kelurahan yang Memiliki Fasilitas Perguruan Tinggi",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "346",
+    "title": "Jumlah Anak Terlantar (0-21 Tahun)",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "347",
+    "title": "Jumlah Pekerja Sosial Masyarakat (PSM)",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "348",
+    "title": "Jumlah Anak Asuh Menurut Status",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "349",
+    "title": " Jumlah Organisasi Sosial ",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "350",
+    "title": "Jumlah Karang Taruna",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "351",
+    "title": " Jumlah Panti Werdha",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "352",
+    "title": " Jumlah Penghuni Panti Werdha ",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "647",
+    "title": "Jumlah Kegiatan Kepemudaan Menurut Kabupaten/Kota",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "649",
+    "title": "Jumlah Lembaga, Jenis, Atlet dan sarana/prasarana pada Cabang Olahraga Unggulan",
+    "subject": "Sosial Budaya",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "179",
+    "title": "Angka Partisipasi Murni (APM)",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "181",
+    "title": "Angka Partisipasi Sekolah (APS)",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "182",
+    "title": "Angka Partisipasi Kasar (APK)",
+    "subject": "Pendidikan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "655",
+    "title": "Persentase Penduduk Usia 7-24 Tahun Menurut Jenis Kelamin, Kelompok Umur Sekolah, dan Partisipasi Sekolah ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "688",
+    "title": "Persentase Penduduk Berumur 15 Tahun ke Atas yang Melek Huruf Menurut Kelompok Umur dan Daerah Tempat Tinggal",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "912",
+    "title": "Angka Partisipasi Murni Sekolah Dasar/APM SD  Menurut Jenis Kelamin dan  Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "913",
+    "title": "Angka Partisipasi Murni Sekolah Menengah Pertama/APM SMP  Menurut Jenis Kelamin dan Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "914",
+    "title": "Angka Partisipasi Murni Sekolah Menengah Atas/APM SMA Menurut Jenis Kelamin dan Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "915",
+    "title": "Angka Partisipasi Kasar Sekolah Dasar/APK SD Menurut Jenis Kelamin dan Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "916",
+    "title": "Angka Partisipasi Kasar Sekolah Menengah Pertama/APK SMP  Menurut Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "917",
+    "title": "Angka Partisipasi Kasar Sekolah Menengah Atas/APK SMA  Menurut Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "918",
+    "title": "Angka Partisipasi Sekolah 7-12 tahun Menurut Jenis Kelamin dan Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "919",
+    "title": "Angka Partisipasi Sekolah 13-15 tahun  Menurut Jenis Kelamin dan Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "920",
+    "title": "Angka Partisipasi Sekolah 16-18 tahun Menurut Jenis Kelamin dan Kabupaten/Kota ",
+    "subject": "Pendidikan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "398",
+    "title": "Rasio Desa Berlistrik Menurut Kabupaten/Kota",
+    "subject": "Perumahan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "399",
+    "title": "Rasio Elektrifikasi Menurut Kabupaten/Kota",
+    "subject": "Perumahan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "963",
+    "title": "Persentase Rumah Tangga Menurut Kabupaten/Kota dan Status Kepemilikan Bangunan Tempat Tinggal",
+    "subject": "Perumahan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "331",
+    "title": "Persentase Penduduk yang Mempunyai Keluhan Kesehatan Selama Sebulan Terakhir",
+    "subject": "Kesehatan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "332",
+    "title": "Jumlah Tenaga Kesehatan Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "333",
+    "title": "Jumlah Kasus Penyakit Menurut Jenis Penyakit dan Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "335",
+    "title": "Persentase Penduduk yang Mempunyai Keluhan Kesehatan dan Berobat Jalan Selama Sebulan Terakhir Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "336",
+    "title": "Distribusi Persentase Penduduk yang Mempunyai Keluhan Kesehatan Selama Sebulan Terakhir dan Tidak Berobat Jalan Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "337",
+    "title": "Jumlah Desa/Kelurahan Yang Memiliki Rumah Sakit Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "338",
+    "title": "Jumlah Desa/Kelurahan Yang Memiliki Sarana Rumah Sakit Bersalin Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "339",
+    "title": "Jumlah Desa/Kelurahan Yang Memiliki Sarana Poliklinik Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "340",
+    "title": "Jumlah Desa/Kelurahan Yang Memiliki Sarana Puskesmas Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "341",
+    "title": "Jumlah Desa/Kelurahan Yang Memiliki Sarana Puskesmas Pembantu Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "342",
+    "title": "Jumlah Desa/Kelurahan Yang Memiliki Sarana Apotek Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "343",
+    "title": "Distribusi Persentase Wanita Berumur 15–49 Tahun yang Pernah Kawin dan Melahirkan Hidup Menurut Kabupaten/Kota dan Penolong Persalinan",
+    "subject": "Kesehatan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "371",
+    "title": "Jumlah Pasangan Usia Subur Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "373",
+    "title": "Jumlah Fasilitas Kesehatan KB Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "374",
+    "title": "Jumlah Kader KB (PPKBD dan Sub PPKBD) Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "375",
+    "title": "Jumlah Jejaring Fasilitas Kesehatan KB Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "376",
+    "title": "Jumlah Peserta KB Aktif Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "379",
+    "title": "Jumlah Keluarga Pra Sejahtera Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "380",
+    "title": "Jumlah Keluarga Sejahtera I Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "381",
+    "title": "Jumlah Keluarga Sejahtera II Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "382",
+    "title": "Persentase Penduduk Usia 15 Tahun Ke Atas yang Merokok dalam Sebulan Terakhir Menurut Kabupaten/Kota dan Kelompok Umur",
+    "subject": "Kesehatan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "435",
+    "title": "Jumlah Donor Darah Menurut Golongan Darah dan Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "436",
+    "title": "Jumlah Donor Darah (Total) Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "437",
+    "title": "Jumlah Pendonor Darah Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "438",
+    "title": "Jumlah Relawan Palang Merah Remaja (PMR) Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "439",
+    "title": "Jumlah Kegiatan Palang Merah Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "441",
+    "title": "Jumlah Sarana Palang Merah Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "574",
+    "title": "Jumlah Posyandu Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "605",
+    "title": "Jumlah Ibu Hamil Menurut Kabupaten/Kota ",
+    "subject": "Kesehatan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "606",
+    "title": "Jumlah Persalinan Menurut Kabupaten/Kota ",
+    "subject": "Kesehatan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "607",
+    "title": "Persalinan dengan Tenaga Medis Menurut Kabupaten/Kota ",
+    "subject": "Kesehatan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "623",
+    "title": "Jumlah Pedagang Besar Farmasi dan Apotek Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Unit"
+  },
+  {
+    "var_id": "624",
+    "title": "Jumlah Ibu Hamil, Melakukan Kunjungan K1, Melakukan Kunjungan K4, Kurang Energi Kronis (KEK), dan Mendapatkan Tablet Zat Besi (Fe)",
+    "subject": "Kesehatan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "932",
+    "title": "Jumlah Kasus Suspek, Positif, dan Meninggal Akibat Malaria Menurut Kabupaten/Kota",
+    "subject": "Kesehatan",
+    "unit": "Kasus"
+  },
+  {
+    "var_id": "54",
+    "title": "Jumlah Tindak Pidana Yang Dilaporkan Menurut Kepolisian Resort",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "369",
+    "title": "Jumlah Anggota Dewan Perwakilan Rakyat Daerah Provinsi",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "370",
+    "title": "Jumlah Anggota Dewan Perwakilan Rakyat Daerah Kabupaten/Kota Menurut Kabupaten/Kota",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "402",
+    "title": " \tJumlah Tindak Pidana Menurut Kepolisian Resort",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "403",
+    "title": "Risiko Penduduk Terjadi Tindak Pidana per 100.000 Penduduk Menurut Kepolisian Resort",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "404",
+    "title": " \tPersentase Penyelesaian Tindak Pidana Menurut Kepolisian Resort",
+    "subject": "Politik dan Keamanan",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "408",
+    "title": "Jumlah Kasus Kriminalitas Menurut Jenisnya",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "409",
+    "title": " Jumlah Kegiatan Demonstrasi Menurut Jenisnya dan Kabupaten/Kota",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "422",
+    "title": " Jumlah Kasus Ilegal",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "425",
+    "title": " Jumlah Tahanan Dewasa ",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "426",
+    "title": "Jumlah Tahanan Anak-anak",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "429",
+    "title": "Jumlah Tahanan",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "451",
+    "title": "Jumlah Narapidana ",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "452",
+    "title": "Jumlah Tahanan Menurut Lapas",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "537",
+    "title": "Indeks Demokrasi Indonesia (IDI) Provinsi Kalimantan Timur Menurut Aspek",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "577",
+    "title": "Indeks Demokrasi Indonesia (IDI) Provinsi Kalimantan Timur Menurut Variabel",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "578",
+    "title": "Indeks Demokrasi Indonesia (IDI) Provinsi Kalimantan Timur Menurut Indikator",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "579",
+    "title": "Indeks Demokrasi Indonesia (IDI) Provinsi Kalimantan Timur",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "923",
+    "title": "[Metode Baru] Aspek Indeks Demokrasi Indonesia (IDI)",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "924",
+    "title": "[Metode Baru] Indeks Demokrasi Indonesia",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "925",
+    "title": "[Metode Baru] Indikator Indeks Demokrasi Indonesia (IDI)",
+    "subject": "Politik dan Keamanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "223",
+    "title": "Indeks Pemberdayaan Gender (IDG) Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "224",
+    "title": "Persentase Keterlibatan Perempuan di Parlemen Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "225",
+    "title": "Persentase Perempuan sebagai Tenaga Profesional Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "226",
+    "title": "Persentase Sumbangan Pendapatan Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "227",
+    "title": "Harapan Lama Sekolah (HLS) Laki-Laki Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "228",
+    "title": "Indeks Pembangunan Manusia (IPM) Laki-Laki Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "229",
+    "title": "Pengeluaran per Kapita Laki-laki Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Ribu Rupiah/Kapita/Tahun"
+  },
+  {
+    "var_id": "230",
+    "title": "Rata-Rata Lama Sekolah (RLS) Laki-Laki Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "231",
+    "title": "Umur Harapan Hidup (UHH) Laki-Laki Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "232",
+    "title": "Harapan Lama Sekolah (HLS) Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "233",
+    "title": "Indeks Pembangunan Manusia (IPM) Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "234",
+    "title": "Pengeluaran per Kapita Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Ribu Rupiah/Kapita/Tahun"
+  },
+  {
+    "var_id": "235",
+    "title": "Rata-Rata Lama Sekolah (RLS) Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "236",
+    "title": "Umur Harapan Hidup (UHH) Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "237",
+    "title": "Indeks Pembangunan Gender (IPG) Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tahun"
+  },
+  {
+    "var_id": "247",
+    "title": "Jumlah Pegawai Negeri Sipil Laki-laki Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "248",
+    "title": "Jumlah Pegawai Negeri Sipil Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "249",
+    "title": "Jumlah Pegawai Negeri Sipil Laki-laki dan Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "933",
+    "title": " Proporsi perempuan usia 15-49 tahun pernah kawin yang melahirkan tidak di fasilitas Kesehatan (MTF)",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "934",
+    "title": "Proporsi perempuan pernah kawin usia 15-49 tahun yang pernah melahirkan anak lahir hidup pada usia di bawah 20 tahun (MHPK20)",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "935",
+    "title": "Indeks Ketimpangan Gender",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "937",
+    "title": "Tingkat Partisipasi Angkata Kerja (TPAK) Menurut Jenis Kelamin dan Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "991",
+    "title": "Umur Harapan Hidup (menggunakan UHH SP2010) Laki-laki Menurut Kabupaten/Kota ",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "992",
+    "title": "Umur Harapan Hidup (menggunakan UHH SP2010) Perempuan Menurut Kabupaten/Kota ",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "993",
+    "title": "Umur Harapan Hidup (menggunakan UHH Long Form Sensus Penduduk 2020) Laki-laki Menurut Kabupaten/Kota ",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "994",
+    "title": "Umur Harapan Hidup (menggunakan UHH Long Form Sensus Penduduk 2020) Perempuan Menurut Kabupaten/Kota ",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "995",
+    "title": "Indeks Pembangunan Gender (IPG menggunakan UHH SP2010) Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "996",
+    "title": "Indeks Pembangunan Gender (IPG menggunakan UHH Long Form SP2020) Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "997",
+    "title": "Indeks Pembangunan Manusia (IPM menggunakan UHH Long Form SP2020) Laki-Laki Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "998",
+    "title": "Indeks Pembangunan Manusia (IPM menggunakan UHH Long Form SP2020) Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "999",
+    "title": "Indeks Pembangunan Manusia (IPM menggunakan UHH SP2010) Laki-Laki Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1000",
+    "title": "Indeks Pembangunan Manusia (IPM menggunakan UHH SP2010) Perempuan Menurut Kabupaten/Kota",
+    "subject": "Gender",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1038",
+    "title": "Persentase Penduduk Usia 25 Tahun Ke Atas dengan Pendidikan SMA Ke Atas Menurut Jenis Kelamin",
+    "subject": "Gender",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "8",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (Y-on-Y) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "85",
+    "title": "[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "88",
+    "title": "[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "89",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (Q-to-Q) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "90",
+    "title": "[Seri 2010] Trwiulanan - Laju Implisit (Q-to-Q) PDRB Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "91",
+    "title": "[Seri 2010] Triwulanan - Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "160",
+    "title": "[Seri 2000] PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "161",
+    "title": "[Seri 2000] PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "162",
+    "title": "[Seri 2000] Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "163",
+    "title": "[Seri 2000] Laju Pertumbuhan PDRB Atas Dasar Harga Konstan 2000 Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "164",
+    "title": "[Seri 2000] Laju Indeks Implisit PDRB Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "176",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (C-to-C) PDRB Atas Dasar Harga Konstan 2010 Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "177",
+    "title": "[Seri 2010] Triwulanan - Laju Implisit (Y-on-Y) PDRB Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "219",
+    "title": "[Seri 2010] Triwulanan - Indeks Implisit PDRB Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "220",
+    "title": "[Seri 2010] Triwulanan - Sumber Pertumbuhan (Y-on-Y) PDRB Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "221",
+    "title": "[Seri 2010] Triwulanan - Sumber Pertumbuhan (Q-to-Q) PDRB Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "238",
+    "title": "[Seri 2010] Tahunan - Produk Domestik Regional Bruto Provinsi Kalimantan Timur Atas Dasar Harga Berlaku Menurut kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "239",
+    "title": "[Seri 2010] Tahunan - Produk Domestik Regional Bruto Provinsi Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "240",
+    "title": "[Seri 2010] Tahunan - Distribusi Persentase Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Berlaku Menurut Kategori dan Lapangan Usaha ",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "241",
+    "title": "[Seri 2010] Tahunan - Laju Pertumbuhan Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut Kategori dan  Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "242",
+    "title": "[Seri 2010] Tahunan - Indeks Perkembangan Produk Domestik Regional Bruto Kalimantan Timur Atas Dasar Harga Konstan 2010 Menurut Kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "243",
+    "title": "[Seri 2010] Tahunan - Indeks Harga Implisit Produk Domestik Regional Bruto Kalimantan Timur Menurut Kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "244",
+    "title": "[Seri 2010] Tahunan - Laju Pertumbuhan Indeks Harga Implisit Produk Domestik Regional Bruto Kalimantan Timur Menurut Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "463",
+    "title": "[Seri 2000] Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "464",
+    "title": "[Seri 2000] Produk Domestik Regional Bruto Atas Dasar Harga Konstan 2000 Menurut Kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "465",
+    "title": "[Seri 2000] Distribusi Persentase Produk Domestik Regional Bruto Atas Dasar Harga Berlaku Menurut Kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "466",
+    "title": "[Seri 2000] Laju Pertumbuhan Produk Domestik Regional Bruto Atas Dasar Harga Konstan 2000 Menurut Kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "467",
+    "title": "[Seri 2000] Indeks Implisit Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "468",
+    "title": "[Seri 2000] Laju Indeks Implisit Produk Domestik Regional Bruto Menurut Kategori dan Lapangan Usaha",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "525",
+    "title": "[Seri 2010] Tahunan - PDRB per Kapita Atas Dasar Harga Berlaku dan Atas Dasar Harga Konstan",
+    "subject": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "56",
+    "title": "Luas Panen, Produksi, dan Produktivitas Padi Sawah",
+    "subject": "Tanaman Pangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "58",
+    "title": "Luas Panen, Produksi, dan Produktivitas Padi Ladang",
+    "subject": "Tanaman Pangan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "318",
+    "title": "Luas Panen Padi Menurut Kabupaten/Kota",
+    "subject": "Tanaman Pangan",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "319",
+    "title": "Produktivitas Padi Menurut Kabupaten/Kota",
+    "subject": "Tanaman Pangan",
+    "unit": "Kuintal/Hektar"
+  },
+  {
+    "var_id": "320",
+    "title": "Produksi Padi Menurut Kabupaten/Kota",
+    "subject": "Tanaman Pangan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "321",
+    "title": "Produksi Beras Menurut Kabupaten/Kota",
+    "subject": "Tanaman Pangan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "608",
+    "title": "Luas Area Tanaman Perkebunan Rakyat Menurut Kabupaten/Kota dan Jenis Tanaman",
+    "subject": "Perkebunan",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "610",
+    "title": "Produksi Tanaman Perkebunan Rakyat Menurut Kabupaten/Kota dan Jenis Tanaman",
+    "subject": "Perkebunan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "611",
+    "title": "Produksi Perkebunan Besar Swasta Menurut Jenis Tanaman dan Kabupaten/Kota",
+    "subject": "Perkebunan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "613",
+    "title": "Luas Area Tanaman Perkebunan Besar Swasta Menurut Jenis Tanaman dan Kabupaten/Kota",
+    "subject": "Perkebunan",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "614",
+    "title": " Luas Areal Tanaman Perkebunan Menurut Kabupaten/Kota dan Jenis Tanaman",
+    "subject": "Perkebunan",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "625",
+    "title": "Produksi Perkebunan Menurut Kabupaten/Kota dan Jenis Tanaman",
+    "subject": "Perkebunan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "345",
+    "title": "Luas Panen Tanaman Sayuran dan Buah–Buahan Semusim Menurut Jenis Tanaman",
+    "subject": "Hortikultura",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "354",
+    "title": "Produksi Tanaman Sayuran dan Buah–Buahan Semusim Menurut Jenis Tanaman",
+    "subject": "Hortikultura",
+    "unit": "Kuintal"
+  },
+  {
+    "var_id": "355",
+    "title": "Luas Panen Tanaman Biofarmaka Menurut Jenis Tanaman",
+    "subject": "Hortikultura",
+    "unit": "M2"
+  },
+  {
+    "var_id": "356",
+    "title": "Produksi Tanaman Biofarmaka Menurut Jenis Tanaman",
+    "subject": "Hortikultura",
+    "unit": "Kg"
+  },
+  {
+    "var_id": "652",
+    "title": "Hasil Per Hektar Tanaman Sayur-Sayuran Menurut Jenisnya",
+    "subject": "Hortikultura",
+    "unit": "Hektar"
+  },
+  {
+    "var_id": "668",
+    "title": "Produksi Tanaman Hias Menurut Jenis Tanaman ",
+    "subject": "Hortikultura",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "669",
+    "title": "Luas Panen Tanaman Hias Menurut Jenis Tanaman",
+    "subject": "Hortikultura",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "673",
+    "title": "Produksi Buah-buahan Menurut Jenis Tanaman Menurut Kabupaten",
+    "subject": "Hortikultura",
+    "unit": "Kuintal"
+  },
+  {
+    "var_id": "627",
+    "title": "Produksi Perikanan Tangkap Menurut Kabupaten/Kota dan Jenis Penangkapan ",
+    "subject": "Perikanan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "628",
+    "title": "Nilai Produksi Perikanan Tangkap Menurut Kabupaten/Kota dan Jenis Penangkapan ",
+    "subject": "Perikanan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "629",
+    "title": "Produksi Perikanan Tangkap di Laut Menurut Kabupaten/Kota dan Komoditas Utama ",
+    "subject": "Perikanan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "630",
+    "title": "Nilai Produksi Perikanan Tangkap di Laut Menurut Kabupaten/Kota dan Komoditas Utama ",
+    "subject": "Perikanan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "632",
+    "title": "Produksi Perikanan Menurut Sub Sektor",
+    "subject": "Perikanan",
+    "unit": "Ton"
+  },
+  {
+    "var_id": "633",
+    "title": "Nilai Produksi Perikanan Menurut Sub Sektor ",
+    "subject": "Perikanan",
+    "unit": "Ribu Rupiah"
+  },
+  {
+    "var_id": "635",
+    "title": "Jumlah Rumah Tangga Perikanan Laut Menurut Fasilitas Perahu/Kapal dan Kabupaten/Kota",
+    "subject": "Perikanan",
+    "unit": "Unit"
+  },
+  {
+    "var_id": "637",
+    "title": "Jumlah Perahu/Kapal Penangkap Ikan Laut Menurut Jenis dan Kabupaten/Kota ",
+    "subject": "Perikanan",
+    "unit": "Unit"
+  },
+  {
+    "var_id": "638",
+    "title": " Jumlah Alat Penangkap Ikan Perairan Umum Menurut Jenis dan Kabupaten/Kota ",
+    "subject": "Perikanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "641",
+    "title": "Jumlah Alat Penangkapan Ikan Laut Menurut Jenis dan Kabupaten/Kota",
+    "subject": "Perikanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "971",
+    "title": "Produksi Kayu Bulat dan Olahan Menurut Jenis Produksi",
+    "subject": "Kehutanan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "384",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Jenis Kelamin dan Kabupaten/Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "385",
+    "title": "Jumlah Pegawai Honorer Menurut Kabupaten/Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "386",
+    "title": "Jumlah Pegawai Negeri Sipil Berdasarkan Golongan dan Kabupaten/Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "387",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Jabatan dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "389",
+    "title": " Jumlah Pegawai Negeri Sipil Menurut Pendidikan Tertinggi dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "390",
+    "title": " Jumlah Pegawai Negeri Sipil Menurut Dinas/Instansi Pemerintah dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "424",
+    "title": "Banyaknya Wilayah Administrasi Pemerintahan Menurut Kabupaten/Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "427",
+    "title": "Jumlah Desa/Kelurahan Menurut Kabupaten/Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "428",
+    "title": "Banyaknya Wilayah Administrasi Pemerintahan Terendah Menurut Klasifikasi Pemerintahan dan Kabupaten/Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "674",
+    "title": "Jumlah Kecamatan Menurut Kabupaten/Kota",
+    "subject": "Pemerintahan",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "683",
+    "title": "Jumlah Pegawai Negeri Sipil Menurut Tingkat Kepangkatan dan Jenis Kelamin",
+    "subject": "Pemerintahan",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "280",
+    "title": "Suhu Udara Minimum, Maksimum, dan Rata-Rata Menurut Stasiun Pengamatan BMKG",
+    "subject": "Iklim",
+    "unit": "derajat Celcius"
+  },
+  {
+    "var_id": "281",
+    "title": "Suhu Udara Menurut Bulan di Tanjung Redeb",
+    "subject": "Iklim",
+    "unit": "derajat Celcius"
+  },
+  {
+    "var_id": "282",
+    "title": "Suhu Udara Menurut Bulan di Samarinda",
+    "subject": "Iklim",
+    "unit": "derajat Celcius"
+  },
+  {
+    "var_id": "283",
+    "title": "Kelembaban Udara Menurut Bulan di Samarinda",
+    "subject": "Iklim",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "285",
+    "title": "Kecepatan Angin Menurut Bulan di Samarinda",
+    "subject": "Iklim",
+    "unit": "m/detik"
+  },
+  {
+    "var_id": "286",
+    "title": "Tekanan Udara Menurut Bulan di Samarinda",
+    "subject": "Iklim",
+    "unit": "mb"
+  },
+  {
+    "var_id": "287",
+    "title": "Suhu Udara Menurut Bulan di Balikpapan",
+    "subject": "Iklim",
+    "unit": "derajat Celcius"
+  },
+  {
+    "var_id": "288",
+    "title": "Kelembaban Udara Menurut Bulan di Balikpapan",
+    "subject": "Iklim",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "289",
+    "title": "Tekanan Udara Menurut Bulan di Balikpapan",
+    "subject": "Iklim",
+    "unit": "m/detik"
+  },
+  {
+    "var_id": "290",
+    "title": "Curah Hujan Menurut Bulan di Balikpapan",
+    "subject": "Iklim",
+    "unit": "mm"
+  },
+  {
+    "var_id": "292",
+    "title": "Hari Hujan Menurut Bulan di Balikpapan",
+    "subject": "Iklim",
+    "unit": "hari"
+  },
+  {
+    "var_id": "293",
+    "title": "Penyinaran Matahari Menurut Bulan di Balikpapan",
+    "subject": "Iklim",
+    "unit": "jam"
+  },
+  {
+    "var_id": "294",
+    "title": "Curah Hujan Menurut Bulan di Samarinda",
+    "subject": "Iklim",
+    "unit": "mm"
+  },
+  {
+    "var_id": "295",
+    "title": "Hari Hujan Menurut Bulan di Samarinda",
+    "subject": "Iklim",
+    "unit": "hari"
+  },
+  {
+    "var_id": "296",
+    "title": "Penyinaran Matahari Menurut Bulan di Samarinda",
+    "subject": "Iklim",
+    "unit": "jam"
+  },
+  {
+    "var_id": "596",
+    "title": "Kelembaban Udara Menurut Bulan di Tanjung Redeb",
+    "subject": "Iklim",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "1003",
+    "title": "Persentase Rumah Tangga yang Memiliki Akses Terhadap Air Minum Layak Menurut Kabupaten/Kota",
+    "subject": "Lingkungan Hidup",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "47",
+    "title": "Banyaknya Kecamatan di Tiap Kabupaten/Kota",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "74",
+    "title": "Luas Wilayah Menurut Kabupaten/Kota",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "685",
+    "title": "Luas Wilayah dan Jumlah Pulau Menurut Kabupaten/Kota",
+    "subject": "Geografi",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "45",
+    "title": "Statistik Jemaah Haji Menurut Kabupaten/Kota",
+    "subject": "Agama",
+    "unit": "Jiwa"
+  },
+  {
+    "var_id": "246",
+    "title": "Statistik Pernikahan dan Perceraian Menurut Kabupaten/Kota",
+    "subject": "Agama",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "391",
+    "title": "Jumlah Tempat Peribadatan Menurut Kabupaten/Kota",
+    "subject": "Agama",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "393",
+    "title": "Jumlah Penyuluh Agama PNS Menurut Kabupaten/Kota",
+    "subject": "Agama",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "394",
+    "title": "Jumlah Penyuluh Agama Non PNS Menurut Kabupaten/Kota",
+    "subject": "Agama",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "397",
+    "title": " Jumlah Pondok Pesantren, Kyai dan Santri Menurut Kabupaten/Kota",
+    "subject": "Agama",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "92",
+    "title": "[Seri 2010] PDRB Kabupaten/Kota Atas Dasar Harga Berlaku",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "93",
+    "title": "[Seri 2010] PDRB Kabupaten/Kota Atas Dasar Harga Konstan ",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "94",
+    "title": "[Seri 2010] Indeks Implisit PDRB Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "95",
+    "title": "[Seri 2010] Laju Pertumbuhan PDRB Kabupaten/Kota Atas Dasar Harga Konstan 2010",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "96",
+    "title": "[Seri 2010] Laju Indeks Implisit PDRB Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "152",
+    "title": "[Seri 2000] PDRB Kabupaten/Kota Atas Dasar Harga Berlaku",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "153",
+    "title": "[Seri 2000] PDRB Kabupaten/Kota Atas Dasar Harga Konstan  ",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "154",
+    "title": "[Seri 2000] Indeks Implisit PDRB Kabupaten/Kota Atas Dasar Harga Berlaku  ",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "155",
+    "title": "[Seri 2000] Laju Pertumbuhan PDRB Kabupaten/Kota Atas Dasar Harga Konstan 2000",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "156",
+    "title": "[Seri 2000] Laju Indeks Implisit PDRB Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "157",
+    "title": "[Seri 2000] Kontribusi PDRB Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "158",
+    "title": "[Seri 2010] Kontribusi PDRB Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "262",
+    "title": "[Seri 2010] PDRB Perkapita Atas Dasar Harga Berlaku Menurut Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "526",
+    "title": "[Seri 2010] PDRB Perkapita Atas Dasar Harga Konstan Menurut Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Juta Rupiah"
+  },
+  {
+    "var_id": "1017",
+    "title": "[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Berlaku Menurut Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "1018",
+    "title": "[Seri 2010] Triwulanan - PDRB Atas Dasar Harga Konstan Menurut Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Miliar Rupiah"
+  },
+  {
+    "var_id": "1019",
+    "title": "[Seri 2010] Triwulanan - Distribusi PDRB Atas Dasar Harga Berlaku Menurut Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "1021",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (q-to-q) PDRB Menurut Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "1022",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (y-on-y) PDRB Menurut Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "1023",
+    "title": "[Seri 2010] Triwulanan - Laju Pertumbuhan (c-to-c) PDRB Menurut Kabupaten/Kota",
+    "subject": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "174",
+    "title": "Pertumbuhan Produksi IMK (Q-to-Q)",
+    "subject": "Industri Mikro dan Kecil (IMK)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "175",
+    "title": "Pertumbuhan Produksi IMK (Y-on-Y)",
+    "subject": "Industri Mikro dan Kecil (IMK)",
+    "unit": "Persen"
+  },
+  {
+    "var_id": "1024",
+    "title": "Banyaknya Tenaga Kerja pada Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil Menurut Jenis Kelamin",
+    "subject": "Industri Mikro dan Kecil (IMK)",
+    "unit": "orang"
+  },
+  {
+    "var_id": "1029",
+    "title": "Banyaknya Usaha/Perusahaan Industri Mikro dan Kecil Menurut Tingkat Pendidikan yang Ditamatkan Pengusaha",
+    "subject": "Industri Mikro dan Kecil (IMK)",
+    "unit": "Usaha"
+  },
+  {
+    "var_id": "1031",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil Menurut Besaran Pendapatan Setahun",
+    "subject": "Industri Mikro dan Kecil (IMK)",
+    "unit": "Usaha"
+  },
+  {
+    "var_id": "1033",
+    "title": "Banyaknya Usaha/Perusahaan Industri Mikro dan Kecil Menurut Sumber Modal",
+    "subject": "Industri Mikro dan Kecil (IMK)",
+    "unit": "Usaha"
+  },
+  {
+    "var_id": "1034",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil Menurut Pemanfaatan Internet",
+    "subject": "Industri Mikro dan Kecil (IMK)",
+    "unit": "Usaha"
+  },
+  {
+    "var_id": "1036",
+    "title": "Banyaknya Usaha/Perusahaan Industri Pengolahan Mikro dan Kecil Menurut Jenis Kesulitan",
+    "subject": "Industri Mikro dan Kecil (IMK)",
+    "unit": "Usaha"
+  },
+  {
+    "var_id": "1006",
+    "title": "Indeks Daya Penyebaran Menurut 17 Lapangan Usaha",
+    "subject": "Input Output",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1007",
+    "title": "Indeks Derajat Kepekaan Menurut 17 Lapangan Usaha",
+    "subject": "Input Output",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "691",
+    "title": "Banyaknya Wilayah Administrasi Pemerintahan di Provinsi Kalimantan Timur",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "693",
+    "title": "Banyaknya Desa/Kelurahan (Termasuk Kalimantan Utara)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "695",
+    "title": "Banyaknya Wilayah Administrasi Pemerintahan Terendah Menurut Klasifikasi Pemerintahan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "696",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Kantor Kepala Desa/Lurah (Desa)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "699",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Kantor Kepala Desa/Lurah (Kelurahan)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "700",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kepemilikan Badan Permusyawaratan Desa/Lembaga Musyawarah Kelurahan (Desa)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "701",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kepemilikan Badan Permusyawaratan Desa/Lembaga Musyawarah Kelurahan (Kelurahan)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "703",
+    "title": "Banyaknya Desa/Kelurahan Menurut Topografi Wilayah",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "705",
+    "title": "Banyaknya Desa/Kelurahan Menurut Lokasi Desa Terhadap Laut",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "706",
+    "title": "Banyaknya Desa/Kelurahan Menurut Lokasi Desa Terhadap Kawasan Hutan dan Keberadaan Tanaman Mangrove (Kawasan Hutan)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "708",
+    "title": "Banyaknya Desa/Kelurahan Menurut Lokasi Desa Terhadap Kawasan Hutan dan Keberadaan Tanaman Mangrove (Keberadaan Tanaman Mangrove)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "709",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Penghasilan Utama Sebagian Besar Penduduk",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "711",
+    "title": "Banyaknya Desa/Kelurahan yang Sebagian Besar Penduduknya Bekerja Pada Sektor Pertanian Menurut Sub Sektor",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "712",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Tenaga Kerja Indonesia",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "715",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Agen Pengerah Tenaga Kerja Indonesia",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "716",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Keluarga Pengguna Listrik",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "719",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Sumber Penerangan Jalan Utama Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "720",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Bahan Bakar untuk Memasak yang Digunakan oleh Sebagian Besar Keluarga",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "723",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Agen/Penjual Bahan Bakar",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "724",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Tempat Pembuangan Sampah",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "725",
+    "title": "Banyaknya Desa/Kelurahan Menurut Ketersediaan Tempat Penampungan Sampah Sementara",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "726",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Air Minum Sebagian Besar Keluarga",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "727",
+    "title": "Banyaknya Desa/Kelurahan Menurut Penggunaan Fasilitas Tempat Buang Air Besar Sebagian Besar Keluarga",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "732",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Program/Kegiatan Pembangunan Sarana dan Prasarana dan Pemberdayaan yang Selain Bersumber dari Dana Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "734",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Pos Polisi ",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "735",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kemudahan Akses ke Pos Polisi Terdekat",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "742",
+    "title": "Banyaknya Desa Menurut Keberadaan Sistem Keuangan Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "745",
+    "title": "Banyaknya Desa Menurut Kepemilikan Aset Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "748",
+    "title": "Banyaknya Desa/Kelurahan Menurut Tingkat Pendidikan Tertinggi yang Ditamatkan Sekretaris Desa/Kelurahan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "749",
+    "title": "Banyaknya Desa/Kelurahan Menurut Tingkat Pendidikan Tertinggi yang ditamatkan Kepala Desa/Lurah",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "753",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Kelamin Sekretaris Desa/Kelurahan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "755",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Kelamin Kepala Desa/Lurah",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "760",
+    "title": "Banyaknya Desa Menurut Keberadaan Pendamping Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "764",
+    "title": "Banyaknya Desa Menurut Keberadaan Kerja Sama Desa ",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "765",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kelompok Umur Sekretaris Desa/Kelurahan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "766",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kelompok Umur Kepala Desa/Kelurahan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "767",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Pemerintah Desa/Kelurahan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "769",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Sungai, Saluran Irigasi, Danau/Waduk/Situ/Bendungan, Embung, dan Mata Air",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "770",
+    "title": "Banyaknya Desa/Kelurahan yang Mempunyai Sungai yang Membuang Limbah Ke Sungai",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "772",
+    "title": "Banyaknya Desa/Kelurahan Yang Mempunyai Sungai Menurut Keberadaan Pabrik/Industri/Rumah Tangga/Lainnya yang Membuang Limbah ke Sungai",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "774",
+    "title": "Banyaknya Desa/Kelurahan Yang Dilalui Saluran Irigasi Menurut Jenis Penggunaan Saluran Irigasi",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "776",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Penggunaan Embung",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "778",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Pencemaran Lingkungan Hidup",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "782",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Pencemaran Air",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "786",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Pencemaran Tanah",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "788",
+    "title": "Banyaknya Desa/Kelurahan Menurut Sumber Pencemaran Udara",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "789",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kegiatan Pelestarian Lingkungan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "791",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kegiatan Pengolahan Sampah",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "792",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kebiasaan Masyarakat Membakar Ladang/Kebun",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "793",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Penggalian Golongan C",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "795",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Bencana Alam dalam Tiga Tahun Terakhir",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "797",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Lembaga Keterampilan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "798",
+    "title": "Tindak Kejahatan yang Paling Sering Terjadi Selama Setahun Terakhir",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "802",
+    "title": "Banyaknya Desa/Kelurahan yang Mengalami Kejadian Tindak Kejahatan Selama Setahun Terakhir Menurut Jenis Tindak Kejahatan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "805",
+    "title": "Banyaknya Desa/Kelurahan Menurut Inisiator Penyelesaian Perkelahian Massal yang Paling Sering Terjadi Setahun Terakhir ",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "806",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kategori Korban Perkelahian",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "808",
+    "title": "Banyaknya Desa/Kelurahan yang Mengalami Kejadian Perkelahian Massal ",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "812",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Perkelahian Massal yang Terjadi Selama Setahun Terakhir",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "813",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Sarana Penunjang Ekonomi",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "816",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Bank",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "818",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan dan Jenis Industri Kecil dan Mikro",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "819",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Fasilitas Perkreditan Selama Setahun Terakhir ",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "822",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Upaya Warga Menjaga Keamanan Lingkungan Selama Setahun Terakhir",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "826",
+    "title": "Banyaknya Desa/Kelurahan yang Mempunyai Sekolah",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "828",
+    "title": "Banyaknya Desa/Kelurahan Menurut Ketersediaan Ruang Publik Terbuka, Pub/Diskotek/Karaoke dan Pusat Kebugaran",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "831",
+    "title": "Banyaknya Desa/Kelurahan Menurut Ketersediaan Fasilitas/Lapangan Olahraga",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "835",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Prasarana Transportasi ",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "837",
+    "title": "Banyaknya Desa/Kelurahan Menurut Ketersediaan Angkutan Umum",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "842",
+    "title": "Banyaknya Desa/Kelurahan Menurut Ketersediaan Kegiatan Pemberantasan Buta Aksara/Keaksaraan Fungsional, Kegiatan Pendidikan Paket A/B/C, Kelompok Bermain, Taman Penitipan Anak, Taman Pendidikan Al-Quran, dan Taman Bacaan Masyarakat",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "843",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Base Transceiver Station (BTS)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "846",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Sarana Kesehatan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "847",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kegiatan Posyandu",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "849",
+    "title": "Banyaknya Desa/Kelurahan Menurut Kegiatan Posbindu",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "851",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Tenaga Kesehatan yang Tinggal di Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "853",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Dukun Bayi yang Tinggal di Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "854",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Kejadian Luar Biasa (KLB)/Wabah Penyakit Selama Setahun Terakhir",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "857",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Penderita Gizi Buruk dan Orang yang Dipasung",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "858",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Warga Penerima BPJS Kesehatan Penerima Bantuan Iuran (PBI)/Jamkesda dan Warga Penerima Surat Keterangan Tidak Mampu Pada Tahun 2017",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "862",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keragaman Agama",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "863",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keragaman Etnis",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "864",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keragaman Bahasa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "866",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Tempat Ibadah",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "868",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Penyandang Cacat",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "869",
+    "title": "Banyaknya Desa/Kelurahan Menurut Jenis Kecacatan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "870",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Korban Bunuh Diri, Lokasi Berkumpul Anak Jalanan, Gelandangan, dan Pekerja Seks Komersial (PSK)",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "872",
+    "title": "Banyaknya Desa Menurut Keberadaan Rencana Pembangunan Jangka Menengah (RPJM) Desa, Rencana Kerja Pemerintah (RKP) Desa 2018, dan Peraturan Kepala Desa 2017",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "876",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberdaan Sinyal Telepon Seluler",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "878",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Sinyal Internet GSM atau CDMA",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "879",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Koperasi",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "881",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Sarana Komunikasi",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "883",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Sarana Perdagangan",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "885",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Sarana Akomodasi",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "887",
+    "title": "Banyaknya Desa/Kelurahan Menurut Program Televisi yang Dapat Diterima Warga",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "889",
+    "title": "Banyaknya Desa/Kelurahan Menurut Program Radio yang Dapat Diterima Warga",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "893",
+    "title": "Banyaknya Desa/Kelurahan Menurut Upaya Antisipasi/Mitigasi Bencana Alam",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "896",
+    "title": "Banyaknya Desa/Kelurahan yang Menggunakan Prasarana Transportasi Darat atau Darat dan Air Menurut Jenis Permukaan Jalan Darat Terluas",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "897",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Kelompok Pertokoan dan Pasar Sarana Produksi Pertanian",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "898",
+    "title": "Banyaknya Desa/Kelurahan Menurut Keberadaan Kelompok Kios Sarana Produksi Pertanian",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "900",
+    "title": "Banyaknya Desa/Kelurahan yang Menggunakan Prasarana Transportasi Darat atau Darat dan Air Menurut Keberadaan Jalan yang Dapat Dilalui Kendaraan Roda Empat",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "901",
+    "title": "Banyaknya Desa Menurut Sumber Pendapatan Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "904",
+    "title": "Banyaknya Desa Menurut Keberadaan Sistem Informasi Desa",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  },
+  {
+    "var_id": "1002",
+    "title": "Jumlah Desa Kelurahan yang memiliki fasilitas Sekolah Dasar (SD) Menurut Kabupaten/Kota",
+    "subject": "Potensi Desa",
+    "unit": "Tidak Ada Satuan"
+  }
+]

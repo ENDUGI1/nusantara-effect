@@ -1,0 +1,23 @@
+indikator,wilayah_id,wilayah,grup,pra_2015_2021,pasca_2022_2025,selisih,did_vs_kontrol
+Laju pertumbuhan PDRB ADHK (%),6409,Penajam Paser Utara,perlakuan-inti,0.28,20.27,19.99,17.52
+Laju pertumbuhan PDRB ADHK (%),6471,Balikpapan,perlakuan-ring,3.37,6.23,2.86,0.39
+Laju pertumbuhan PDRB ADHK (%),6472,Samarinda,perlakuan-ring,2.31,7.52,5.21,2.74
+Laju pertumbuhan PDRB ADHK (%),6403,Kutai Kartanegara,perlakuan-ring,-0.42,4.47,4.89,2.42
+Laju pertumbuhan PDRB ADHK (%),6401,Paser,kontrol,0.79,2.46,1.68,
+Laju pertumbuhan PDRB ADHK (%),6402,Kutai Barat,kontrol,1.91,5.91,3.99,
+Laju pertumbuhan PDRB ADHK (%),6404,Kutai Timur,kontrol,1.46,6.04,4.58,
+Laju pertumbuhan PDRB ADHK (%),6405,Berau,kontrol,2.43,4.79,2.36,
+Laju pertumbuhan PDRB ADHK (%),6411,Mahakam Ulu,kontrol,3.28,3.1,-0.18,
+Laju pertumbuhan PDRB ADHK (%),6474,Bontang,kontrol,-0.55,1.83,2.38,
+Laju pertumbuhan PDRB ADHK (%),6499,Kalimantan Timur,agregat-provinsi,1.22,5.35,4.13,
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6409,Penajam Paser Utara,perlakuan-inti,40.07,44.99,4.92,7.2
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6471,Balikpapan,perlakuan-ring,121.63,135.37,13.74,16.02
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6472,Samarinda,perlakuan-ring,51.38,63.15,11.76,14.04
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6403,Kutai Kartanegara,perlakuan-ring,163.16,177.52,14.37,16.65
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6401,Paser,kontrol,126.26,133.03,6.77,
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6402,Kutai Barat,kontrol,129.54,135.53,5.99,
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6404,Kutai Timur,kontrol,242.49,231.65,-10.84,
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6405,Berau,kontrol,118.69,123.05,4.36,
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6411,Mahakam Ulu,kontrol,59.23,55.01,-4.22,
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6474,Bontang,kontrol,240.19,224.45,-15.74,
+PDRB per kapita ADHK (Juta Rp) [pasca dipotong 2024],6499,Kalimantan Timur,agregat-provinsi,127.93,136.61,8.68,

@@ -1,0 +1,158 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 01:22:46",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 42,
+      "label": " [Seri 2010] Tahunan - PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+      "unit": "Miliar Rupiah",
+      "subj": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "def": "",
+      "decimal": 2,
+      "note": "2023 : Angka sementara <br>\n2024 : Angka sangat sementara"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kategori/Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan, dan Perikanan"
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan"
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi"
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan dan Asuransi"
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estate"
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan"
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib "
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan "
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial "
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa Lainnya "
+    },
+    {
+      "val": 18,
+      "label": "<b>PRODUK DOMESTIK REGIONAL BRUTO</b>"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 115,
+      "label": "2015"
+    },
+    {
+      "val": 116,
+      "label": "2016"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "104201150": 752.89,
+    "104201160": 820.84,
+    "114201150": 291.78,
+    "114201160": 303.75,
+    "124201150": 540.22,
+    "124201160": 533.23,
+    "134201150": 32.51,
+    "134201160": 30.2,
+    "14201150": 10689,
+    "14201160": 10914.7,
+    "144201150": 1628.51,
+    "144201160": 1605.68,
+    "154201150": 855.51,
+    "154201160": 958.58,
+    "164201150": 549.67,
+    "164201160": 617.47,
+    "174201150": 174.11,
+    "174201160": 201.87,
+    "184201150": 119388.78,
+    "184201160": 117035.58,
+    "24201150": 89158.71,
+    "24201160": 86259.98,
+    "34201150": 3458.15,
+    "34201160": 3755.92,
+    "44201150": 46.01,
+    "44201160": 50.45,
+    "54201150": 33.3,
+    "54201160": 35.85,
+    "64201150": 6747.13,
+    "64201160": 6280.69,
+    "74201150": 3307.97,
+    "74201160": 3459.21,
+    "84201150": 908.13,
+    "84201160": 967.75,
+    "94201150": 215.18,
+    "94201160": 239.41
+  },
+  "related": []
+}

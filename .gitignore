@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# rahasia — token BPS tidak pernah boleh masuk repo
+.env
+.env.*
+
+# Node / Astro
+site/node_modules/
+site/dist/
+site/.astro/
+# disalin otomatis oleh scripts/copy-data.mjs saat build
+site/public/unduh/

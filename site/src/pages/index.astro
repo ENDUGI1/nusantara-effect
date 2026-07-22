@@ -1,0 +1,404 @@
+---
+import * as Plot from "@observablehq/plot";
+import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import { renderPlot } from "../lib/plot";
+import {
+  komposisiSektor,
+  faktaLapisA,
+  didPertumbuhan,
+  didKesejahteraan,
+  sektorKonstruksi,
+  grupOf,
+  CORE_ID,
+} from "../lib/data";
+
+const WARNA = {
+  inti: "var(--c-inti)",
+  ring: "var(--c-ring)",
+  kontrol: "var(--c-kontrol)",
+  provinsi: "var(--c-provinsi)",
+};
+const skalaGrup = {
+  domain: ["inti", "ring", "kontrol", "provinsi"],
+  range: [WARNA.inti, WARNA.ring, WARNA.kontrol, WARNA.provinsi],
+  legend: false,
+} as const;
+const tahunAxis = { label: null, tickFormat: (d: number) => String(d), ticks: 5 };
+
+/* ---------- 1. Grafik jangkar: pangsa konstruksi PPU ---------- */
+const konstruksiPPU = komposisiSektor()
+  .filter(
+    (f) =>
+      f.wilayah_id === CORE_ID &&
+      f.indikator.startsWith("Distribusi") &&
+      f.sektor.startsWith("F. Konstruksi"),
+  )
+  .sort((a, b) => a.tahun - b.tahun);
+
+const puncak = konstruksiPPU.reduce((a, b) => (b.nilai > a.nilai ? b : a));
+
+const svgJangkar = renderPlot({
+  height: 440,
+  width: 940,
+  marginLeft: 46,
+  marginRight: 24,
+  marginBottom: 34,
+  x: { ...tahunAxis, ticks: 6 },
+  y: {
+    label: null,
+    grid: true,
+    domain: [0, 60],
+    tickFormat: (d: number) => `${d}%`,
+  },
+  marks: [
+    Plot.areaY(konstruksiPPU, {
+      x: "tahun",
+      y: "nilai",
+      fill: WARNA.inti,
+      fillOpacity: 0.1,
+    }),
+    Plot.lineY(konstruksiPPU, {
+      x: "tahun",
+      y: "nilai",
+      stroke: WARNA.inti,
+      strokeWidth: 2.5,
+    }),
+    Plot.ruleX([2022], { stroke: "var(--muted)", strokeDasharray: "3,4" }),
+    Plot.text([{ x: 2022, y: 58 }], {
+      x: "x",
+      y: "y",
+      text: () => "UU IKN disahkan",
+      textAnchor: "start",
+      dx: 6,
+      fontSize: 12,
+      fill: "var(--muted)",
+    }),
+    Plot.dot([puncak], { x: "tahun", y: "nilai", fill: WARNA.inti, r: 4.5 }),
+    Plot.text([puncak], {
+      x: "tahun",
+      y: "nilai",
+      text: (d: any) => `${d.nilai.toFixed(1)}%`,
+      dy: -14,
+      fontSize: 15,
+      fontWeight: 600,
+      fill: WARNA.inti,
+    }),
+  ],
+});
+
+/* ---------- 2. Small multiples: laju pertumbuhan 11 kab/kota ---------- */
+const laju = faktaLapisA("95");
+const urutan = [...new Set(laju.map((f) => f.wilayah_id))]
+  .map((id) => {
+    const rs = laju.filter((f) => f.wilayah_id === id && f.tahun >= 2022);
+    return {
+      id,
+      nama: laju.find((f) => f.wilayah_id === id)!.wilayah,
+      skor: rs.reduce((s, r) => s + r.nilai, 0) / (rs.length || 1),
+    };
+  })
+  .sort((a, b) => b.skor - a.skor);
+
+const posisi = new Map(urutan.map((u, i) => [u.id, { kol: i % 4, bar: Math.floor(i / 4) }]));
+const lajuGrid = laju.map((f) => ({
+  ...f,
+  grup: grupOf(f.wilayah_id),
+  kol: posisi.get(f.wilayah_id)!.kol,
+  bar: posisi.get(f.wilayah_id)!.bar,
+}));
+const labelPanel = urutan.map((u) => ({
+  nama: u.nama,
+  kol: posisi.get(u.id)!.kol,
+  bar: posisi.get(u.id)!.bar,
+  grup: grupOf(u.id),
+}));
+
+const svgPanel = renderPlot({
+  height: 440,
+  width: 940,
+  marginLeft: 42,
+  marginTop: 8,
+  // padding antar-panel: tanpa ini label tahun panel bersebelahan bertabrakan
+  fx: { axis: null, padding: 0.16 },
+  fy: { axis: null, padding: 0.1 },
+  x: { ...tahunAxis, ticks: [2016, 2024] },
+  y: { label: null, grid: true, domain: [-8, 34], tickFormat: (d: number) => `${d}%` },
+  color: skalaGrup,
+  marks: [
+    Plot.ruleY([0], { stroke: "var(--rule)" }),
+    Plot.lineY(lajuGrid, {
+      fx: "kol",
+      fy: "bar",
+      x: "tahun",
+      y: "nilai",
+      stroke: "grup",
+      strokeWidth: 1.9,
+    }),
+    Plot.text(labelPanel, {
+      fx: "kol",
+      fy: "bar",
+      frameAnchor: "top-left",
+      dx: 4,
+      dy: 2,
+      text: "nama",
+      fill: "grup",
+      fontSize: 12,
+      fontWeight: 600,
+    }),
+  ],
+});
+
+/* ---------- 3. DiD: selisih terhadap kelompok kontrol ---------- */
+const didLaju = didPertumbuhan()
+  .filter((d) => d.indikator.startsWith("Laju"))
+  .map((d) => ({ ...d, grup: grupOf(d.wilayah_id) }))
+  .sort((a, b) => a.selisih - b.selisih);
+
+const svgDid = renderPlot({
+  height: 360,
+  width: 940,
+  marginLeft: 150,
+  marginRight: 56,
+  x: {
+    label: "perubahan rata-rata laju pertumbuhan, pra → pasca (poin persen)",
+    grid: true,
+    tickFormat: (d: number) => `${d > 0 ? "+" : ""}${d}`,
+  },
+  y: { label: null, domain: didLaju.map((d) => d.wilayah) },
+  color: skalaGrup,
+  marks: [
+    Plot.ruleX([0], { stroke: "var(--muted)" }),
+    Plot.ruleY(didLaju, {
+      y: "wilayah",
+      x1: 0,
+      x2: "selisih",
+      stroke: "grup",
+      strokeWidth: 1.5,
+      strokeOpacity: 0.45,
+    }),
+    Plot.dot(didLaju, { y: "wilayah", x: "selisih", fill: "grup", r: 5 }),
+    Plot.text(didLaju, {
+      y: "wilayah",
+      x: "selisih",
+      text: (d: any) => `${d.selisih > 0 ? "+" : ""}${d.selisih.toFixed(1)}`,
+      dx: 14,
+      fontSize: 12,
+      fill: "var(--muted)",
+    }),
+  ],
+});
+
+/* ---------- 4. Kesejahteraan ---------- */
+const kesejahteraan = didKesejahteraan().filter((d) => d.did !== null);
+const konstruksi = sektorKonstruksi();
+const ppuLaju = didLaju.find((d) => d.wilayah_id === CORE_ID)!;
+const ppuMiskin = kesejahteraan.find(
+  (d) => d.wilayah_id === CORE_ID && d.indikator.startsWith("Penduduk"),
+)!;
+const ppuTpt = kesejahteraan.find(
+  (d) => d.wilayah_id === CORE_ID && d.indikator.startsWith("TPT"),
+)!;
+const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
+---
+
+<Base
+  title="Efek Nusantara — dampak IKN pada wilayah penyangga Kalimantan Timur"
+  deskripsi="Penajam Paser Utara tumbuh 20% setahun sejak IKN dibangun. Hampir seluruhnya konstruksi — dan kesejahteraan tidak ikut naik sebanding."
+>
+  <!-- HERO -->
+  <section class="mx-auto max-w-5xl px-5 pt-20 pb-8">
+    <p
+      class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+      style="color:var(--c-inti)"
+    >
+      Penajam Paser Utara · 2015–2025
+    </p>
+    <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.08] md:text-6xl">
+      Ekonominya meledak. Yang dibangun cuma bangunan.
+    </h1>
+    <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+      Sejak ibu kota negara mulai dibangun di sana, Penajam Paser Utara tumbuh
+      rata-rata <b style="color:var(--ink)">{ppuLaju.pasca.toFixed(1)}% setahun</b> —
+      dari sebelumnya nyaris nol. Tapi pangsa sektor konstruksi melonjak sampai <b
+        style="color:var(--ink)">{ppuKonstruksi.puncakPangsa.toFixed(0)}%</b
+      > dari seluruh ekonominya, sementara kemiskinan hanya turun <b
+        style="color:var(--ink)">{Math.abs(ppuMiskin.selisih).toFixed(1)} poin</b
+      >.
+    </p>
+  </section>
+
+  <!-- ANGKA KUNCI -->
+  <section class="mx-auto max-w-5xl px-5">
+    <div
+      class="grid gap-px border-y sm:grid-cols-3"
+      style="border-color:var(--rule)"
+    >
+      {
+        [
+          {
+            n: `${ppuLaju.pra.toFixed(2)}% → ${ppuLaju.pasca.toFixed(1)}%`,
+            l: "laju pertumbuhan PDRB, pra → pasca",
+          },
+          {
+            n: `${ppuKonstruksi.pra.toFixed(0)}% → ${ppuKonstruksi.pasca.toFixed(0)}%`,
+            l: "pangsa sektor konstruksi",
+          },
+          {
+            n: `${ppuTpt.pra.toFixed(1)}% → ${ppuTpt.pasca.toFixed(1)}%`,
+            l: "tingkat pengangguran terbuka",
+          },
+        ].map((k) => (
+          <div class="py-8">
+            <div
+              class="tabular font-[family-name:var(--font-display)] text-2xl md:text-3xl"
+              style="color:var(--ink)"
+            >
+              {k.n}
+            </div>
+            <div class="mt-1 text-sm leading-snug" style="color:var(--muted)">
+              {k.l}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- GRAFIK JANGKAR -->
+  <article class="mx-auto max-w-5xl px-5">
+    <section class="pt-16">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Satu sektor menelan hampir separuh ekonomi
+      </h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Sebelum IKN, konstruksi menyumbang sekitar sepersepuluh ekonomi Penajam
+        Paser Utara — wajar untuk kabupaten seukurannya. Pada {puncak.tahun},
+        angkanya {puncak.nilai.toFixed(1)}%. Lebih dari separuh nilai tambah
+        daerah itu berasal dari kegiatan membangun.
+      </p>
+
+      <Figure
+        judul="Pangsa sektor konstruksi terhadap PDRB Penajam Paser Utara"
+        sublabel="Distribusi PDRB atas dasar harga berlaku, persen"
+        svg={svgJangkar}
+        ringkasan={`Pangsa konstruksi PPU naik dari sekitar ${konstruksiPPU[0].nilai.toFixed(1)} persen pada ${konstruksiPPU[0].tahun} menjadi puncak ${puncak.nilai.toFixed(1)} persen pada ${puncak.tahun}.`}
+        catatan="Garis putus-putus menandai pengesahan UU IKN, Februari 2022."
+        kolom={["Tahun", "Pangsa konstruksi (%)"]}
+        baris={konstruksiPPU.map((d) => [d.tahun, d.nilai])}
+      />
+    </section>
+
+    <!-- SMALL MULTIPLES -->
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Tidak ada tetangganya yang begitu
+      </h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Sebelas kabupaten dan kota di Kalimantan Timur, skala sumbu sama. Sepuluh
+        di antaranya bergerak di rentang yang biasa. Satu tidak.
+      </p>
+
+      <Figure
+        judul="Laju pertumbuhan PDRB atas dasar harga konstan, per kabupaten/kota"
+        sublabel="Persen per tahun, 2015–2025 · diurutkan dari rata-rata tertinggi pasca 2022"
+        svg={svgPanel}
+        ringkasan="Panel kecil laju pertumbuhan 11 kabupaten/kota Kalimantan Timur. Penajam Paser Utara mencapai sekitar 30 persen pada 2023 dan 2024, sementara wilayah lain berada di bawah 10 persen."
+        catatan="Jingga: Penajam Paser Utara. Teal: wilayah penyangga (Balikpapan, Samarinda, Kutai Kartanegara). Abu: kabupaten/kota pembanding."
+        kolom={["Wilayah", "Tahun", "Laju (%)"]}
+        baris={laju.map((d) => [d.wilayah, d.tahun, d.nilai])}
+      />
+    </section>
+
+    <!-- DiD -->
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Seberapa besar yang benar-benar di luar kebiasaan
+      </h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Membandingkan rata-rata pertumbuhan sebelum (2015–2021) dan sesudah
+        (2022–2025) untuk setiap wilayah. Kalau seluruh Kalimantan Timur memang
+        sedang membaik, kelompok pembanding akan ikut bergerak — dan sebagian
+        memang begitu. Selisih Penajam Paser Utara tetap empat kali lipat mana pun.
+      </p>
+
+      <Figure
+        judul="Perubahan laju pertumbuhan, pra dibanding pasca"
+        sublabel="Selisih rata-rata 2022–2025 terhadap 2015–2021, dalam poin persen"
+        svg={svgDid}
+        ringkasan={`Penajam Paser Utara naik ${ppuLaju.selisih.toFixed(1)} poin persen, jauh di atas seluruh wilayah lain di Kalimantan Timur.`}
+        catatan="Setelah dikurangi rata-rata kelompok pembanding, selisih Penajam Paser Utara tinggal +17,5 poin persen — tetap yang terbesar. Kelompok pembanding didominasi ekonomi batu bara yang ikut terangkat harga 2021–2022, jadi angka ini cenderung meremehkan, bukan melebih-lebihkan."
+        kolom={["Wilayah", "Pra (%)", "Pasca (%)", "Selisih (pp)"]}
+        baris={didLaju.map((d) => [d.wilayah, d.pra, d.pasca, d.selisih])}
+      />
+    </section>
+
+    <!-- KESEJAHTERAAN -->
+    <section class="pt-8 pb-4">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Yang tidak ikut naik sebanding
+      </h2>
+      <p class="mt-0 mb-8 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Output naik dua puluh persen setahun. Pengangguran memang turun cukup
+        berarti. Tapi kemiskinan bergerak pelan — dan setelah dikurangi tren
+        wilayah pembanding, selisihnya tinggal di bawah satu poin persen.
+      </p>
+
+      <div class="grid gap-8 md:grid-cols-2">
+        {
+          [
+            {
+              j: "Penduduk miskin",
+              d: ppuMiskin,
+              ket: "Turun, tapi kelompok pembanding juga turun. Setelah dikurangi tren mereka, sisanya kecil.",
+            },
+            {
+              j: "Pengangguran terbuka",
+              d: ppuTpt,
+              ket: "Ini perbaikan yang nyata — konsisten dengan penyerapan tenaga kerja konstruksi.",
+            },
+          ].map((k) => (
+            <div class="border-t pt-5" style="border-color:var(--rule)">
+              <h3 class="m-0 mb-3 text-lg">{k.j} di Penajam Paser Utara</h3>
+              <div class="tabular font-[family-name:var(--font-display)] text-3xl">
+                {k.d.pra.toFixed(2)}%
+                <span class="mx-2 text-xl" style="color:var(--rule)">→</span>
+                {k.d.pasca.toFixed(2)}%
+              </div>
+              <p class="mt-2 mb-0 text-sm" style="color:var(--muted)">
+                selisih {k.d.selisih.toFixed(2)} poin · setelah dikurangi kelompok
+                pembanding: <b style="color:var(--ink)">{k.d.did!.toFixed(2)} poin</b>
+              </p>
+              <p class="mt-3 mb-0 leading-relaxed" style="color:var(--muted)">
+                {k.ket}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Cara membaca angka ini</h2>
+      <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Ini bukan bukti sebab-akibat. Tidak ada uji tren paralel, tidak ada
+        inferensi statistik, dan jumlah wilayahnya sedikit. Yang disajikan adalah
+        selisih deskriptif yang disusun serapi mungkin — beserta hal-hal yang
+        membuatnya bisa keliru.
+      </p>
+      <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Satu yang paling perlu diketahui: proyeksi penduduk Penajam Paser Utara
+        melonjak dari 178 ke 523 ribu jiwa karena BPS sudah memasukkan asumsi
+        migrasi IKN ke dalamnya. Semua indikator per kapita mewarisi asumsi itu.
+      </p>
+      <p class="mt-8 mb-0">
+        <a
+          href="/data"
+          class="font-[family-name:var(--font-mono)] text-sm"
+          style="color:var(--c-inti)">Lihat data mentah, metode, dan keterbatasannya →</a
+        >
+      </p>
+    </section>
+  </article>
+</Base>

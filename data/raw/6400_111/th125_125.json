@@ -1,0 +1,101 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2025-09-18 03:38:06",
+  "subject": [
+    {
+      "val": 563,
+      "label": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor"
+    }
+  ],
+  "var": [
+    {
+      "val": 111,
+      "label": "Persentase Penduduk Miskin (P0) menurut Kabupaten/Kota",
+      "unit": "Persen",
+      "subj": "Kemiskinan dan Ketimpangan",
+      "def": "",
+      "decimal": 2,
+      "note": "Referensi waktu adalah bulan Maret.\n<br/>\nSumber : Survei Sosial Ekonomi Nasional, Badan Pusat Statistik"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kabupaten/Kota",
+  "vervar": [
+    {
+      "val": 6401,
+      "label": "Paser"
+    },
+    {
+      "val": 6402,
+      "label": "Kutai Barat"
+    },
+    {
+      "val": 6403,
+      "label": "Kutai Kartanegara"
+    },
+    {
+      "val": 6404,
+      "label": "Kutai Timur"
+    },
+    {
+      "val": 6405,
+      "label": "Berau"
+    },
+    {
+      "val": 6409,
+      "label": "Penajam Paser Utara"
+    },
+    {
+      "val": 6411,
+      "label": "Mahakam Ulu"
+    },
+    {
+      "val": 6471,
+      "label": "Balikpapan"
+    },
+    {
+      "val": 6472,
+      "label": "Samarinda"
+    },
+    {
+      "val": 6474,
+      "label": "Bontang"
+    },
+    {
+      "val": 6499,
+      "label": "Kalimantan Timur"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 125,
+      "label": "2025"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "640111101250": 8.13,
+    "640211101250": 8.72,
+    "640311101250": 6.72,
+    "640411101250": 8.07,
+    "640511101250": 4.44,
+    "640911101250": 5.78,
+    "641111101250": 10.09,
+    "647111101250": 1.97,
+    "647211101250": 3.45,
+    "647411101250": 3.21,
+    "649911101250": 5.17
+  },
+  "related": []
+}

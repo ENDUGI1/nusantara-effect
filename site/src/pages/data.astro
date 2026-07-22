@@ -1,0 +1,404 @@
+---
+import Base from "../layouts/Base.astro";
+import { coverage, pipelineStats } from "../lib/data";
+
+const cov = coverage();
+const stats = pipelineStats();
+const REPO = "https://github.com/anfauzan/nusantara-effect";
+
+const layerA = cov.filter((c) => c.layer === "A");
+const layerB = cov.filter((c) => c.layer === "B");
+
+const pipeline = [
+  {
+    tahap: "1. Ambil",
+    alat: "extract_ikn.py",
+    hasil: "data/raw/",
+    detail: `${stats.nTabel} tabel, 128 respons mentah disimpan apa adanya`,
+  },
+  {
+    tahap: "2. Ubah",
+    alat: "transform_ikn.py",
+    hasil: "data/staging/facts_long.csv",
+    detail: `${stats.nFacts.toLocaleString("id-ID")} baris tidy long, 0 gagal decode`,
+  },
+  {
+    tahap: "3. Kurasi",
+    alat: "transform_ikn.py",
+    hasil: "data/curated/",
+    detail: "3 irisan siap pakai: perbandingan, triwulanan, sektor",
+  },
+  {
+    tahap: "4. Analisis",
+    alat: "analyze_ikn.py",
+    hasil: "data/curated/analisis_*.csv",
+    detail: "difference-in-differences deskriptif",
+  },
+];
+
+const skrip = [
+  {
+    nama: "extract_ikn.py",
+    apa: "Menarik 23 tabel dari BPS Web API dan menyimpan tiap respons apa adanya. Menangani batas keras 2 tahun per request dan daftar tahun yang paginated.",
+  },
+  {
+    nama: "transform_ikn.py",
+    apa: "Men-decode key datacontent BPS menjadi tabel tidy long. Key yang ambigu tidak ditebak — dibuang ke rejects.csv.",
+  },
+  {
+    nama: "analyze_ikn.py",
+    apa: "Menghitung selisih pra/pasca tiap wilayah terhadap kelompok kontrol, plus pergeseran pangsa sektor konstruksi.",
+  },
+  {
+    nama: "discover_vars.py",
+    apa: "Mencari dan memverifikasi var_id per domain. Dipakai saat sebuah tabel kembali kosong.",
+  },
+];
+
+const unduhan = [
+  { f: "facts_long.csv", d: `seluruh data terdecode — ${stats.nFacts.toLocaleString("id-ID")} baris` },
+  { f: "perbandingan_wilayah.csv", d: "indikator tahunan, wilayah fokus + agregat provinsi" },
+  { f: "komposisi_sektor.csv", d: "18 kategori lapangan usaha × 4 wilayah" },
+  { f: "triwulanan.csv", d: "PDRB triwulanan" },
+  { f: "analisis_did_pertumbuhan.csv", d: "hasil DiD: pertumbuhan & per kapita" },
+  { f: "analisis_kesejahteraan.csv", d: "hasil DiD: kemiskinan & pengangguran" },
+  { f: "analisis_sektor_konstruksi.csv", d: "pergeseran pangsa konstruksi" },
+];
+---
+
+<Base
+  title="Data & Metode — Efek Nusantara"
+  deskripsi="Dari mana angkanya, bagaimana diambil, dan apa saja yang tidak bisa diklaim. Seluruh data berasal dari BPS Web API."
+>
+  <article class="mx-auto max-w-5xl px-5">
+    <header class="border-b py-16" style="border-color:var(--rule)">
+      <p
+        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+        style="color:var(--c-inti)"
+      >
+        Transparansi
+      </p>
+      <h1 class="mt-3 mb-4 text-4xl md:text-5xl">Data &amp; Metode</h1>
+      <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Setiap angka di situs ini bisa ditelusuri sampai ke satu respons API BPS.
+        Halaman ini menjelaskan rantainya, memberi cara mereproduksi sendiri, dan
+        menyebutkan terbuka apa saja yang <em>tidak</em> bisa disimpulkan dari data ini.
+      </p>
+    </header>
+
+    <!-- ringkasan angka -->
+    <section class="grid gap-px border-y py-0 sm:grid-cols-4" style="border-color:var(--rule)">
+      {
+        [
+          { n: stats.nTabel, l: "tabel BPS" },
+          { n: stats.nFacts.toLocaleString("id-ID"), l: "baris data" },
+          { n: stats.nWilayah, l: "kab/kota" },
+          { n: stats.rentang, l: "rentang tahun" },
+        ].map((k) => (
+          <div class="py-8">
+            <div
+              class="font-[family-name:var(--font-display)] text-3xl tabular"
+              style="color:var(--ink)"
+            >
+              {k.n}
+            </div>
+            <div class="mt-1 text-sm" style="color:var(--muted)">
+              {k.l}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- rantai pipeline -->
+    <section class="py-16">
+      <h2 class="mt-0 mb-2 text-2xl">Rantai asal data</h2>
+      <p class="mt-0 mb-8 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        ETL berjalan saat build, bukan saat halaman dibuka. Browser tidak pernah
+        menghubungi BPS, dan token API tidak pernah masuk ke frontend.
+      </p>
+
+      <ol class="m-0 list-none space-y-0 p-0">
+        {
+          pipeline.map((p, i) => (
+            <li
+              class="grid gap-1 border-t py-5 md:grid-cols-[auto_1fr_auto] md:items-baseline md:gap-6"
+              style="border-color:var(--rule)"
+            >
+              <span
+                class="font-[family-name:var(--font-mono)] text-xs"
+                style="color:var(--c-inti)"
+              >
+                {p.tahap}
+              </span>
+              <span>
+                <a
+                  href={`${REPO}/blob/main/${p.alat}`}
+                  rel="noopener"
+                  class="font-[family-name:var(--font-mono)] text-sm"
+                  style="color:var(--ink)"
+                >
+                  {p.alat}
+                </a>
+                <span class="mx-2" style="color:var(--rule)">
+                  →
+                </span>
+                <code class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--muted)">
+                  {p.hasil}
+                </code>
+                <span class="mt-1 block text-sm" style="color:var(--muted)">
+                  {p.detail}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- cara reproduksi -->
+    <section class="py-8">
+      <h2 class="mt-0 mb-2 text-2xl">Mereproduksi sendiri</h2>
+      <p class="mt-0 mb-6 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        Daftarkan diri di <a
+          href="https://webapi.bps.go.id"
+          rel="noopener"
+          style="color:var(--c-inti)">webapi.bps.go.id</a
+        > untuk mendapat token, lalu panggil endpoint ini. Ganti
+        <code class="font-[family-name:var(--font-mono)]">{"{TOKEN}"}</code> dengan token sendiri.
+      </p>
+
+      <pre
+        class="overflow-x-auto rounded-sm p-4 text-xs leading-relaxed"
+        style="background:var(--paper-raised);border:1px solid var(--rule);color:var(--ink)"><code
+          >https://webapi.bps.go.id/v1/api/list/model/data/lang/ind
+   /domain/<b style="color:var(--c-inti)">6400</b>/var/<b style="color:var(--c-inti)">111</b>/th/<b style="color:var(--c-inti)">124:125</b>/key/{"{TOKEN}"}</code
+        ></pre>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          [
+            {
+              j: "th itu wajib",
+              d: "Tanpa parameter th, API menolak permintaan. Isinya th_id (115 = 2015), bukan angka tahun.",
+            },
+            {
+              j: "Maksimum 2 tahun",
+              d: "Batas keras per request. Karena itu satu tabel butuh sekitar 6 panggilan, bukan satu.",
+            },
+            {
+              j: "var_id per domain",
+              d: "Angka var yang sama berarti tabel berbeda di domain berbeda — dan API tidak memberi error saat salah.",
+            },
+          ].map((c) => (
+            <div class="border-t pt-4" style="border-color:var(--rule)">
+              <h3 class="m-0 mb-1 text-base">{c.j}</h3>
+              <p class="m-0 text-sm leading-relaxed" style="color:var(--muted)">
+                {c.d}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- katalog indikator -->
+    <section class="py-16">
+      <h2 class="mt-0 mb-2 text-2xl">Setiap indikator yang dipakai</h2>
+      <p class="mt-0 mb-8 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        Diambil langsung dari laporan cakupan yang dihasilkan pipeline — bukan
+        diketik ulang. Kolom <em>pembaruan</em> adalah stempel <code
+          class="font-[family-name:var(--font-mono)] text-sm">last_update</code
+        > dari BPS sendiri.
+      </p>
+
+      {
+        [
+          { t: "Lapis A — perbandingan antar-wilayah (domain provinsi 6400)", rows: layerA },
+          { t: "Lapis B — komposisi sektor (domain tiap kabupaten/kota)", rows: layerB },
+        ].map((grup) => (
+          <div class="mb-10">
+            <h3 class="mb-3 text-base" style="color:var(--muted)">
+              {grup.t}
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-sm">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--rule)">
+                    {["var", "indikator", "dimensi", "nilai", "tahun", "pembaruan"].map((h) => (
+                      <th
+                        scope="col"
+                        class="py-2 pr-4 text-left font-medium whitespace-nowrap"
+                        style="color:var(--muted)"
+                      >
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {grup.rows.map((r) => (
+                    <tr style="border-bottom:1px solid var(--rule)">
+                      <td class="py-2 pr-4 font-[family-name:var(--font-mono)] text-xs whitespace-nowrap">
+                        {r.domain}/{r.varId}
+                      </td>
+                      <td class="py-2 pr-4">{r.deskripsi}</td>
+                      <td class="py-2 pr-4 whitespace-nowrap" style="color:var(--muted)">
+                        {r.nVervar} {r.labelVervar}
+                      </td>
+                      <td class="tabular py-2 pr-4 text-right">{r.nValues}</td>
+                      <td class="py-2 pr-4 whitespace-nowrap" style="color:var(--muted)">
+                        {r.yearRange.replace("..", "–")}
+                      </td>
+                      <td class="py-2 font-[family-name:var(--font-mono)] text-xs whitespace-nowrap" style="color:var(--muted)">
+                        {r.lastUpdate?.slice(0, 10)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- metode -->
+    <section class="border-t py-16" style="border-color:var(--rule)">
+      <h2 class="mt-0 mb-2 text-2xl">Metode</h2>
+      <p class="mt-0 mb-8 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        Pertanyaannya bukan "berapa pertumbuhan PPU", tapi "seberapa banyak dari
+        lonjakan itu yang <em>tidak</em> terjadi di wilayah pembanding". Karena itu
+        dipakai difference-in-differences deskriptif.
+      </p>
+
+      <dl class="grid gap-6 md:grid-cols-2">
+        {
+          [
+            {
+              t: "Kelompok perlakuan",
+              d: "Penajam Paser Utara sebagai inti — di situ IKN dibangun. Balikpapan, Samarinda, dan Kutai Kartanegara sebagai ring penyangga.",
+            },
+            {
+              t: "Kelompok kontrol",
+              d: "Enam kabupaten/kota Kalimantan Timur non-penyangga: Paser, Kutai Barat, Kutai Timur, Berau, Mahakam Ulu, Bontang.",
+            },
+            {
+              t: "Jendela waktu",
+              d: "Pra 2015–2021 versus pasca 2022–2025. UU IKN disahkan Februari 2022 dan groundbreaking dimulai tahun yang sama.",
+            },
+            {
+              t: "Kenapa bukan agregat provinsi",
+              d: "Agregat Kalimantan Timur memuat wilayah penyangga itu sendiri, jadi memakainya sebagai pembanding membuat kontrolnya terkontaminasi.",
+            },
+          ].map((m) => (
+            <div>
+              <dt class="mb-1 font-[family-name:var(--font-display)] text-lg">{m.t}</dt>
+              <dd class="m-0 leading-relaxed" style="color:var(--muted)">
+                {m.d}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- keterbatasan -->
+    <section class="py-8">
+      <h2 class="mt-0 mb-2 text-2xl">Apa yang tidak bisa diklaim</h2>
+      <p class="mt-0 mb-8 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        Empat keterbatasan berikut sengaja ditaruh di depan, bukan di catatan kaki.
+      </p>
+
+      <ol class="m-0 list-none space-y-0 p-0">
+        {
+          [
+            {
+              j: "Ini bukan klaim kausal",
+              d: "Tidak ada uji tren paralel dan tidak ada inferensi statistik. Jumlah wilayah terlalu sedikit. Yang disajikan adalah selisih deskriptif yang terstruktur — cara membaca angka, bukan bukti sebab-akibat.",
+            },
+            {
+              j: "Kelompok kontrol bias batu bara",
+              d: "Kutai Timur, Berau, dan Bontang bertumpu pada batu bara. Lonjakan harga 2021–2022 ikut mengangkat kelompok kontrol, sehingga selisih yang dihitung cenderung MEREMEHKAN dampak IKN, bukan melebih-lebihkan.",
+            },
+            {
+              j: "Penyebut per kapita sirkular",
+              d: "Proyeksi penduduk PPU melonjak dari 178 menjadi 523 ribu jiwa (2020→2026) karena sudah memuat asumsi migrasi IKN milik BPS. Memakainya sebagai penyebut membuat sebagian 'dampak IKN' berasal dari asumsi IKN. Jendela per kapita karena itu dipotong di 2024 dan tetap disajikan sebagai indikatif.",
+            },
+            {
+              j: "Data sektor tanpa pembanding",
+              d: "Komposisi lapangan usaha hanya tersedia untuk empat wilayah fokus. Bagian itu murni deskriptif — tidak ada kelompok kontrolnya.",
+            },
+          ].map((k, i) => (
+            <li class="grid gap-2 border-t py-6 md:grid-cols-[2.5rem_1fr] md:gap-6" style="border-color:var(--rule)">
+              <span class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 class="m-0 mb-1 text-lg">{k.j}</h3>
+                <p class="m-0 leading-relaxed" style="color:var(--muted)">
+                  {k.d}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- unduh + kode -->
+    <section class="grid gap-12 border-t py-16 md:grid-cols-2" style="border-color:var(--rule)">
+      <div>
+        <h2 class="mt-0 mb-2 text-2xl">Unduh datanya</h2>
+        <p class="mt-0 mb-6 leading-relaxed" style="color:var(--muted)">
+          Format CSV, UTF-8, apa adanya dari pipeline.
+        </p>
+        <ul class="m-0 list-none p-0">
+          {
+            unduhan.map((u) => (
+              <li class="border-t py-3" style="border-color:var(--rule)">
+                <a
+                  href={`/unduh/${u.f}`}
+                  download
+                  class="font-[family-name:var(--font-mono)] text-sm"
+                  style="color:var(--c-inti)"
+                >
+                  {u.f}
+                </a>
+                <span class="mt-0.5 block text-sm" style="color:var(--muted)">
+                  {u.d}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mt-0 mb-2 text-2xl">Kodenya</h2>
+        <p class="mt-0 mb-6 leading-relaxed" style="color:var(--muted)">
+          Empat skrip Python, tanpa kerangka kerja, bisa dijalankan berurutan.
+        </p>
+        <ul class="m-0 list-none p-0">
+          {
+            skrip.map((s) => (
+              <li class="border-t py-3" style="border-color:var(--rule)">
+                <a
+                  href={`${REPO}/blob/main/${s.nama}`}
+                  rel="noopener"
+                  class="font-[family-name:var(--font-mono)] text-sm"
+                  style="color:var(--c-inti)"
+                >
+                  {s.nama}
+                </a>
+                <span class="mt-0.5 block text-sm leading-relaxed" style="color:var(--muted)">
+                  {s.apa}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </article>
+</Base>

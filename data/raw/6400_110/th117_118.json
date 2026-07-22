@@ -1,0 +1,116 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2025-09-18 03:24:13",
+  "subject": [
+    {
+      "val": 563,
+      "label": "Kondisi Tempat Tinggal, Kemiskinan, dan Permasalahan Sosial Lintas Sektor"
+    }
+  ],
+  "var": [
+    {
+      "val": 110,
+      "label": "Garis Kemiskinan menurut Kabupaten/Kota",
+      "unit": "Rp/kapita/bulan",
+      "subj": "Kemiskinan dan Ketimpangan",
+      "def": "",
+      "decimal": 0,
+      "note": "Referensi waktu adalah bulan Maret.\n<br/>\nSumber: Survei Sosial Ekonomi Nasional, Badan Pusat Statistik"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kabupaten/Kota",
+  "vervar": [
+    {
+      "val": 6401,
+      "label": "Paser"
+    },
+    {
+      "val": 6402,
+      "label": "Kutai Barat"
+    },
+    {
+      "val": 6403,
+      "label": "Kutai Kartanegara"
+    },
+    {
+      "val": 6404,
+      "label": "Kutai Timur"
+    },
+    {
+      "val": 6405,
+      "label": "Berau"
+    },
+    {
+      "val": 6409,
+      "label": "Penajam Paser Utara"
+    },
+    {
+      "val": 6411,
+      "label": "Mahakam Ulu"
+    },
+    {
+      "val": 6471,
+      "label": "Balikpapan"
+    },
+    {
+      "val": 6472,
+      "label": "Samarinda"
+    },
+    {
+      "val": 6474,
+      "label": "Bontang"
+    },
+    {
+      "val": 6499,
+      "label": "Kalimantan Timur"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 117,
+      "label": "2017"
+    },
+    {
+      "val": 118,
+      "label": "2018"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "640111001170": 433823,
+    "640111001180": 455635,
+    "640211001170": 485551,
+    "640211001180": 517621,
+    "640311001170": 450581,
+    "640311001180": 485435,
+    "640411001170": 512345,
+    "640411001180": 543442,
+    "640511001170": 496385,
+    "640511001180": 502564,
+    "640911001170": 426111,
+    "640911001180": 447539,
+    "641111001170": 534502,
+    "641111001180": 566944,
+    "647111001170": 530710,
+    "647111001180": 545971,
+    "647211001170": 594645,
+    "647211001180": 616365,
+    "647411001170": 542985,
+    "647411001180": 549830,
+    "649911001170": 548094,
+    "649911001180": 574704
+  },
+  "related": []
+}

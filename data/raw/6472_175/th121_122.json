@@ -1,0 +1,158 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 09:26:53",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 175,
+      "label": "Distribusi Persentase Produk Domestik Regional Bruto (PDRB) Atas Dasar Harga Berlaku (ADHB) Kota Samarinda menurut Lapangan Usaha",
+      "unit": "Persen",
+      "subj": "Produk Domestik Regional Bruto <b>(Lapangan Usaha)</b>",
+      "def": "<div style=\"text-align:justify\">Catatan : Data tersedia di <a href=\"https://samarindakota.bps.go.id/id/publication?keyword=Produk%20Domestik%20Regional%20Bruto%20Kota%20Samarinda%20Menurut%20Lapangan%20Usaha&onlyTitle=true&sort=latest\"><b style=\"color: rgb(0, 43, 106)\">publikasi PDRB menurut Lapangan Usaha</b></a>.\n<br>\n<br>\nMisalnya, pada tahun 2024 data PDRB yang disajikan adalah series tahun (2021, 2022*, dan 2023**). \n<br>\n<br>\nDimana\n<br>\n** : angka sangat sementara\n<br>\n*  : angka sementara\n<br>\n<br>\nSehingga tahun 2025 nanti, angka tersebut akan dimutakhirkan lagi menjadi PDRB tahun (2022, 2023*, dan 2024**). Begitu seterusnya pada periode tahun berikutnya.</div>\n\n",
+      "decimal": 2,
+      "note": "Sumber : Diolah dari hasil Sensus, Survei, dan Berbagai Sumber Lainnya"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan, dan Perikanan  "
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian "
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan "
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas "
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang "
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi "
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor "
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan "
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum "
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi "
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan "
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estate "
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan "
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib "
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan "
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial "
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa Lainnya "
+    },
+    {
+      "val": 18,
+      "label": "<b>Produk Domestik Regional Bruto (PDRB)</b>"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 121,
+      "label": "2021"
+    },
+    {
+      "val": 122,
+      "label": "2022"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahunan"
+    }
+  ],
+  "datacontent": {
+    "1017501210": 3.78,
+    "1017501220": 3.52,
+    "1117501210": 7.32,
+    "1117501220": 7.54,
+    "117501210": 1.74,
+    "117501220": 1.55,
+    "1217501210": 2.27,
+    "1217501220": 2.03,
+    "1317501210": 0.76,
+    "1317501220": 0.69,
+    "1417501210": 6.08,
+    "1417501220": 5.66,
+    "1517501210": 4.34,
+    "1517501220": 3.79,
+    "1617501210": 1.87,
+    "1617501220": 1.71,
+    "1717501210": 2.84,
+    "1717501220": 2.71,
+    "1817501210": 100,
+    "1817501220": 100,
+    "217501210": 12.51,
+    "217501220": 15.66,
+    "317501210": 7.47,
+    "317501220": 6.92,
+    "417501210": 0.16,
+    "417501220": 0.14,
+    "517501210": 0.17,
+    "517501220": 0.15,
+    "617501210": 20.75,
+    "617501220": 20.53,
+    "717501210": 16.62,
+    "717501220": 16.07,
+    "817501210": 7.4,
+    "817501220": 7.54,
+    "917501210": 3.92,
+    "917501220": 3.79
+  },
+  "related": []
+}
