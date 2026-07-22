@@ -13,7 +13,7 @@ Kutai Kartanegara. Non-komersial, portofolio. Sumber: BPS Web API.
 | TRANSFORM | selesai | `data/staging/facts_long.csv` — 3.770 baris, 0 reject |
 | CURATED | selesai | `data/curated/*.csv` — 3 irisan siap pakai |
 | ANALISIS | selesai | `data/curated/analisis_*.csv` — DiD deskriptif |
-| SITUS | selesai | `site/` — Astro statis, 3 halaman |
+| SITUS | selesai | `site/` — Astro statis, 4 halaman |
 
 ## Temuan utama
 
@@ -27,6 +27,17 @@ wilayah penyangga itu sendiri).
 | Pangsa sektor Konstruksi | 11,3% → 42,2% (puncak 52,5% di 2024) | — |
 | TPT | 5,31% → 2,62% | −1,5 pp |
 | Penduduk miskin P0 | 7,51% → 6,67% | −0,6 pp |
+
+Dua koreksi penting yang muncul saat verifikasi, dan keduanya membalik bacaan naif:
+
+- **Pangsa turun ≠ sektor menyusut.** Pangsa pertambangan PPU jatuh 28,7% → 15,6%,
+  tapi nilai riilnya naik 12%. Dengan harga konstan, tidak ada satu sektor pun yang
+  menyusut 2021–2025 — konstruksi tumbuh 651% dan mendilusi sisanya. Konstruksi
+  menambah 5.758 miliar; seluruh sektor lain digabung 1.108 miliar.
+- **Lonjakannya sudah berakhir.** Per triwulan, pertumbuhan PPU jatuh dari 24,0%
+  (2025 Q1) ke 0,2% (2025 Q4) setelah memuncak 45,8% (2024 Q2). Tapi levelnya
+  mendatar, bukan runtuh — bertahan ~2× ukuran pra-IKN selama 4 triwulan.
+  Balikpapan justru mempercepat di jendela yang sama, jadi ini khas PPU.
 
 Ceritanya: lonjakan PPU nyata dan besar, tapi hampir seluruhnya konstruksi.
 Perbaikan kesejahteraan jauh lebih kecil daripada lonjakan output — itu justru
@@ -76,7 +87,7 @@ Keputusan teknis yang menentukan:
 
 - **Chart dirender jadi SVG saat build** lewat jsdom, bukan di browser. Grafik
   naratif tidak pernah berubah setelah build, jadi tidak ada alasan mengirim
-  Plot + d3 ke pengunjung. `/sektor` dan `/data` karena itu tidak memuat JS
+  Plot + d3 ke pengunjung. `/sektor`, `/momentum`, dan `/data` karena itu tidak memuat JS
   sama sekali.
 - **CSV dibaca saat build** dari `data/curated/`. Browser tidak pernah
   menghubungi BPS; token tidak pernah menyentuh frontend.
@@ -92,8 +103,8 @@ Bobot yang dikirim ke pengunjung:
 
 | halaman | HTML | JS |
 |---|---|---|
-| `/sektor`, `/data` | 33–47 KB | **0** |
-| `/` | 47 KB | 5 KB — satu island, dimuat hanya saat ter-scroll |
+| `/sektor`, `/momentum`, `/data` | 20–33 KB | **0** |
+| `/` | 57 KB | 5 KB — satu island, dimuat hanya saat ter-scroll |
 
 Font 95 KB (4 berkas subset latin). Satu-satunya JavaScript di situs ini adalah
 penukar kelompok kontrol di halaman utama: pembaca bisa mengeluarkan wilayah

@@ -9,6 +9,7 @@ import {
   faktaLapisA,
   didPertumbuhan,
   didKesejahteraan,
+  triwulanan,
   sektorKonstruksi,
   grupOf,
   CORE_ID,
@@ -212,6 +213,25 @@ for (let mask = 1; mask < 1 << kontrolRows.length; mask++) {
   didMax = Math.max(didMax, nilai);
 }
 
+/* ---------- 3c. Momentum triwulanan (ringkas; rinciannya di /momentum) ---------- */
+const URUT_TRI: Record<string, number> = {
+  "Triwulan I": 1,
+  "Triwulan II": 2,
+  "Triwulan III": 3,
+  "Triwulan IV": 4,
+};
+const triPPU = triwulanan()
+  .filter((f) => f.wilayah_id === CORE_ID && URUT_TRI[f.periode])
+  .map((f) => ({ ...f, t: f.tahun + (URUT_TRI[f.periode] - 1) / 4 }))
+  .sort((a, b) => a.t - b.t);
+const triYoy = triPPU.filter((f) => f.var_id === "1022");
+const triLevel = triPPU.filter((f) => f.var_id === "1018");
+const puncakTri = Math.max(...triYoy.map((f) => f.nilai));
+const tahun2025 = triYoy.filter((f) => f.tahun === 2025);
+const jurangAwal = tahun2025[0].nilai;
+const jurangAkhir = tahun2025.at(-1)!.nilai;
+const kuartalDatar = triLevel.filter((f) => f.t >= 2025.25).length;
+
 /* ---------- 4. Kesejahteraan ---------- */
 const kesejahteraan = didKesejahteraan().filter((d) => d.did !== null);
 const konstruksi = sektorKonstruksi();
@@ -407,6 +427,44 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
           ))
         }
       </div>
+    </section>
+
+    <!-- MOMENTUM: babak ketiga -->
+    <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Dan sekarang sudah berhenti</h2>
+      <p class="mt-0 mb-6 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Semua angka di atas adalah rata-rata 2022–2025, dan rata-rata menyembunyikan
+        waktunya. Data triwulanan menunjukkan lonjakan itu sudah berakhir:
+        pertumbuhan Penajam Paser Utara jatuh dari {jurangAwal.toFixed(1)}% pada awal
+        2025 ke {jurangAkhir.toFixed(1)}% pada akhir tahun yang sama. Levelnya tidak
+        runtuh — mendatar.
+      </p>
+      <div class="grid gap-px border-y sm:grid-cols-3" style="border-color:var(--rule)">
+        {
+          [
+            { n: `${puncakTri.toFixed(1)}%`, l: "puncak pertumbuhan triwulanan (2024 Q2)" },
+            { n: `${jurangAkhir.toFixed(1)}%`, l: "triwulan terakhir 2025" },
+            { n: `${kuartalDatar} triwulan`, l: "level mendatar tanpa turun" },
+          ].map((k) => (
+            <div class="py-8">
+              <div
+                class="tabular font-[family-name:var(--font-display)] text-2xl md:text-3xl"
+                style="color:var(--ink)"
+              >
+                {k.n}
+              </div>
+              <div class="mt-1 text-sm leading-snug" style="color:var(--muted)">
+                {k.l}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-6 mb-0">
+        <a href="/momentum" class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
+          >Lihat kapan persisnya momentum berbalik →</a
+        >
+      </p>
     </section>
 
     <!-- PENUTUP -->
