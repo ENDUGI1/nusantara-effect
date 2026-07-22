@@ -2,6 +2,7 @@
 import * as Plot from "@observablehq/plot";
 import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
+import UjiKontrol from "../components/UjiKontrol";
 import { renderPlot } from "../lib/plot";
 import {
   komposisiSektor,
@@ -189,6 +190,28 @@ const svgDid = renderPlot({
   ],
 });
 
+/* ---------- 3b. Rentang DiD atas SELURUH kombinasi kontrol ----------
+   Dihitung saat build: 2^6-1 = 63 himpunan bagian tak-kosong. Kalau rentangnya
+   sempit, temuan tidak bergantung pada pilihan kontrol tertentu -- itu klaim
+   yang jauh lebih kuat daripada satu angka tunggal. */
+const kontrolRows = didLaju
+  .filter((d) => d.grup === "kontrol")
+  .map((d) => ({ id: d.wilayah_id, nama: d.wilayah, pra: d.pra, pasca: d.pasca, selisih: d.selisih }));
+const perlakuanRow = (() => {
+  const d = didLaju.find((x) => x.wilayah_id === CORE_ID)!;
+  return { id: d.wilayah_id, nama: d.wilayah, pra: d.pra, pasca: d.pasca, selisih: d.selisih };
+})();
+
+let didMin = Infinity;
+let didMax = -Infinity;
+for (let mask = 1; mask < 1 << kontrolRows.length; mask++) {
+  const anggota = kontrolRows.filter((_, i) => mask & (1 << i));
+  const rata = anggota.reduce((s, k) => s + k.selisih, 0) / anggota.length;
+  const nilai = perlakuanRow.selisih - rata;
+  didMin = Math.min(didMin, nilai);
+  didMax = Math.max(didMax, nilai);
+}
+
 /* ---------- 4. Kesejahteraan ---------- */
 const kesejahteraan = didKesejahteraan().filter((d) => d.did !== null);
 const konstruksi = sektorKonstruksi();
@@ -330,6 +353,14 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         catatan="Setelah dikurangi rata-rata kelompok pembanding, selisih Penajam Paser Utara tinggal +17,5 poin persen — tetap yang terbesar. Kelompok pembanding didominasi ekonomi batu bara yang ikut terangkat harga 2021–2022, jadi angka ini cenderung meremehkan, bukan melebih-lebihkan."
         kolom={["Wilayah", "Pra (%)", "Pasca (%)", "Selisih (pp)"]}
         baris={didLaju.map((d) => [d.wilayah, d.pra, d.pasca, d.selisih])}
+      />
+
+      <UjiKontrol
+        client:visible
+        kontrol={kontrolRows}
+        perlakuan={perlakuanRow}
+        min={didMin}
+        max={didMax}
       />
     </section>
 

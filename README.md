@@ -13,7 +13,7 @@ Kutai Kartanegara. Non-komersial, portofolio. Sumber: BPS Web API.
 | TRANSFORM | selesai | `data/staging/facts_long.csv` — 3.770 baris, 0 reject |
 | CURATED | selesai | `data/curated/*.csv` — 3 irisan siap pakai |
 | ANALISIS | selesai | `data/curated/analisis_*.csv` — DiD deskriptif |
-| SITUS | selesai | `site/` — Astro statis, **0 KB JavaScript** |
+| SITUS | selesai | `site/` — Astro statis, 3 halaman |
 
 ## Temuan utama
 
@@ -56,9 +56,11 @@ data/raw/           respons mentah, apa adanya (jangan diedit tangan)
 data/staging/       facts_long.csv + rejects.csv
 data/curated/       perbandingan_wilayah.csv, triwulanan.csv, komposisi_sektor.csv
 data/catalog/       katalog variabel per domain (referensi)
-docs/               dokumen Terms of Use BPS
 site/               situs Astro (baca CSV saat build)
 ```
+
+`docs/` (ToU BPS bertanda tangan) dan `.agents/` sengaja tidak masuk repo —
+dokumen pribadi dan tooling lokal.
 
 ## Situs
 
@@ -74,7 +76,8 @@ Keputusan teknis yang menentukan:
 
 - **Chart dirender jadi SVG saat build** lewat jsdom, bukan di browser. Grafik
   naratif tidak pernah berubah setelah build, jadi tidak ada alasan mengirim
-  Plot + d3 ke pengunjung. Hasilnya halaman tanpa satu pun tag `<script>`.
+  Plot + d3 ke pengunjung. `/sektor` dan `/data` karena itu tidak memuat JS
+  sama sekali.
 - **CSV dibaca saat build** dari `data/curated/`. Browser tidak pernah
   menghubungi BPS; token tidak pernah menyentuh frontend.
 - **Warna sebagai makna**: satu aksen dikunci hanya untuk PPU (wilayah
@@ -82,6 +85,20 @@ Keputusan teknis yang menentukan:
 - **Tiap chart punya padanan tabel** yang disembunyikan visual tapi terbaca
   screen reader — SVG sendirian tidak aksesibel.
 - Font sengaja bukan Inter/Roboto/system-ui.
+- **OG image dibuat dari data** (`scripts/og-image.mjs`, SVG → PNG via sharp),
+  jadi kartu pratinjau tidak pernah basi terhadap angkanya.
+
+Bobot yang dikirim ke pengunjung:
+
+| halaman | HTML | JS |
+|---|---|---|
+| `/sektor`, `/data` | 33–47 KB | **0** |
+| `/` | 47 KB | 5 KB — satu island, dimuat hanya saat ter-scroll |
+
+Font 95 KB (4 berkas subset latin). Satu-satunya JavaScript di situs ini adalah
+penukar kelompok kontrol di halaman utama: pembaca bisa mengeluarkan wilayah
+pembanding mana pun dan melihat selisihnya dihitung ulang. Interaktivitas
+sebagai alat verifikasi, bukan alat jelajah.
 
 ## Menjalankan
 

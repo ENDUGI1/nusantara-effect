@@ -20,3 +20,4 @@ site/dist/
 site/.astro/
 # disalin otomatis oleh scripts/copy-data.mjs saat build
 site/public/unduh/
+site/public/og.png

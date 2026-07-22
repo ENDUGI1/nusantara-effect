@@ -1,0 +1,325 @@
+---
+import * as Plot from "@observablehq/plot";
+import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import { renderPlot } from "../lib/plot";
+import { komposisiSektor, sektorKonstruksi, CORE_ID } from "../lib/data";
+
+const WARNA = { inti: "var(--c-inti)", ring: "var(--c-ring)", kontrol: "var(--c-kontrol)" };
+const tahunAxis = { label: null, tickFormat: (d: number) => String(d) };
+
+/** Baris total ("PRODUK DOMESTIK REGIONAL BRUTO") bukan sektor — harus dibuang,
+ *  kalau ikut terhitung pangsanya jadi 200%. */
+const BARIS_TOTAL = /^produk domestik|^pdrb/i;
+const semua = komposisiSektor().filter((f) => !BARIS_TOTAL.test(f.sektor));
+
+/* ---------- A. Pangsa sektor PPU sepanjang waktu ---------- */
+const KELOMPOK: Record<string, string> = {
+  "F. Konstruksi": "Konstruksi",
+  "B. Pertambangan dan Penggalian": "Pertambangan",
+  "A. Pertanian, Kehutanan, dan Perikanan": "Pertanian",
+  "C. Industri Pengolahan": "Industri pengolahan",
+};
+const kelompokDari = (s: string) =>
+  Object.entries(KELOMPOK).find(([k]) => s.startsWith(k.slice(0, 18)))?.[1] ??
+  "Sektor lainnya";
+
+const distPPU = semua.filter(
+  (f) => f.wilayah_id === CORE_ID && f.indikator.startsWith("Distribusi"),
+);
+const agregat = new Map<string, number>();
+for (const f of distPPU) {
+  const k = `${f.tahun}|${kelompokDari(f.sektor)}`;
+  agregat.set(k, (agregat.get(k) ?? 0) + f.nilai);
+}
+const urutKelompok = [
+  "Konstruksi",
+  "Pertambangan",
+  "Pertanian",
+  "Industri pengolahan",
+  "Sektor lainnya",
+];
+const areaData = [...agregat].map(([k, nilai]) => {
+  const [tahun, kelompok] = k.split("|");
+  return { tahun: Number(tahun), kelompok, nilai };
+});
+
+/* Posisi label dihitung manual: Plot menumpuk pita mengikuti `order`, jadi label
+   ditaruh di tengah masing-masing pita pada tahun terakhir. Tanpa ini keempat
+   label sektor kecil menumpuk di dasar grafik. */
+const tahunAkhir = Math.max(...areaData.map((d) => d.tahun));
+let kumulatif = 0;
+const labelPita = urutKelompok
+  .map((kelompok) => {
+    const nilai =
+      areaData.find((d) => d.tahun === tahunAkhir && d.kelompok === kelompok)?.nilai ?? 0;
+    const tengah = kumulatif + nilai / 2;
+    kumulatif += nilai;
+    return { kelompok, tahun: tahunAkhir, y: tengah, nilai };
+  })
+  .filter((d) => d.nilai >= 4);
+
+const svgArea = renderPlot({
+  height: 440,
+  width: 940,
+  marginLeft: 46,
+  marginRight: 128,
+  x: { ...tahunAxis, ticks: 6 },
+  y: { label: null, grid: true, domain: [0, 100], tickFormat: (d: number) => `${d}%` },
+  color: {
+    domain: urutKelompok,
+    range: [WARNA.inti, "#8a7f6f", "#6f7f6a", "#7a6f80", "var(--c-kontrol)"],
+    legend: false,
+  },
+  marks: [
+    Plot.areaY(areaData, {
+      x: "tahun",
+      y: "nilai",
+      fill: "kelompok",
+      order: urutKelompok,
+      fillOpacity: 0.9,
+    }),
+    Plot.text(labelPita, {
+      x: "tahun",
+      y: "y",
+      text: (d: any) => `${d.kelompok} ${d.nilai.toFixed(0)}%`,
+      textAnchor: "start",
+      dx: 12,
+      fontSize: 12,
+      fontWeight: (d: any) => (d.kelompok === "Konstruksi" ? 600 : 400),
+      fill: "kelompok",
+    }),
+  ],
+});
+
+/* ---------- B. Dilusi, bukan penyusutan ---------- */
+const adhkPPU = semua.filter(
+  (f) => f.wilayah_id === CORE_ID && f.indikator.startsWith("PDRB ADHK"),
+);
+const pertumbuhanSektor = [...new Set(adhkPPU.map((f) => f.sektor))]
+  .map((sektor) => {
+    const d = new Map(adhkPPU.filter((f) => f.sektor === sektor).map((f) => [f.tahun, f.nilai]));
+    const a = d.get(2021);
+    const b = d.get(2025);
+    return a && b ? { sektor, awal: a, akhir: b, tumbuh: (b / a - 1) * 100, tambah: b - a } : null;
+  })
+  .filter((x): x is NonNullable<typeof x> => x !== null && x.awal > 40)
+  .sort((p, q) => p.tumbuh - q.tumbuh);
+
+const pendek = (s: string) =>
+  s.replace(/^[A-Z,]+\.\s*/, "").replace(/;.*$/, "").slice(0, 30);
+
+const svgDilusi = renderPlot({
+  height: 420,
+  width: 940,
+  marginLeft: 190,
+  marginRight: 60,
+  x: { label: "pertumbuhan nilai riil 2021 → 2025 (%)", grid: true },
+  y: { label: null, domain: pertumbuhanSektor.map((d) => pendek(d.sektor)) },
+  marks: [
+    Plot.ruleX([0], { stroke: "var(--muted)" }),
+    Plot.barX(pertumbuhanSektor, {
+      y: (d: any) => pendek(d.sektor),
+      x: "tumbuh",
+      fill: (d: any) => (d.sektor.startsWith("F. Konstruksi") ? WARNA.inti : WARNA.kontrol),
+      fillOpacity: (d: any) => (d.sektor.startsWith("F. Konstruksi") ? 1 : 0.55),
+      insetTop: 5,
+      insetBottom: 5,
+    }),
+    Plot.text(pertumbuhanSektor, {
+      y: (d: any) => pendek(d.sektor),
+      x: "tumbuh",
+      text: (d: any) => `+${d.tumbuh.toFixed(0)}%`,
+      dx: 20,
+      fontSize: 12,
+      fill: "var(--muted)",
+    }),
+  ],
+});
+
+/* ---------- C. Empat wilayah ---------- */
+const konstruksi = sektorKonstruksi().sort((a, b) => a.perubahan - b.perubahan);
+const dumbbell = konstruksi.flatMap((k) => [
+  { wilayah: k.wilayah, fase: "pra 2015–2021", nilai: k.pra },
+  { wilayah: k.wilayah, fase: "pasca 2022–2025", nilai: k.pasca },
+]);
+
+const svgBanding = renderPlot({
+  height: 300,
+  width: 940,
+  marginLeft: 190,
+  marginRight: 70,
+  x: { label: "pangsa konstruksi terhadap PDRB (%)", grid: true, domain: [0, 48] },
+  y: { label: null, domain: konstruksi.map((k) => k.wilayah) },
+  marks: [
+    Plot.link(konstruksi, {
+      y: "wilayah",
+      x1: "pra",
+      x2: "pasca",
+      stroke: (d: any) => (d.wilayah_id === CORE_ID ? WARNA.inti : WARNA.kontrol),
+      strokeWidth: 2,
+      strokeOpacity: 0.4,
+    }),
+    Plot.dot(dumbbell, {
+      y: "wilayah",
+      x: "nilai",
+      // pra = lingkaran kosong (isi warna kertas), pasca = terisi warna wilayah
+      fill: (d: any) =>
+        d.fase.startsWith("pra")
+          ? "var(--paper)"
+          : d.wilayah === "Penajam Paser Utara"
+            ? WARNA.inti
+            : WARNA.kontrol,
+      stroke: (d: any) =>
+        d.wilayah === "Penajam Paser Utara" ? WARNA.inti : WARNA.kontrol,
+      strokeWidth: 2,
+      r: 5.5,
+    }),
+    Plot.text(konstruksi, {
+      y: "wilayah",
+      // label selalu di sisi kanan pasangan titik, supaya tidak menimpa
+      // lingkaran ketika pasca lebih kecil dari pra (kasus Balikpapan)
+      x: (d: any) => Math.max(d.pra, d.pasca),
+      text: (d: any) => `${d.perubahan > 0 ? "+" : ""}${d.perubahan.toFixed(1)} pp`,
+      dx: 26,
+      fontSize: 12,
+      fill: "var(--muted)",
+    }),
+  ],
+});
+
+const ppuK = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
+const konstruksiAbs = pertumbuhanSektor.find((d) => d.sektor.startsWith("F. Konstruksi"))!;
+const tambahKonstruksi = konstruksiAbs.tambah;
+const tambahLain = pertumbuhanSektor
+  .filter((d) => !d.sektor.startsWith("F. Konstruksi"))
+  .reduce((s, d) => s + d.tambah, 0);
+---
+
+<Base
+  title="Komposisi sektor — Efek Nusantara"
+  deskripsi="Konstruksi menelan 42% ekonomi Penajam Paser Utara. Tapi tidak ada satu sektor pun yang menyusut — semuanya hanya terdilusi."
+>
+  <article class="mx-auto max-w-5xl px-5">
+    <header class="pt-20 pb-8">
+      <p
+        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+        style="color:var(--c-inti)"
+      >
+        Komposisi sektor · 18 lapangan usaha
+      </p>
+      <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
+        Tidak ada yang runtuh. Satu sektor saja yang membengkak.
+      </h1>
+      <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+        Pangsa pertambangan di Penajam Paser Utara jatuh dari 28,7% ke 15,6%.
+        Terbaca seperti keruntuhan — dan itu salah baca. Nilai riilnya justru
+        naik. Yang terjadi adalah dilusi: konstruksi tumbuh begitu cepat sampai
+        semua sektor lain tampak mengecil tanpa benar-benar mengecil.
+      </p>
+    </header>
+
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Bagaimana ekonominya berubah bentuk</h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Sebelum 2022, ekonomi Penajam Paser Utara bertumpu pada empat kaki yang
+        cukup seimbang: pertambangan, pertanian, industri, konstruksi. Empat tahun
+        kemudian satu kaki menopang hampir separuhnya.
+      </p>
+
+      <Figure
+        judul="Komposisi PDRB Penajam Paser Utara menurut lapangan usaha"
+        sublabel="Distribusi atas dasar harga berlaku, persen dari total"
+        svg={svgArea}
+        ringkasan={`Pangsa konstruksi PPU naik dari sekitar 11 persen menjadi ${ppuK.pasca.toFixed(0)} persen rata-rata pasca 2022, menekan pangsa relatif seluruh sektor lain.`}
+        catatan="Empat sektor terbesar ditampilkan terpisah; sisanya digabung. Pangsa selalu berjumlah 100%, jadi naiknya satu sektor otomatis menurunkan pangsa yang lain — itulah sebabnya grafik ini saja tidak cukup untuk menyimpulkan ada sektor yang menyusut."
+        kolom={["Tahun", "Kelompok sektor", "Pangsa (%)"]}
+        baris={areaData
+          .sort((a, b) => a.tahun - b.tahun)
+          .map((d) => [d.tahun, d.kelompok, d.nilai.toFixed(2)])}
+      />
+    </section>
+
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Dilusi, bukan penyusutan</h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Ini pemeriksaan yang membedakan kesimpulan benar dari kesimpulan yang
+        kedengarannya benar. Dengan harga konstan — jadi bukan efek inflasi —
+        setiap sektor besar di Penajam Paser Utara justru <em>tumbuh</em> antara
+        2021 dan 2025. Tidak ada yang negatif.
+      </p>
+
+      <Figure
+        judul="Pertumbuhan nilai riil per sektor, Penajam Paser Utara"
+        sublabel="PDRB atas dasar harga konstan, perubahan 2021 → 2025"
+        svg={svgDilusi}
+        ringkasan="Seluruh sektor besar tumbuh positif antara 2021 dan 2025. Konstruksi tumbuh sekitar 651 persen, jauh melampaui sektor lain yang tumbuh 8 sampai 41 persen."
+        catatan="Hanya sektor dengan nilai dasar di atas 40 miliar rupiah yang ditampilkan, supaya persentase tidak menyesatkan karena basis terlalu kecil."
+        kolom={["Sektor", "2021 (Miliar Rp)", "2025 (Miliar Rp)", "Pertumbuhan (%)"]}
+        baris={pertumbuhanSektor.map((d) => [
+          d.sektor,
+          d.awal.toFixed(0),
+          d.akhir.toFixed(0),
+          d.tumbuh.toFixed(1),
+        ])}
+      />
+
+      <div
+        class="my-10 border-l-2 py-2 pl-6"
+        style="border-color:var(--c-inti)"
+      >
+        <p class="m-0 text-lg leading-relaxed">
+          Antara 2021 dan 2025, konstruksi menambah <b
+            >{Math.round(tambahKonstruksi).toLocaleString("id-ID")} miliar rupiah</b
+          > ke ekonomi Penajam Paser Utara. Seluruh sektor lain <em>digabung</em>
+          menambah <b>{Math.round(tambahLain).toLocaleString("id-ID")} miliar</b>.
+        </p>
+        <p class="mt-3 mb-0 leading-relaxed" style="color:var(--muted)">
+          Perbandingannya sekitar {(tambahKonstruksi / tambahLain).toFixed(1)} banding
+          satu. Pertumbuhan daerah ini praktis adalah satu proyek.
+        </p>
+      </div>
+    </section>
+
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Rembesannya tidak sampai jauh</h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Kalau pembangunan ibu kota menghidupkan seluruh wilayah penyangga, pangsa
+        konstruksi di Balikpapan, Samarinda, dan Kutai Kartanegara semestinya ikut
+        naik berarti. Yang terjadi: Samarinda naik tipis, Kutai Kartanegara nyaris
+        diam, dan Balikpapan justru turun.
+      </p>
+
+      <Figure
+        judul="Pangsa sektor konstruksi, pra dibanding pasca"
+        sublabel="Rata-rata 2015–2021 (lingkaran kosong) dibanding 2022–2025 (lingkaran penuh)"
+        svg={svgBanding}
+        ringkasan={`Penajam Paser Utara naik ${ppuK.perubahan.toFixed(1)} poin persen, sementara tiga wilayah penyangga lain bergerak antara turun 0,9 dan naik 1,7 poin persen.`}
+        catatan="Perbedaan sebesar ini menyiratkan aktivitas konstruksi IKN sebagian besar tercatat di wilayah proyeknya sendiri, belum melebar sebagai kegiatan pembangunan di kota sekitarnya."
+        kolom={["Wilayah", "Pra (%)", "Pasca (%)", "Perubahan (pp)"]}
+        baris={konstruksi.map((k) => [k.wilayah, k.pra, k.pasca, k.perubahan])}
+      />
+    </section>
+
+    <section class="mt-12 border-t pt-12" style="border-color:var(--rule)">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Pertanyaan yang tersisa</h2>
+      <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Konstruksi menurut sifatnya berhenti. Bangunan selesai dibangun. Kalau
+        {ppuK.pasca.toFixed(0)}% ekonomi sebuah kabupaten adalah kegiatan membangun,
+        pertanyaannya bukan seberapa tinggi angkanya sekarang, melainkan apa yang
+        tersisa sesudahnya.
+      </p>
+      <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Data ini belum bisa menjawab itu — pangsa konstruksi baru mulai melandai
+        di {konstruksi.find((k) => k.wilayah_id === CORE_ID)!.puncakTahun + 1}, dan
+        satu titik belum membentuk tren. Yang bisa dikatakan: basis non-konstruksi
+        tumbuh jauh lebih pelan daripada proyeknya.
+      </p>
+      <p class="mt-8 mb-0">
+        <a href="/data" class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
+          >Lihat data mentah, metode, dan keterbatasannya →</a
+        >
+      </p>
+    </section>
+  </article>
+</Base>

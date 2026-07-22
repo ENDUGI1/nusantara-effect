@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nusantara-effect.vercel.app/sitemap.xml
