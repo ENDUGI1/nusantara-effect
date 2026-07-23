@@ -14,6 +14,7 @@ import {
   grupOf,
   CORE_ID,
 } from "../lib/data";
+import { angka } from "../lib/format";
 
 const WARNA = {
   inti: "var(--c-inti)",
@@ -27,6 +28,74 @@ const skalaGrup = {
   legend: false,
 } as const;
 const tahunAxis = { label: null, tickFormat: (d: number) => String(d), ticks: 5 };
+
+/* ===== 0. Peta penunjuk lokasi =====
+   Menjawab pertanyaan paling dasar pembaca: IKN itu di sebelah mana persisnya,
+   dan seberapa dekat dengan kota-kota yang disebut di tulisan ini. Ini peta
+   SKEMATIK -- titik ditempatkan pada koordinat perkiraan pusat wilayah, bukan
+   batas administratif. Dinyatakan terbuka di keterangan gambar. */
+const titikPeta = [
+  { nama: "IKN Nusantara", sub: "Kec. Sepaku", lon: 116.72, lat: -0.98, jenis: "ikn" },
+  { nama: "Penajam", sub: "ibu kota PPU", lon: 116.65, lat: -1.32, jenis: "ppu" },
+  { nama: "Balikpapan", sub: "", lon: 116.85, lat: -1.24, jenis: "ring" },
+  { nama: "Samarinda", sub: "ibu kota provinsi", lon: 117.15, lat: -0.5, jenis: "ring" },
+  { nama: "Tenggarong", sub: "ibu kota Kukar", lon: 116.98, lat: -0.42, jenis: "ring" },
+];
+
+const svgPeta = renderPlot({
+  height: 300,
+  width: 620,
+  marginLeft: 24,
+  marginRight: 130,
+  marginTop: 20,
+  marginBottom: 20,
+  x: { axis: null, domain: [116.45, 117.3] },
+  y: { axis: null, domain: [-1.5, -0.3] },
+  marks: [
+    Plot.link(
+      titikPeta.filter((d) => d.jenis !== "ikn"),
+      {
+        x1: 116.72,
+        y1: -0.98,
+        x2: "lon",
+        y2: "lat",
+        stroke: "var(--rule)",
+        strokeDasharray: "2,4",
+      },
+    ),
+    Plot.dot(
+      titikPeta.filter((d) => d.jenis === "ikn"),
+      { x: "lon", y: "lat", r: 14, fill: "var(--c-inti)", fillOpacity: 0.16 },
+    ),
+    Plot.dot(titikPeta, {
+      x: "lon",
+      y: "lat",
+      r: (d: any) => (d.jenis === "ikn" ? 6 : 4),
+      fill: (d: any) => (d.jenis === "ring" ? "var(--c-kontrol)" : "var(--c-inti)"),
+    }),
+    Plot.text(titikPeta, {
+      x: "lon",
+      y: "lat",
+      text: "nama",
+      textAnchor: "start",
+      dx: 12,
+      dy: -5,
+      fontSize: 13,
+      fontWeight: (d: any) => (d.jenis === "ikn" ? 600 : 400),
+      fill: (d: any) => (d.jenis === "ikn" ? "var(--c-inti)" : "var(--ink)"),
+    }),
+    Plot.text(titikPeta, {
+      x: "lon",
+      y: "lat",
+      text: "sub",
+      textAnchor: "start",
+      dx: 12,
+      dy: 9,
+      fontSize: 11,
+      fill: "var(--muted)",
+    }),
+  ],
+});
 
 /* ---------- 1. Grafik jangkar: pangsa konstruksi PPU ---------- */
 const konstruksiPPU = komposisiSektor()
@@ -256,8 +325,8 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
 ---
 
 <Base
-  title="Efek Nusantara — dampak IKN pada wilayah penyangga Kalimantan Timur"
-  deskripsi="Penajam Paser Utara tumbuh 20% setahun sejak IKN dibangun. Hampir seluruhnya konstruksi — dan kesejahteraan tidak ikut naik sebanding."
+  title="Efek Nusantara — dampak pembangunan IKN pada ekonomi Kalimantan Timur"
+  deskripsi="Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen setahun. Analisis data BPS: seberapa besar lonjakannya, dari sektor apa datangnya, dan mengapa sekarang berhenti."
 >
   <!-- HERO -->
   <section class="mx-auto max-w-5xl px-5 pt-20 pb-8">
@@ -265,20 +334,46 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
       class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
       style="color:var(--c-inti)"
     >
-      Penajam Paser Utara · 2015–2025
+      Analisis data · Kalimantan Timur · 2015–2026
     </p>
     <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.08] md:text-6xl">
-      Ekonominya meledak. Yang dibangun cuma bangunan.
+      Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen
+      setahun
     </h1>
-    <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
-      Sejak ibu kota negara mulai dibangun di sana, Penajam Paser Utara tumbuh
-      rata-rata <b style="color:var(--ink)">{ppuLaju.pasca.toFixed(1)}% setahun</b> —
-      dari sebelumnya nyaris nol. Tapi pangsa sektor konstruksi melonjak sampai <b
-        style="color:var(--ink)">{ppuKonstruksi.puncakPangsa.toFixed(0)}%</b
-      > dari seluruh ekonominya, sementara kemiskinan hanya turun <b
-        style="color:var(--ink)">{Math.abs(ppuMiskin.selisih).toFixed(1)} poin</b
-      >.
+    <p class="m-0 mb-5 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+      Pemerintah mulai membangun Ibu Kota Nusantara di Kecamatan Sepaku, Kabupaten
+      Penajam Paser Utara, pada 2022. Sejak itu, <b style="color:var(--ink)"
+        >produk domestik regional bruto</b
+      > kabupaten tersebut naik rata-rata {angka(ppuLaju.pasca, 1)} persen per tahun.
+      Tujuh tahun sebelumnya, angkanya {angka(ppuLaju.pra, 2)} persen — praktis diam
+      di tempat.
     </p>
+    <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+      Tulisan ini memeriksa tiga hal dari angka tersebut: <b style="color:var(--ink)"
+        >berapa besar lonjakannya</b
+      > dibanding kabupaten lain di Kalimantan Timur yang tidak kebagian proyek IKN,
+      <b style="color:var(--ink)">dari sektor apa</b> pertumbuhan itu datang, dan
+      <b style="color:var(--ink)">apakah masih berlangsung</b>. Seluruh angkanya
+      berasal dari Badan Pusat Statistik.
+    </p>
+  </section>
+
+  <!-- PETA PENUNJUK LOKASI -->
+  <section class="mx-auto max-w-5xl px-5 pb-6">
+    <figure class="chart m-0">
+      <div class="overflow-x-auto" style="--chart-min:560px">
+        <p class="sr-table">
+          Peta skematik Kalimantan Timur bagian selatan. Kawasan IKN Nusantara
+          berada di Kecamatan Sepaku, Kabupaten Penajam Paser Utara, di antara
+          Balikpapan di selatan dan Samarinda di timur laut.
+        </p>
+        <Fragment set:html={svgPeta} />
+      </div>
+      <figcaption class="mt-2 text-sm" style="color:var(--muted)">
+        Peta skematik — titik ditempatkan pada koordinat perkiraan pusat wilayah,
+        bukan batas administratif.
+      </figcaption>
+    </figure>
   </section>
 
   <!-- ANGKA KUNCI -->
@@ -291,15 +386,15 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         [
           {
             n: `${ppuLaju.pra.toFixed(2)}% → ${ppuLaju.pasca.toFixed(1)}%`,
-            l: "laju pertumbuhan PDRB, pra → pasca",
+            l: "pertumbuhan ekonomi PPU per tahun, sebelum dan sesudah 2022",
           },
           {
             n: `${ppuKonstruksi.pra.toFixed(0)}% → ${ppuKonstruksi.pasca.toFixed(0)}%`,
-            l: "pangsa sektor konstruksi",
+            l: "porsi sektor konstruksi dalam ekonomi PPU",
           },
           {
             n: `${ppuTpt.pra.toFixed(1)}% → ${ppuTpt.pasca.toFixed(1)}%`,
-            l: "tingkat pengangguran terbuka",
+            l: "pengangguran terbuka di PPU",
           },
         ].map((k) => (
           <div class="py-8">
@@ -322,13 +417,15 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
   <article class="mx-auto max-w-5xl px-5">
     <section class="pt-16">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
-        Satu sektor menelan hampir separuh ekonomi
+        Setengah ekonomi kabupaten itu adalah kegiatan membangun
       </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Sebelum IKN, konstruksi menyumbang sekitar sepersepuluh ekonomi Penajam
-        Paser Utara — wajar untuk kabupaten seukurannya. Pada {puncak.tahun},
-        angkanya {puncak.nilai.toFixed(1)}%. Lebih dari separuh nilai tambah
-        daerah itu berasal dari kegiatan membangun.
+        Badan Pusat Statistik memecah PDRB menjadi 18 lapangan usaha — pertanian,
+        pertambangan, perdagangan, konstruksi, dan seterusnya. Sebelum IKN,
+        konstruksi menyumbang sekitar sepersepuluh ekonomi Penajam Paser Utara,
+        porsi yang wajar untuk kabupaten seukuran itu. Pada {puncak.tahun}, porsinya
+        {angka(puncak.nilai, 1)} persen. Lebih dari separuh nilai yang dihasilkan
+        kabupaten tersebut datang dari orang membangun sesuatu.
       </p>
 
       <Figure
@@ -345,11 +442,14 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     <!-- SMALL MULTIPLES -->
     <section class="pt-8">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
-        Tidak ada tetangganya yang begitu
+        Sepuluh kabupaten tetangga tidak mengalaminya
       </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Sebelas kabupaten dan kota di Kalimantan Timur, skala sumbu sama. Sepuluh
-        di antaranya bergerak di rentang yang biasa. Satu tidak.
+        Angka 20 persen baru berarti kalau ada pembandingnya. Grafik berikut memuat
+        seluruh 11 kabupaten dan kota di Kalimantan Timur dengan skala sumbu yang
+        sama persis. Sepuluh di antaranya bergerak di kisaran 0 sampai 10 persen
+        setahun — kisaran normal untuk daerah di provinsi ini. Penajam Paser Utara
+        menembus 30 persen.
       </p>
 
       <Figure
@@ -368,13 +468,16 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     <!-- DiD -->
     <section class="pt-8">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
-        Seberapa besar yang benar-benar di luar kebiasaan
+        Berapa yang benar-benar di luar kebiasaan
       </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Membandingkan rata-rata pertumbuhan sebelum (2015–2021) dan sesudah
-        (2022–2025) untuk setiap wilayah. Kalau seluruh Kalimantan Timur memang
-        sedang membaik, kelompok pembanding akan ikut bergerak — dan sebagian
-        memang begitu. Selisih Penajam Paser Utara tetap empat kali lipat mana pun.
+        Kalimantan Timur secara keseluruhan memang membaik setelah 2021, sebagian
+        besar karena harga batu bara melonjak. Jadi sebagian kenaikan Penajam Paser
+        Utara belum tentu berasal dari IKN. Untuk memisahkannya, grafik berikut
+        menghitung selisih rata-rata pertumbuhan tiap daerah antara 2015–2021 dan
+        2022–2025. Kalau seluruh provinsi terangkat bersama, seluruh batang akan
+        bergerak bersama pula. Batang Penajam Paser Utara empat kali lipat batang
+        tertinggi berikutnya.
       </p>
 
       <Figure
@@ -399,12 +502,14 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     <!-- KESEJAHTERAAN -->
     <section class="pt-8 pb-4">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
-        Yang tidak ikut naik sebanding
+        Kemiskinan tidak turun sebanding
       </h2>
       <p class="mt-0 mb-8 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Output naik dua puluh persen setahun. Pengangguran memang turun cukup
-        berarti. Tapi kemiskinan bergerak pelan — dan setelah dikurangi tren
-        wilayah pembanding, selisihnya tinggal di bawah satu poin persen.
+        Ekonomi Penajam Paser Utara naik 20 persen setahun. Pertanyaan berikutnya:
+        apakah warganya ikut naik. Dua ukuran yang paling langsung menjawab itu
+        adalah tingkat pengangguran terbuka dan persentase penduduk miskin. Yang
+        pertama membaik cukup berarti. Yang kedua nyaris tidak bergerak setelah
+        dibandingkan dengan kabupaten pembanding.
       </p>
 
       <div class="grid gap-8 md:grid-cols-2">
@@ -443,13 +548,14 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
 
     <!-- MOMENTUM: babak ketiga -->
     <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Dan sekarang sudah berhenti</h2>
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Lonjakan itu sudah berhenti</h2>
       <p class="mt-0 mb-6 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Semua angka di atas adalah rata-rata 2022–2025, dan rata-rata menyembunyikan
-        waktunya. Data triwulanan menunjukkan lonjakan itu sudah berakhir:
-        pertumbuhan Penajam Paser Utara jatuh dari {jurangAwal.toFixed(1)}% pada awal
-        2025 ke {jurangAkhir.toFixed(1)}% pada akhir tahun yang sama. Levelnya tidak
-        runtuh — mendatar.
+        Seluruh angka di atas adalah rata-rata empat tahun, dan rata-rata
+        menyembunyikan kapan sesuatu terjadi. BPS juga menerbitkan PDRB per
+        triwulan. Data itu menunjukkan pertumbuhan ekonomi Penajam Paser Utara
+        jatuh dari {angka(jurangAwal, 1)} persen pada triwulan pertama 2025 ke
+        {angka(jurangAkhir, 1)} persen pada triwulan keempat. Nilai ekonominya
+        sendiri tidak menyusut — berhenti bertambah.
       </p>
       <div class="grid gap-px border-y sm:grid-cols-3" style="border-color:var(--rule)">
         {
@@ -481,17 +587,20 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
 
     <!-- PENUTUP -->
     <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Cara membaca angka ini</h2>
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Yang tidak bisa disimpulkan dari sini</h2>
       <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Ini bukan bukti sebab-akibat. Tidak ada uji tren paralel, tidak ada
-        inferensi statistik, dan jumlah wilayahnya sedikit. Yang disajikan adalah
-        selisih deskriptif yang disusun serapi mungkin — beserta hal-hal yang
-        membuatnya bisa keliru.
+        Tulisan ini tidak membuktikan IKN menyebabkan pertumbuhan tersebut. Untuk
+        klaim sebab-akibat dibutuhkan uji tren paralel dan inferensi statistik, dan
+        keduanya tidak dilakukan di sini — jumlah kabupatennya terlalu sedikit. Yang
+        disajikan adalah selisih antar-daerah yang disusun serapi mungkin, beserta
+        hal-hal yang bisa membuatnya keliru.
       </p>
       <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Satu yang paling perlu diketahui: proyeksi penduduk Penajam Paser Utara
-        melonjak dari 178 ke 523 ribu jiwa karena BPS sudah memasukkan asumsi
-        migrasi IKN ke dalamnya. Semua indikator per kapita mewarisi asumsi itu.
+        Satu yang paling perlu diketahui pembaca: BPS memproyeksikan penduduk
+        Penajam Paser Utara melonjak dari 178 ribu ke 523 ribu jiwa antara 2020 dan
+        2026, karena proyeksi tersebut sudah memasukkan asumsi perpindahan penduduk
+        ke IKN. Setiap indikator yang dibagi jumlah penduduk — PDRB per kapita,
+        misalnya — ikut mewarisi asumsi itu.
       </p>
       <p class="mt-8 mb-0">
         <a
