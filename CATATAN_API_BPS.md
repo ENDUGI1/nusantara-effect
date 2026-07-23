@@ -1,6 +1,7 @@
-# Context Brief — Extractor BPS Web API untuk Dashboard Dampak IKN
+# Catatan Teknis — BPS Web API
 
-Tempel isi file ini ke Claude Code sebagai konteks awal, lalu arahkan ke `extract_ikn.py`.
+Catatan perilaku BPS Web API yang tidak terdokumentasi. Baca ini sebelum menyentuh
+`extract_ikn.py` — dua aturan di bawah pernah memakan waktu berhari-hari.
 
 ## Tujuan project
 Dashboard analitik dampak ekonomi IKN terhadap wilayah penyangga Kalimantan Timur

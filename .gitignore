@@ -8,7 +8,6 @@ __pycache__/
 
 # tooling pribadi, bukan bagian dari project
 .agents/
-.claude/
 
 # dokumen ToU BPS yang sudah ditandatangani — memuat identitas pribadi,
 # tidak ada hubungannya dengan kode, jangan pernah dipublikasikan

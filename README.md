@@ -126,7 +126,7 @@ menyentuh API. Pakai `--refresh` kalau memang mau tarik ulang.
 
 ## Yang wajib dibaca sebelum menyentuh extractor
 
-`CONTEXT_FOR_CLAUDE_CODE.md`. Ringkasnya, dua jebakan yang sudah pernah
+`CATATAN_API_BPS.md`. Ringkasnya, dua jebakan yang sudah pernah
 memakan waktu berhari-hari:
 
 1. **`th` itu wajib**, isinya th_id (115=2015), maksimum **2 tahun per request**.
