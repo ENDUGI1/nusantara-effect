@@ -48,19 +48,14 @@
   --c-provinsi: #4a4238; /* agregat Kaltim           | 8.99 */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #14110d;
-    --paper-raised: #1c1813;
-    --ink: #ece5d8;
-    --muted: #9a9080;
-    --rule: #302a22;
-
-    --c-inti: #e2643a;
-    --c-ring: #58a09c;
-    --c-kontrol: #8a8175; /* 4.91 terhadap latar gelap */
-    --c-provinsi: #b3a998;
-  }
+/* Situs ini SELALU memakai mode terang, termasuk ketika sistem pembaca disetel
+   gelap. Alasannya bukan teknis: latar kertas hangat inilah tampilan yang
+   dipilih untuk tulisan ini, dan versi gelapnya berubah menjadi cokelat tua
+   yang tidak dikehendaki. Karena itu `prefers-color-scheme` sengaja tidak
+   diikuti — kalau nanti ingin mode gelap, tambahkan tombol pilihan eksplisit,
+   jangan kembalikan deteksi otomatisnya. */
+:root {
+  color-scheme: light;
 }
 
 html {

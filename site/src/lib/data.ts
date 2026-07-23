@@ -87,6 +87,21 @@ export const sektorKonstruksi = () =>
     puncakPangsa: Number(r.puncak_pangsa),
   }));
 
+/**
+ * Batas administratif 10 kabupaten/kota Kalimantan Timur.
+ *
+ * Sumber: geoBoundaries gbOpen IDN ADM2 (aslinya Badan Pusat Statistik lewat
+ * HDX/WFP/OCHA), lisensi CC BY 3.0 IGO. Koordinat sudah disederhanakan ke 3
+ * desimal karena peta ini dipakai pada lebar ~600px.
+ */
+export function geoKaltim(): {
+  type: "FeatureCollection";
+  features: { properties: { nama: string; id: string }; geometry: unknown }[];
+} {
+  const p = resolve(process.cwd(), "src/data/kaltim.geojson");
+  return JSON.parse(readFileSync(p, "utf-8"));
+}
+
 /** Seluruh fakta Lapis A (11 kab/kota) — dipakai untuk small multiples. */
 export const faktaLapisA = (varId: string): Fact[] =>
   read("data/staging/facts_long.csv")

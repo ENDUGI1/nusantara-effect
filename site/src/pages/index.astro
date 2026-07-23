@@ -12,6 +12,7 @@ import {
   triwulanan,
   sektorKonstruksi,
   grupOf,
+  geoKaltim,
   CORE_ID,
 } from "../lib/data";
 import { angka } from "../lib/format";
@@ -29,73 +30,85 @@ const skalaGrup = {
 } as const;
 const tahunAxis = { label: null, tickFormat: (d: number) => String(d), ticks: 5 };
 
-/* ===== 0. Peta penunjuk lokasi =====
-   Menjawab pertanyaan paling dasar pembaca: IKN itu di sebelah mana persisnya,
-   dan seberapa dekat dengan kota-kota yang disebut di tulisan ini. Ini peta
-   SKEMATIK -- titik ditempatkan pada koordinat perkiraan pusat wilayah, bukan
-   batas administratif. Dinyatakan terbuka di keterangan gambar. */
-const titikPeta = [
-  { nama: "IKN Nusantara", sub: "Kec. Sepaku", lon: 116.72, lat: -0.98, jenis: "ikn" },
-  { nama: "Penajam", sub: "ibu kota PPU", lon: 116.65, lat: -1.32, jenis: "ppu" },
-  { nama: "Balikpapan", sub: "", lon: 116.85, lat: -1.24, jenis: "ring" },
-  { nama: "Samarinda", sub: "ibu kota provinsi", lon: 117.15, lat: -0.5, jenis: "ring" },
-  { nama: "Tenggarong", sub: "ibu kota Kukar", lon: 116.98, lat: -0.42, jenis: "ring" },
+/* ===== 0. Peta wilayah =====
+   Batas administratif sungguhan, bukan diagram garis. Peta ini merangkap dua
+   tugas: menjawab "Sepaku itu di mana" dan memperlihatkan DI MANA kabupaten
+   pembanding berada, sehingga pembagian kelompok analisis bisa dilihat langsung
+   alih-alih hanya dibaca. */
+const wilayahGeo = geoKaltim();
+const fiturKaltim = wilayahGeo.features.map((f) => ({
+  ...f,
+  properties: { ...f.properties, grup: grupOf(f.properties.id) },
+}));
+
+const WARNA_GRUP: Record<string, string> = {
+  inti: "var(--c-inti)",
+  ring: "var(--c-ring)",
+  kontrol: "var(--c-kontrol)",
+};
+
+// Titik kota untuk orientasi; koordinat perkiraan pusat kota.
+// dx/dy diatur satu per satu karena ketiganya berdekatan di pesisir selatan
+// dan label otomatis pasti bertumpuk.
+const kota = [
+  { nama: "Sepaku — kawasan inti IKN", lon: 116.72, lat: -0.98, ikn: true, dx: -12, dy: -12, anchor: "end" },
+  { nama: "Balikpapan", lon: 116.85, lat: -1.24, ikn: false, dx: 12, dy: 14, anchor: "start" },
+  { nama: "Samarinda", lon: 117.15, lat: -0.5, ikn: false, dx: 12, dy: -10, anchor: "start" },
 ];
 
 const svgPeta = renderPlot({
-  height: 300,
   width: 620,
-  marginLeft: 24,
-  marginRight: 130,
-  marginTop: 20,
-  marginBottom: 20,
-  x: { axis: null, domain: [116.45, 117.3] },
-  y: { axis: null, domain: [-1.5, -0.3] },
+  height: 470,
+  marginTop: 10,
+  marginBottom: 10,
+  projection: {
+    type: "mercator",
+    domain: { type: "FeatureCollection", features: fiturKaltim } as any,
+    inset: 6,
+  },
   marks: [
-    Plot.link(
-      titikPeta.filter((d) => d.jenis !== "ikn"),
-      {
-        x1: 116.72,
-        y1: -0.98,
-        x2: "lon",
-        y2: "lat",
-        stroke: "var(--rule)",
-        strokeDasharray: "2,4",
-      },
+    Plot.geo(fiturKaltim, {
+      fill: (d: any) => WARNA_GRUP[d.properties.grup] ?? "var(--c-kontrol)",
+      fillOpacity: (d: any) => (d.properties.grup === "kontrol" ? 0.28 : 0.72),
+      stroke: "var(--paper)",
+      strokeWidth: 1,
+    }),
+    Plot.geo(
+      fiturKaltim.filter((f) => f.properties.grup === "inti"),
+      { stroke: "var(--c-inti)", strokeWidth: 1.6, fill: "none" },
     ),
-    Plot.dot(
-      titikPeta.filter((d) => d.jenis === "ikn"),
-      { x: "lon", y: "lat", r: 14, fill: "var(--c-inti)", fillOpacity: 0.16 },
-    ),
-    Plot.dot(titikPeta, {
+    Plot.dot(kota, {
       x: "lon",
       y: "lat",
-      r: (d: any) => (d.jenis === "ikn" ? 6 : 4),
-      fill: (d: any) => (d.jenis === "ring" ? "var(--c-kontrol)" : "var(--c-inti)"),
+      r: (d: any) => (d.ikn ? 5 : 3),
+      fill: "var(--ink)",
+      stroke: "var(--paper)",
+      strokeWidth: 1.5,
     }),
-    Plot.text(titikPeta, {
+    // stroke = halo warna kertas, supaya label tetap terbaca di atas isian
+    // wilayah apa pun tanpa perlu kotak latar
+    Plot.text(kota, {
       x: "lon",
       y: "lat",
       text: "nama",
-      textAnchor: "start",
-      dx: 12,
-      dy: -5,
-      fontSize: 13,
-      fontWeight: (d: any) => (d.jenis === "ikn" ? 600 : 400),
-      fill: (d: any) => (d.jenis === "ikn" ? "var(--c-inti)" : "var(--ink)"),
-    }),
-    Plot.text(titikPeta, {
-      x: "lon",
-      y: "lat",
-      text: "sub",
-      textAnchor: "start",
-      dx: 12,
-      dy: 9,
-      fontSize: 11,
-      fill: "var(--muted)",
+      textAnchor: "anchor",
+      dx: "dx",
+      dy: "dy",
+      fontSize: 12.5,
+      fontWeight: (d: any) => (d.ikn ? 600 : 400),
+      fill: "var(--ink)",
+      stroke: "var(--paper)",
+      strokeWidth: 3.5,
+      paintOrder: "stroke",
     }),
   ],
 });
+
+const legendaPeta = [
+  { warna: "var(--c-inti)", label: "Penajam Paser Utara", ket: "lokasi IKN" },
+  { warna: "var(--c-ring)", label: "Tiga wilayah penyangga", ket: "Balikpapan, Samarinda, Kutai Kartanegara" },
+  { warna: "var(--c-kontrol)", label: "Enam kabupaten pembanding", ket: "tidak kebagian proyek IKN" },
+];
 
 /* ---------- 1. Grafik jangkar: pangsa konstruksi PPU ---------- */
 const konstruksiPPU = komposisiSektor()
@@ -358,22 +371,51 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     </p>
   </section>
 
-  <!-- PETA PENUNJUK LOKASI -->
-  <section class="mx-auto max-w-5xl px-5 pb-6">
-    <figure class="chart m-0">
-      <div class="overflow-x-auto" style="--chart-min:560px">
-        <p class="sr-table">
-          Peta skematik Kalimantan Timur bagian selatan. Kawasan IKN Nusantara
-          berada di Kecamatan Sepaku, Kabupaten Penajam Paser Utara, di antara
-          Balikpapan di selatan dan Samarinda di timur laut.
+  <!-- PETA WILAYAH -->
+  <section class="mx-auto max-w-5xl px-5 pb-8">
+    <div class="grid gap-8 md:grid-cols-[1fr_15rem] md:items-center">
+      <figure class="chart m-0">
+        <div class="overflow-x-auto" style="--chart-min:460px">
+          <p class="sr-table">
+            Peta Kalimantan Timur. Kawasan inti IKN berada di Kecamatan Sepaku,
+            Kabupaten Penajam Paser Utara, di pesisir selatan provinsi, berbatasan
+            dengan Balikpapan di tenggara dan Kutai Kartanegara di utara. Enam
+            kabupaten pembanding tersebar di bagian tengah dan utara provinsi.
+          </p>
+          <Fragment set:html={svgPeta} />
+        </div>
+      </figure>
+
+      <div>
+        <h2 class="mt-0 mb-4 text-base" style="color:var(--ink)">
+          Tiga kelompok yang dibandingkan
+        </h2>
+        <ul class="m-0 list-none p-0">
+          {
+            legendaPeta.map((l) => (
+              <li class="mb-4 flex gap-3">
+                <span
+                  class="mt-1.5 inline-block h-3 w-3 shrink-0 rounded-sm"
+                  style={`background:${l.warna}`}
+                  aria-hidden="true"
+                />
+                <span>
+                  <span class="block text-sm" style="color:var(--ink)">
+                    {l.label}
+                  </span>
+                  <span class="block text-sm" style="color:var(--muted)">
+                    {l.ket}
+                  </span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 mb-0 text-xs leading-relaxed" style="color:var(--muted)">
+          Batas wilayah: geoBoundaries (BPS via HDX/OCHA), CC BY 3.0 IGO.
         </p>
-        <Fragment set:html={svgPeta} />
       </div>
-      <figcaption class="mt-2 text-sm" style="color:var(--muted)">
-        Peta skematik — titik ditempatkan pada koordinat perkiraan pusat wilayah,
-        bukan batas administratif.
-      </figcaption>
-    </figure>
+    </div>
   </section>
 
   <!-- ANGKA KUNCI -->
