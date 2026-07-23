@@ -2,6 +2,7 @@
 import * as Plot from "@observablehq/plot";
 import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
+import Gambar from "../components/Gambar.astro";
 import UjiKontrol from "../components/UjiKontrol";
 import { renderPlot } from "../lib/plot";
 import {
@@ -371,6 +372,19 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     </p>
   </section>
 
+  <!-- FOTO PEMBUKA -->
+  <section class="mx-auto max-w-5xl px-5 pt-4 pb-10">
+    <Gambar
+      nama="ikn-sumbu-kebangsaan"
+      lebar={[800, 1400, 2000]}
+      rasio={3840 / 2559}
+      utama={true}
+      alt="Kawasan Sumbu Kebangsaan IKN pada sore hari, dengan Istana Garuda dan Istana Negara di kejauhan serta bangunan perkantoran bertingkat di sisi kanan."
+      keterangan="Kawasan inti IKN di Kecamatan Sepaku, Penajam Paser Utara."
+      kredit="Otorita Ibu Kota Nusantara"
+    />
+  </section>
+
   <!-- PETA WILAYAH -->
   <section class="mx-auto max-w-5xl px-5 pb-8">
     <div class="grid gap-8 md:grid-cols-[1fr_15rem] md:items-center">
@@ -387,6 +401,21 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
       </figure>
 
       <div>
+        <div class="mb-6 flex items-start gap-3">
+          <img
+            src="/gambar/logo-nusantara-240.webp"
+            alt="Logo Ibu Kota Nusantara"
+            width="240"
+            height="240"
+            loading="lazy"
+            style="width:52px;height:auto;flex-shrink:0"
+          />
+          <p class="m-0 text-sm leading-relaxed" style="color:var(--muted)">
+            <b style="color:var(--ink)">Ibu Kota Nusantara</b> ditetapkan lewat
+            UU 3/2022 dan dibangun di Kecamatan Sepaku, Penajam Paser Utara.
+          </p>
+        </div>
+
         <h2 class="mt-0 mb-4 text-base" style="color:var(--ink)">
           Tiga kelompok yang dibandingkan
         </h2>

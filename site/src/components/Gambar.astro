@@ -1,0 +1,46 @@
+---
+/**
+ * Gambar responsif dengan kredit yang WAJIB.
+ *
+ * `kredit` bukan opsional dengan sengaja: setiap foto di situs ini berasal dari
+ * pihak lain, dan kredit adalah syarat pemakaiannya. Kalau suatu gambar tidak
+ * punya sumber yang jelas, gambar itu tidak boleh masuk ke sini.
+ *
+ * width/height diisi supaya browser memesan ruangnya lebih dulu dan tata letak
+ * tidak melompat saat gambar selesai dimuat.
+ */
+interface Props {
+  nama: string;
+  lebar: number[];
+  alt: string;
+  kredit: string;
+  keterangan?: string;
+  rasio: number;
+  utama?: boolean;
+  kelas?: string;
+}
+const { nama, lebar, alt, kredit, keterangan, rasio, utama = false, kelas = "" } =
+  Astro.props;
+
+const terbesar = Math.max(...lebar);
+const srcset = lebar.map((w) => `/gambar/${nama}-${w}.webp ${w}w`).join(", ");
+---
+
+<figure class={`m-0 ${kelas}`}>
+  <img
+    src={`/gambar/${nama}-${terbesar}.webp`}
+    srcset={srcset}
+    sizes="(max-width: 1024px) 100vw, 1024px"
+    alt={alt}
+    width={terbesar}
+    height={Math.round(terbesar / rasio)}
+    loading={utama ? "eager" : "lazy"}
+    decoding={utama ? "sync" : "async"}
+    fetchpriority={utama ? "high" : "auto"}
+    style="display:block;width:100%;height:auto;background:var(--rule)"
+  />
+  <figcaption class="mt-2 text-sm leading-relaxed" style="color:var(--muted)">
+    {keterangan && <span>{keterangan} </span>}
+    <span style="opacity:.8">Foto: {kredit}</span>
+  </figcaption>
+</figure>

@@ -5,9 +5,9 @@
   "private": true,
   "description": "Efek Nusantara — dampak ekonomi IKN terhadap wilayah penyangga Kalimantan Timur",
   "scripts": {
-    "predev": "node scripts/copy-data.mjs && node scripts/og-image.mjs",
+    "predev": "node scripts/copy-data.mjs && node scripts/optimasi-gambar.mjs && node scripts/og-image.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/copy-data.mjs && node scripts/og-image.mjs",
+    "prebuild": "node scripts/copy-data.mjs && node scripts/optimasi-gambar.mjs && node scripts/og-image.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

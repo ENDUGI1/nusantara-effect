@@ -2,6 +2,7 @@
 import * as Plot from "@observablehq/plot";
 import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
+import Gambar from "../components/Gambar.astro";
 import { renderPlot } from "../lib/plot";
 import { komposisiSektor, sektorKonstruksi, CORE_ID } from "../lib/data";
 import { angka } from "../lib/format";
@@ -271,6 +272,16 @@ const tambahLain = pertumbuhanSektor
           angka(d.akhir, 0),
           angka(d.tumbuh, 1),
         ])}
+      />
+
+      <Gambar
+        nama="ikn-istana-garuda"
+        lebar={[800, 1400]}
+        rasio={1200 / 675}
+        kelas="my-10"
+        alt="Istana Garuda dan Istana Negara IKN dilihat dari sela patung sayap garuda."
+        keterangan="Istana Garuda, bagian dari belanja konstruksi yang menopang pertumbuhan Penajam Paser Utara."
+        kredit="Otorita Ibu Kota Nusantara"
       />
 
       <div
