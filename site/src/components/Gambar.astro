@@ -30,7 +30,10 @@ const srcset = lebar.map((w) => `/gambar/${nama}-${w}.webp ${w}w`).join(", ");
   <img
     src={`/gambar/${nama}-${terbesar}.webp`}
     srcset={srcset}
-    sizes="(max-width: 1024px) 100vw, 1024px"
+    {/* Lebar tampil sebenarnya: kolom max-w-5xl (1024px) dikurangi padding
+        px-5 di dua sisi = 984px. Kalau `sizes` dibiarkan 100vw, browser
+        memilih varian yang lebih besar dari yang dibutuhkan. */}
+    sizes="(max-width: 1024px) calc(100vw - 2.5rem), 984px"
     alt={alt}
     width={terbesar}
     height={Math.round(terbesar / rasio)}

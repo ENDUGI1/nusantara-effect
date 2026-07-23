@@ -15,8 +15,9 @@ import {
   grupOf,
   geoKaltim,
   CORE_ID,
+  pipelineStats,
 } from "../lib/data";
-import { angka } from "../lib/format";
+import { angka, tanggalPanjang } from "../lib/format";
 
 const WARNA = {
   inti: "var(--c-inti)",
@@ -30,6 +31,11 @@ const skalaGrup = {
   legend: false,
 } as const;
 const tahunAxis = { label: null, tickFormat: (d: number) => String(d), ticks: 5 };
+
+/* Stempel kesegaran data diambil dari `last_update` milik BPS sendiri, bukan
+   tanggal build -- yang penting bagi pembaca adalah kapan BPS memperbarui
+   angkanya, bukan kapan situs ini dibangun ulang. */
+const dataTerbaru = pipelineStats().lastUpdate;
 
 /* ===== 0. Peta wilayah =====
    Batas administratif sungguhan, bukan diagram garis. Peta ini merangkap dua
@@ -350,6 +356,9 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     >
       Analisis data · Kalimantan Timur · 2015–2026
     </p>
+    <p class="mt-2 mb-0 text-sm" style="color:var(--muted)">
+      Data BPS diperbarui terakhir {dataTerbaru ? tanggalPanjang(dataTerbaru) : "—"}
+    </p>
     <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.08] md:text-6xl">
       Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen
       setahun
@@ -387,8 +396,11 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
 
   <!-- PETA WILAYAH -->
   <section class="mx-auto max-w-5xl px-5 pb-8">
+    <!-- min-w-0 wajib: anak grid punya min-width:auto bawaan, jadi kolom peta
+         menolak menyusut di bawah lebar SVG-nya dan seluruh halaman ikut bisa
+         digeser mendatar di ponsel. -->
     <div class="grid gap-8 md:grid-cols-[1fr_15rem] md:items-center">
-      <figure class="chart m-0">
+      <figure class="chart m-0 min-w-0">
         <div class="overflow-x-auto" style="--chart-min:460px">
           <p class="sr-table">
             Peta Kalimantan Timur. Kawasan inti IKN berada di Kecamatan Sepaku,

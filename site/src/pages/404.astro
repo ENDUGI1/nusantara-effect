@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+
+const halaman = [
+  { href: "/", label: "Temuan", ket: "seberapa besar lonjakan Penajam Paser Utara" },
+  { href: "/sektor", label: "Sektor", ket: "dari lapangan usaha mana pertumbuhan itu datang" },
+  { href: "/momentum", label: "Momentum", ket: "apakah lonjakan itu masih berlangsung" },
+  { href: "/data", label: "Data & Metode", ket: "asal angka, cara reproduksi, dan keterbatasannya" },
+];
+---
+
+<Base
+  title="Halaman tidak ditemukan — Efek Nusantara"
+  deskripsi="Halaman yang dicari tidak ada di situs ini."
+>
+  <article class="mx-auto max-w-5xl px-5 py-24">
+    <p
+      class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+      style="color:var(--c-inti)"
+    >
+      404
+    </p>
+    <h1 class="mt-4 mb-5 max-w-2xl text-4xl">Halaman ini tidak ada</h1>
+    <p class="mt-0 mb-10 max-w-xl text-lg leading-relaxed" style="color:var(--muted)">
+      Alamat yang dibuka tidak cocok dengan halaman mana pun di situs ini. Seluruh
+      isinya ada di empat halaman berikut.
+    </p>
+    <ul class="m-0 max-w-xl list-none p-0">
+      {
+        halaman.map((h) => (
+          <li class="border-t py-4" style="border-color:var(--rule)">
+            <a href={h.href} class="text-lg" style="color:var(--c-inti)">
+              {h.label}
+            </a>
+            <span class="mt-1 block text-sm" style="color:var(--muted)">
+              {h.ket}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</Base>

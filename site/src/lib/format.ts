@@ -19,3 +19,11 @@ export const angkaBertanda = (n: number, desimal = 1): string =>
 /** Bilangan bulat dengan pemisah ribuan: 5758 -> "5.758". */
 export const bulat = (n: number): string =>
   Math.round(n).toLocaleString("id-ID");
+
+/** "2026-07-21" -> "21 Juli 2026". Dipakai untuk menyebut kesegaran data. */
+export function tanggalPanjang(iso: string): string {
+  const d = new Date(iso.slice(0, 10));
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+}
