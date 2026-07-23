@@ -40,10 +40,12 @@
   --muted: #6f665a;
   --rule: #ddd4c6;
 
-  --c-inti: #c0431a; /* PPU -- lokasi IKN */
-  --c-ring: #2f6b6b; /* Balikpapan, Samarinda, Kukar */
-  --c-kontrol: #a8a094; /* 6 kab/kota pembanding */
-  --c-provinsi: #4a4238; /* agregat Kaltim */
+  /* Rasio kontras terhadap --paper diukur, bukan dikira-kira. WCAG 1.4.11
+     mensyaratkan minimal 3.0 untuk objek grafis seperti garis chart. */
+  --c-inti: #c0431a; /* PPU -- lokasi IKN          | 4.68 */
+  --c-ring: #2f6b6b; /* Balikpapan, Samarinda, Kukar | 5.53 */
+  --c-kontrol: #877e70; /* 6 kab/kota pembanding      | 3.62 (dulu #a8a094 = 2.34, gagal) */
+  --c-provinsi: #4a4238; /* agregat Kaltim           | 8.99 */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -56,7 +58,7 @@
 
     --c-inti: #e2643a;
     --c-ring: #58a09c;
-    --c-kontrol: #6b6358;
+    --c-kontrol: #8a8175; /* 4.91 terhadap latar gelap */
     --c-provinsi: #b3a998;
   }
 }
@@ -165,4 +167,12 @@ summary:focus-visible {
   outline: 2px solid var(--c-inti);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Checkbox di panel uji kontrol disembunyikan secara visual (labelnya yang
+   terlihat), jadi outline fokusnya harus dipindahkan ke label -- tanpa ini
+   pengguna keyboard tidak tahu chip mana yang sedang aktif. */
+label:has(input:focus-visible) {
+  outline: 2px solid var(--c-inti);
+  outline-offset: 2px;
 }
