@@ -102,54 +102,64 @@ const urutan = [...new Set(laju.map((f) => f.wilayah_id))]
   })
   .sort((a, b) => b.skor - a.skor);
 
-const posisi = new Map(urutan.map((u, i) => [u.id, { kol: i % 4, bar: Math.floor(i / 4) }]));
-const lajuGrid = laju.map((f) => ({
-  ...f,
-  grup: grupOf(f.wilayah_id),
-  kol: posisi.get(f.wilayah_id)!.kol,
-  bar: posisi.get(f.wilayah_id)!.bar,
-}));
-const labelPanel = urutan.map((u) => ({
-  nama: u.nama,
-  kol: posisi.get(u.id)!.kol,
-  bar: posisi.get(u.id)!.bar,
-  grup: grupOf(u.id),
-}));
+/* Panel kecil dibuat dua kali: 4 kolom untuk layar lebar, 2 kolom untuk ponsel.
+   Di layar sempit, memaksa 4 kolom berarti chart harus digeser sejauh 940px --
+   dua kolom membuatnya cukup satu layar dengan label yang masih terbaca. */
+function buatPanel(kolom: number, lebar: number, tinggi: number) {
+  const posisi = new Map(
+    urutan.map((u, i) => [u.id, { kol: i % kolom, bar: Math.floor(i / kolom) }]),
+  );
+  const grid = laju.map((f) => ({
+    ...f,
+    grup: grupOf(f.wilayah_id),
+    kol: posisi.get(f.wilayah_id)!.kol,
+    bar: posisi.get(f.wilayah_id)!.bar,
+  }));
+  const label = urutan.map((u) => ({
+    nama: u.nama,
+    kol: posisi.get(u.id)!.kol,
+    bar: posisi.get(u.id)!.bar,
+    grup: grupOf(u.id),
+  }));
 
-const svgPanel = renderPlot({
-  height: 440,
-  width: 940,
-  marginLeft: 42,
-  marginTop: 8,
-  // padding antar-panel: tanpa ini label tahun panel bersebelahan bertabrakan
-  fx: { axis: null, padding: 0.16 },
-  fy: { axis: null, padding: 0.1 },
-  x: { ...tahunAxis, ticks: [2016, 2024] },
-  y: { label: null, grid: true, domain: [-8, 34], tickFormat: (d: number) => `${d}%` },
-  color: skalaGrup,
-  marks: [
-    Plot.ruleY([0], { stroke: "var(--rule)" }),
-    Plot.lineY(lajuGrid, {
-      fx: "kol",
-      fy: "bar",
-      x: "tahun",
-      y: "nilai",
-      stroke: "grup",
-      strokeWidth: 1.9,
-    }),
-    Plot.text(labelPanel, {
-      fx: "kol",
-      fy: "bar",
-      frameAnchor: "top-left",
-      dx: 4,
-      dy: 2,
-      text: "nama",
-      fill: "grup",
-      fontSize: 12,
-      fontWeight: 600,
-    }),
-  ],
-});
+  return renderPlot({
+    height: tinggi,
+    width: lebar,
+    marginLeft: 42,
+    marginTop: 8,
+    // padding antar-panel: tanpa ini label tahun panel bersebelahan bertabrakan
+    fx: { axis: null, padding: 0.16 },
+    fy: { axis: null, padding: 0.1 },
+    x: { ...tahunAxis, ticks: [2016, 2024] },
+    y: { label: null, grid: true, domain: [-8, 34], tickFormat: (d: number) => `${d}%` },
+    color: skalaGrup,
+    marks: [
+      Plot.ruleY([0], { stroke: "var(--rule)" }),
+      Plot.lineY(grid, {
+        fx: "kol",
+        fy: "bar",
+        x: "tahun",
+        y: "nilai",
+        stroke: "grup",
+        strokeWidth: 1.9,
+      }),
+      Plot.text(label, {
+        fx: "kol",
+        fy: "bar",
+        frameAnchor: "top-left",
+        dx: 4,
+        dy: 2,
+        text: "nama",
+        fill: "grup",
+        fontSize: 12,
+        fontWeight: 600,
+      }),
+    ],
+  });
+}
+
+const svgPanel = buatPanel(4, 940, 440);
+const svgPanelMobile = buatPanel(2, 560, 720);
 
 /* ---------- 3. DiD: selisih terhadap kelompok kontrol ---------- */
 const didLaju = didPertumbuhan()
@@ -346,6 +356,8 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         judul="Laju pertumbuhan PDRB atas dasar harga konstan, per kabupaten/kota"
         sublabel="Persen per tahun, 2015–2025 · diurutkan dari rata-rata tertinggi pasca 2022"
         svg={svgPanel}
+        svgMobile={svgPanelMobile}
+        minLebar="540px"
         ringkasan="Panel kecil laju pertumbuhan 11 kabupaten/kota Kalimantan Timur. Penajam Paser Utara mencapai sekitar 30 persen pada 2023 dan 2024, sementara wilayah lain berada di bawah 10 persen."
         catatan="Jingga: Penajam Paser Utara. Teal: wilayah penyangga (Balikpapan, Samarinda, Kutai Kartanegara). Abu: kabupaten/kota pembanding."
         kolom={["Wilayah", "Tahun", "Laju (%)"]}

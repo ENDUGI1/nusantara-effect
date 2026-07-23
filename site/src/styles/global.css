@@ -108,6 +108,26 @@ figure.chart svg {
   overflow: visible;
 }
 
+/* Di layar sempit, MENGECILKAN chart membuat labelnya jadi ~3px dan tak
+   terbaca. Lebih baik pertahankan ukuran minimum yang masih legibel lalu
+   biarkan wadahnya digeser mendatar. Nilai minimumnya diatur per chart lewat
+   --chart-min karena kebutuhannya berbeda-beda. */
+@media (max-width: 760px) {
+  figure.chart svg {
+    min-width: var(--chart-min, 580px);
+    max-width: none;
+  }
+}
+
+figure.chart .geser {
+  display: none;
+}
+@media (max-width: 760px) {
+  figure.chart .geser {
+    display: block;
+  }
+}
+
 figure.chart svg text {
   font-family: var(--font-sans);
   fill: var(--muted);

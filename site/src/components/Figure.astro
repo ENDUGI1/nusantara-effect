@@ -10,12 +10,26 @@ interface Props {
   judul: string;
   sublabel?: string;
   svg: string;
+  /** Varian khusus layar sempit; kalau ada, dipakai menggantikan `svg`. */
+  svgMobile?: string;
+  /** Lebar minimum chart di layar sempit sebelum wadahnya digeser mendatar. */
+  minLebar?: string;
   catatan?: string;
   ringkasan: string;
   kolom: string[];
   baris: (string | number)[][];
 }
-const { judul, sublabel, svg, catatan, ringkasan, kolom, baris } = Astro.props;
+const {
+  judul,
+  sublabel,
+  svg,
+  svgMobile,
+  minLebar = "580px",
+  catatan,
+  ringkasan,
+  kolom,
+  baris,
+} = Astro.props;
 ---
 
 <figure class="chart my-12" role="group" aria-label={judul}>
@@ -30,10 +44,26 @@ const { judul, sublabel, svg, catatan, ringkasan, kolom, baris } = Astro.props;
     }
   </figcaption>
 
-  <div class="overflow-x-auto">
+  <div class="overflow-x-auto" style={`--chart-min:${minLebar}`}>
     <p class="sr-table">{ringkasan}</p>
-    <Fragment set:html={svg} />
+    {
+      svgMobile ? (
+        <>
+          <div class="hidden md:block">
+            <Fragment set:html={svg} />
+          </div>
+          <div class="md:hidden">
+            <Fragment set:html={svgMobile} />
+          </div>
+        </>
+      ) : (
+        <Fragment set:html={svg} />
+      )
+    }
   </div>
+  <p class="geser mt-2 text-xs" style="color:var(--muted)" aria-hidden="true">
+    Geser mendatar untuk melihat seluruh grafik →
+  </p>
 
   {
     catatan && (
@@ -43,13 +73,19 @@ const { judul, sublabel, svg, catatan, ringkasan, kolom, baris } = Astro.props;
     )
   }
 
-  <table class="sr-table">
-    <caption>{judul} — data tabel</caption>
-    <thead>
-      <tr>{kolom.map((k) => <th scope="col">{k}</th>)}</tr>
-    </thead>
-    <tbody>
-      {baris.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
-    </tbody>
-  </table>
+  {/* Dibungkus div, BUKAN kelas sr-table langsung di <table>: elemen tabel
+      mengabaikan width:1px di bawah table-layout otomatis sehingga tetap
+      melebar mengikuti isinya dan membuat seluruh halaman bisa digeser
+      mendatar di ponsel, walaupun tak terlihat. */}
+  <div class="sr-table">
+    <table>
+      <caption>{judul} — data tabel</caption>
+      <thead>
+        <tr>{kolom.map((k) => <th scope="col">{k}</th>)}</tr>
+      </thead>
+      <tbody>
+        {baris.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
+      </tbody>
+    </table>
+  </div>
 </figure>
