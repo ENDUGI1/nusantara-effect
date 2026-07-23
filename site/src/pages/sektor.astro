@@ -68,9 +68,17 @@ const svgArea = renderPlot({
   marginRight: 128,
   x: { ...tahunAxis, ticks: 6 },
   y: { label: null, grid: true, domain: [0, 100], tickFormat: (d: number) => `${d}%` },
+  /* Palet pita disusun sebagai ramp berjarak rata di ruang Lab, bukan dipilih
+     satu per satu. Palet sebelumnya punya dua pita dengan selisih warna dE=1,5
+     -- praktis warna yang sama, mustahil dibedakan mata. Sekarang selisih
+     terkecil antar pasangan mana pun 17,4.
+
+     Jingga tetap dikunci untuk Konstruksi sebagai pita utama; sisanya ramp
+     teal -> sage -> batu yang meredup makin ke atas, sehingga sektor yang
+     bukan pokok bahasan otomatis mundur ke latar. */
   color: {
     domain: urutKelompok,
-    range: [WARNA.inti, "#8a7f6f", "#6f7f6a", "#7a6f80", "var(--c-kontrol)"],
+    range: [WARNA.inti, "#306163", "#69887a", "#a1af9b", "#dbd8c0"],
     legend: false,
   },
   marks: [
@@ -79,17 +87,34 @@ const svgArea = renderPlot({
       y: "nilai",
       fill: "kelompok",
       order: urutKelompok,
-      fillOpacity: 0.9,
+      // garis pemisah sewarna kertas: memperjelas batas antar-pita tanpa
+      // menambah warna baru, sekaligus menutup celah anti-alias
+      stroke: "var(--paper)",
+      strokeWidth: 1,
     }),
+    // Kotak warna kecil di margin kanan, sejajar tengah pitanya masing-masing.
+    Plot.dot(labelPita, {
+      x: "tahun",
+      y: "y",
+      dx: 18,
+      r: 4.5,
+      symbol: "square",
+      fill: "kelompok",
+      stroke: "var(--paper)",
+      strokeWidth: 1,
+    }),
+    /* Teksnya TIDAK diwarnai sesuai pita: dua pita teratas begitu terang
+       sehingga tulisannya di atas kertas tak terbaca (kontras 1,3). Warna
+       dipindahkan ke kotak kecil di sebelahnya, teks tetap warna tinta. */
     Plot.text(labelPita, {
       x: "tahun",
       y: "y",
       text: (d: any) => `${d.kelompok} ${angka(d.nilai, 0)}%`,
       textAnchor: "start",
-      dx: 12,
+      dx: 30,
       fontSize: 12,
       fontWeight: (d: any) => (d.kelompok === "Konstruksi" ? 600 : 400),
-      fill: "kelompok",
+      fill: (d: any) => (d.kelompok === "Konstruksi" ? "var(--c-inti)" : "var(--ink)"),
     }),
   ],
 });
