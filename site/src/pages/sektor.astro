@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
 import { renderPlot } from "../lib/plot";
 import { komposisiSektor, sektorKonstruksi, CORE_ID } from "../lib/data";
+import { angka } from "../lib/format";
 
 const WARNA = { inti: "var(--c-inti)", ring: "var(--c-ring)", kontrol: "var(--c-kontrol)" };
 const tahunAxis = { label: null, tickFormat: (d: number) => String(d) };
@@ -82,7 +83,7 @@ const svgArea = renderPlot({
     Plot.text(labelPita, {
       x: "tahun",
       y: "y",
-      text: (d: any) => `${d.kelompok} ${d.nilai.toFixed(0)}%`,
+      text: (d: any) => `${d.kelompok} ${angka(d.nilai, 0)}%`,
       textAnchor: "start",
       dx: 12,
       fontSize: 12,
@@ -129,7 +130,7 @@ const svgDilusi = renderPlot({
     Plot.text(pertumbuhanSektor, {
       y: (d: any) => pendek(d.sektor),
       x: "tumbuh",
-      text: (d: any) => `+${d.tumbuh.toFixed(0)}%`,
+      text: (d: any) => `+${angka(d.tumbuh, 0)}%`,
       dx: 20,
       fontSize: 12,
       fill: "var(--muted)",
@@ -180,7 +181,7 @@ const svgBanding = renderPlot({
       // label selalu di sisi kanan pasangan titik, supaya tidak menimpa
       // lingkaran ketika pasca lebih kecil dari pra (kasus Balikpapan)
       x: (d: any) => Math.max(d.pra, d.pasca),
-      text: (d: any) => `${d.perubahan > 0 ? "+" : ""}${d.perubahan.toFixed(1)} pp`,
+      text: (d: any) => `${d.perubahan > 0 ? "+" : ""}${angka(d.perubahan, 1)} pp`,
       dx: 26,
       fontSize: 12,
       fill: "var(--muted)",
@@ -198,7 +199,7 @@ const tambahLain = pertumbuhanSektor
 
 <Base
   title="Komposisi sektor — Efek Nusantara"
-  deskripsi="Konstruksi menelan 42% ekonomi Penajam Paser Utara. Tapi tidak ada satu sektor pun yang menyusut — semuanya hanya terdilusi."
+  deskripsi="Konstruksi menempati 42 persen ekonomi Penajam Paser Utara setelah IKN dibangun. Tapi tidak ada satu sektor pun yang benar-benar menyusut — porsinya saja yang terdilusi."
 >
   <article class="mx-auto max-w-5xl px-5">
     <header class="pt-20 pb-8">
@@ -209,44 +210,52 @@ const tambahLain = pertumbuhanSektor
         Komposisi sektor · 18 lapangan usaha
       </p>
       <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
-        Tidak ada yang runtuh. Satu sektor saja yang membengkak.
+        Pertambangan Penajam Paser Utara tidak runtuh. Konstruksinya yang
+        membengkak.
       </h1>
       <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
-        Pangsa pertambangan di Penajam Paser Utara jatuh dari 28,7% ke 15,6%.
-        Terbaca seperti keruntuhan — dan itu salah baca. Nilai riilnya justru
-        naik. Yang terjadi adalah dilusi: konstruksi tumbuh begitu cepat sampai
-        semua sektor lain tampak mengecil tanpa benar-benar mengecil.
+        Porsi pertambangan dalam ekonomi Penajam Paser Utara jatuh dari 28,7 persen
+        ke 15,6 persen setelah 2022. Angka tersebut mudah dibaca sebagai keruntuhan
+        sektor tambang, dan pembacaan itu keliru. Nilai riil pertambangan di
+        kabupaten tersebut justru naik 12 persen. Yang terjadi adalah dilusi: sektor
+        konstruksi tumbuh begitu cepat sampai porsi semua sektor lain mengecil
+        tanpa ada satu pun yang benar-benar menyusut.
       </p>
     </header>
 
     <section class="pt-8">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Bagaimana ekonominya berubah bentuk</h2>
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Empat penopang yang seimbang, lalu satu menelan sisanya
+      </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Sebelum 2022, ekonomi Penajam Paser Utara bertumpu pada empat kaki yang
-        cukup seimbang: pertambangan, pertanian, industri, konstruksi. Empat tahun
-        kemudian satu kaki menopang hampir separuhnya.
+        Sebelum 2022, ekonomi Penajam Paser Utara bertumpu pada empat sektor dengan
+        porsi yang cukup berimbang: pertambangan 28,7 persen, pertanian 21,2 persen,
+        industri pengolahan 16,2 persen, konstruksi 11,3 persen. Empat tahun setelah
+        pembangunan IKN dimulai, konstruksi sendirian menempati 42,2 persen.
       </p>
 
       <Figure
         judul="Komposisi PDRB Penajam Paser Utara menurut lapangan usaha"
         sublabel="Distribusi atas dasar harga berlaku, persen dari total"
         svg={svgArea}
-        ringkasan={`Pangsa konstruksi PPU naik dari sekitar 11 persen menjadi ${ppuK.pasca.toFixed(0)} persen rata-rata pasca 2022, menekan pangsa relatif seluruh sektor lain.`}
+        ringkasan={`Pangsa konstruksi PPU naik dari sekitar 11 persen menjadi ${angka(ppuK.pasca, 0)} persen rata-rata pasca 2022, menekan pangsa relatif seluruh sektor lain.`}
         catatan="Empat sektor terbesar ditampilkan terpisah; sisanya digabung. Pangsa selalu berjumlah 100%, jadi naiknya satu sektor otomatis menurunkan pangsa yang lain — itulah sebabnya grafik ini saja tidak cukup untuk menyimpulkan ada sektor yang menyusut."
         kolom={["Tahun", "Kelompok sektor", "Pangsa (%)"]}
         baris={areaData
           .sort((a, b) => a.tahun - b.tahun)
-          .map((d) => [d.tahun, d.kelompok, d.nilai.toFixed(2)])}
+          .map((d) => [d.tahun, d.kelompok, angka(d.nilai, 2)])}
       />
     </section>
 
     <section class="pt-8">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Dilusi, bukan penyusutan</h2>
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Porsi mengecil, nilainya tetap naik</h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Ini pemeriksaan yang membedakan kesimpulan benar dari kesimpulan yang
-        kedengarannya benar. Dengan harga konstan — jadi bukan efek inflasi —
-        setiap sektor besar di Penajam Paser Utara justru <em>tumbuh</em> antara
-        2021 dan 2025. Tidak ada yang negatif.
+        Grafik di atas memakai porsi, dan porsi selalu berjumlah 100 persen — kalau
+        satu sektor naik, sisanya pasti turun secara aritmetika. Untuk tahu apakah
+        ada sektor yang benar-benar menyusut, nilainya harus dilihat dalam rupiah,
+        bukan persentase. Grafik berikut memakai harga konstan, sehingga kenaikan
+        harga tidak ikut terhitung. Hasilnya: seluruh sektor besar di Penajam Paser
+        Utara tumbuh positif antara 2021 dan 2025. Tidak ada satu pun yang negatif.
       </p>
 
       <Figure
@@ -258,9 +267,9 @@ const tambahLain = pertumbuhanSektor
         kolom={["Sektor", "2021 (Miliar Rp)", "2025 (Miliar Rp)", "Pertumbuhan (%)"]}
         baris={pertumbuhanSektor.map((d) => [
           d.sektor,
-          d.awal.toFixed(0),
-          d.akhir.toFixed(0),
-          d.tumbuh.toFixed(1),
+          angka(d.awal, 0),
+          angka(d.akhir, 0),
+          angka(d.tumbuh, 1),
         ])}
       />
 
@@ -275,26 +284,30 @@ const tambahLain = pertumbuhanSektor
           menambah <b>{Math.round(tambahLain).toLocaleString("id-ID")} miliar</b>.
         </p>
         <p class="mt-3 mb-0 leading-relaxed" style="color:var(--muted)">
-          Perbandingannya sekitar {(tambahKonstruksi / tambahLain).toFixed(1)} banding
+          Perbandingannya sekitar {angka((tambahKonstruksi / tambahLain), 1)} banding
           satu. Pertumbuhan daerah ini praktis adalah satu proyek.
         </p>
       </div>
     </section>
 
     <section class="pt-8">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Rembesannya tidak sampai jauh</h2>
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Balikpapan, Samarinda, dan Kutai Kartanegara nyaris tidak kebagian
+      </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Kalau pembangunan ibu kota menghidupkan seluruh wilayah penyangga, pangsa
-        konstruksi di Balikpapan, Samarinda, dan Kutai Kartanegara semestinya ikut
-        naik berarti. Yang terjadi: Samarinda naik tipis, Kutai Kartanegara nyaris
-        diam, dan Balikpapan justru turun.
+        Ketiga daerah tersebut disebut wilayah penyangga IKN: Balikpapan pintu masuk
+        udara dan lautnya, Samarinda ibu kota provinsi, Kutai Kartanegara tetangga
+        langsung kawasan IKN. Kalau pembangunan ibu kota benar-benar menghidupkan
+        wilayah sekitarnya, porsi konstruksi di ketiganya semestinya ikut naik
+        berarti. Yang terjadi: Samarinda naik 1,7 poin persen, Kutai Kartanegara
+        0,9 poin, dan Balikpapan justru turun 0,8 poin.
       </p>
 
       <Figure
         judul="Pangsa sektor konstruksi, pra dibanding pasca"
         sublabel="Rata-rata 2015–2021 (lingkaran kosong) dibanding 2022–2025 (lingkaran penuh)"
         svg={svgBanding}
-        ringkasan={`Penajam Paser Utara naik ${ppuK.perubahan.toFixed(1)} poin persen, sementara tiga wilayah penyangga lain bergerak antara turun 0,9 dan naik 1,7 poin persen.`}
+        ringkasan={`Penajam Paser Utara naik ${angka(ppuK.perubahan, 1)} poin persen, sementara tiga wilayah penyangga lain bergerak antara turun 0,9 dan naik 1,7 poin persen.`}
         catatan="Perbedaan sebesar ini menyiratkan aktivitas konstruksi IKN sebagian besar tercatat di wilayah proyeknya sendiri, belum melebar sebagai kegiatan pembangunan di kota sekitarnya."
         kolom={["Wilayah", "Pra (%)", "Pasca (%)", "Perubahan (pp)"]}
         baris={konstruksi.map((k) => [k.wilayah, k.pra, k.pasca, k.perubahan])}
@@ -305,7 +318,7 @@ const tambahLain = pertumbuhanSektor
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Pertanyaan yang tersisa</h2>
       <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         Konstruksi menurut sifatnya berhenti. Bangunan selesai dibangun. Kalau
-        {ppuK.pasca.toFixed(0)}% ekonomi sebuah kabupaten adalah kegiatan membangun,
+        {angka(ppuK.pasca, 0)}% ekonomi sebuah kabupaten adalah kegiatan membangun,
         pertanyaannya bukan seberapa tinggi angkanya sekarang, melainkan apa yang
         tersisa sesudahnya.
       </p>

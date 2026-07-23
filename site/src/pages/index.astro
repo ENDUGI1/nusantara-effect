@@ -149,7 +149,7 @@ const svgJangkar = renderPlot({
     Plot.text([puncak], {
       x: "tahun",
       y: "nilai",
-      text: (d: any) => `${d.nilai.toFixed(1)}%`,
+      text: (d: any) => `${angka(d.nilai, 1)}%`,
       dy: -14,
       fontSize: 15,
       fontWeight: 600,
@@ -262,7 +262,7 @@ const svgDid = renderPlot({
     Plot.text(didLaju, {
       y: "wilayah",
       x: "selisih",
-      text: (d: any) => `${d.selisih > 0 ? "+" : ""}${d.selisih.toFixed(1)}`,
+      text: (d: any) => `${d.selisih > 0 ? "+" : ""}${angka(d.selisih, 1)}`,
       dx: 14,
       fontSize: 12,
       fill: "var(--muted)",
@@ -385,15 +385,15 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
       {
         [
           {
-            n: `${ppuLaju.pra.toFixed(2)}% → ${ppuLaju.pasca.toFixed(1)}%`,
+            n: `${angka(ppuLaju.pra, 2)}% → ${angka(ppuLaju.pasca, 1)}%`,
             l: "pertumbuhan ekonomi PPU per tahun, sebelum dan sesudah 2022",
           },
           {
-            n: `${ppuKonstruksi.pra.toFixed(0)}% → ${ppuKonstruksi.pasca.toFixed(0)}%`,
+            n: `${angka(ppuKonstruksi.pra, 0)}% → ${angka(ppuKonstruksi.pasca, 0)}%`,
             l: "porsi sektor konstruksi dalam ekonomi PPU",
           },
           {
-            n: `${ppuTpt.pra.toFixed(1)}% → ${ppuTpt.pasca.toFixed(1)}%`,
+            n: `${angka(ppuTpt.pra, 1)}% → ${angka(ppuTpt.pasca, 1)}%`,
             l: "pengangguran terbuka di PPU",
           },
         ].map((k) => (
@@ -432,7 +432,7 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         judul="Pangsa sektor konstruksi terhadap PDRB Penajam Paser Utara"
         sublabel="Distribusi PDRB atas dasar harga berlaku, persen"
         svg={svgJangkar}
-        ringkasan={`Pangsa konstruksi PPU naik dari sekitar ${konstruksiPPU[0].nilai.toFixed(1)} persen pada ${konstruksiPPU[0].tahun} menjadi puncak ${puncak.nilai.toFixed(1)} persen pada ${puncak.tahun}.`}
+        ringkasan={`Pangsa konstruksi PPU naik dari sekitar ${angka(konstruksiPPU[0].nilai, 1)} persen pada ${konstruksiPPU[0].tahun} menjadi puncak ${angka(puncak.nilai, 1)} persen pada ${puncak.tahun}.`}
         catatan="Garis putus-putus menandai pengesahan UU IKN, Februari 2022."
         kolom={["Tahun", "Pangsa konstruksi (%)"]}
         baris={konstruksiPPU.map((d) => [d.tahun, d.nilai])}
@@ -484,7 +484,7 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         judul="Perubahan laju pertumbuhan, pra dibanding pasca"
         sublabel="Selisih rata-rata 2022–2025 terhadap 2015–2021, dalam poin persen"
         svg={svgDid}
-        ringkasan={`Penajam Paser Utara naik ${ppuLaju.selisih.toFixed(1)} poin persen, jauh di atas seluruh wilayah lain di Kalimantan Timur.`}
+        ringkasan={`Penajam Paser Utara naik ${angka(ppuLaju.selisih, 1)} poin persen, jauh di atas seluruh wilayah lain di Kalimantan Timur.`}
         catatan="Setelah dikurangi rata-rata kelompok pembanding, selisih Penajam Paser Utara tinggal +17,5 poin persen — tetap yang terbesar. Kelompok pembanding didominasi ekonomi batu bara yang ikut terangkat harga 2021–2022, jadi angka ini cenderung meremehkan, bukan melebih-lebihkan."
         kolom={["Wilayah", "Pra (%)", "Pasca (%)", "Selisih (pp)"]}
         baris={didLaju.map((d) => [d.wilayah, d.pra, d.pasca, d.selisih])}
@@ -529,13 +529,13 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
             <div class="border-t pt-5" style="border-color:var(--rule)">
               <h3 class="m-0 mb-3 text-lg">{k.j} di Penajam Paser Utara</h3>
               <div class="tabular font-[family-name:var(--font-display)] text-3xl">
-                {k.d.pra.toFixed(2)}%
+                {angka(k.d.pra, 2)}%
                 <span class="mx-2 text-xl" style="color:var(--rule)">→</span>
-                {k.d.pasca.toFixed(2)}%
+                {angka(k.d.pasca, 2)}%
               </div>
               <p class="mt-2 mb-0 text-sm" style="color:var(--muted)">
-                selisih {k.d.selisih.toFixed(2)} poin · setelah dikurangi kelompok
-                pembanding: <b style="color:var(--ink)">{k.d.did!.toFixed(2)} poin</b>
+                selisih {angka(k.d.selisih, 2)} poin · setelah dikurangi kelompok
+                pembanding: <b style="color:var(--ink)">{angka(k.d.did!, 2)} poin</b>
               </p>
               <p class="mt-3 mb-0 leading-relaxed" style="color:var(--muted)">
                 {k.ket}
@@ -560,8 +560,8 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
       <div class="grid gap-px border-y sm:grid-cols-3" style="border-color:var(--rule)">
         {
           [
-            { n: `${puncakTri.toFixed(1)}%`, l: "puncak pertumbuhan triwulanan (2024 Q2)" },
-            { n: `${jurangAkhir.toFixed(1)}%`, l: "triwulan terakhir 2025" },
+            { n: `${angka(puncakTri, 1)}%`, l: "puncak pertumbuhan triwulanan (2024 Q2)" },
+            { n: `${angka(jurangAkhir, 1)}%`, l: "triwulan terakhir 2025" },
             { n: `${kuartalDatar} triwulan`, l: "level mendatar tanpa turun" },
           ].map((k) => (
             <div class="py-8">

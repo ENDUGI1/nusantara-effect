@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
 import { renderPlot } from "../lib/plot";
 import { triwulanan, CORE_ID } from "../lib/data";
+import { angka } from "../lib/format";
 
 const WARNA = { inti: "var(--c-inti)", ring: "var(--c-ring)", kontrol: "var(--c-kontrol)" };
 const URUT: Record<string, number> = {
@@ -70,7 +71,7 @@ const svgMomentum = renderPlot({
     Plot.text([puncakYoy], {
       x: "t",
       y: "nilai",
-      text: (d: any) => `${d.nilai.toFixed(1)}%  ${d.label}`,
+      text: (d: any) => `${angka(d.nilai, 1)}%  ${d.label}`,
       dy: -14,
       fontSize: 13,
       fontWeight: 600,
@@ -79,7 +80,7 @@ const svgMomentum = renderPlot({
     Plot.text([terakhirYoy], {
       x: "t",
       y: "nilai",
-      text: (d: any) => `${d.nilai.toFixed(1)}%`,
+      text: (d: any) => `${angka(d.nilai, 1)}%`,
       dx: 24,
       fontSize: 13,
       fontWeight: 600,
@@ -139,7 +140,7 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
 
 <Base
   title="Momentum — Efek Nusantara"
-  deskripsi="Pertumbuhan Penajam Paser Utara jatuh dari 24% ke 0,2% dalam tiga triwulan. Tapi levelnya tidak turun — mendatar di dua kali lipat ukuran pra-IKN."
+  deskripsi="Pertumbuhan ekonomi Penajam Paser Utara jatuh dari 24 ke 0,2 persen sepanjang 2025. Tapi nilai ekonominya tidak menyusut — bertahan di dua kali lipat ukuran sebelum IKN."
 >
   <article class="mx-auto max-w-5xl px-5">
     <header class="pt-20 pb-8">
@@ -150,31 +151,37 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
         Data triwulanan · {ppuYoy[0].label} – {terakhirYoy.label}
       </p>
       <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
-        Mesinnya sudah berhenti. Yang dibangun bertahan.
+        Pertumbuhan Penajam Paser Utara berhenti sepanjang 2025
       </h1>
       <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
-        Data tahunan menyembunyikan waktunya. Per triwulan, titik baliknya terlihat
-        persis: pertumbuhan Penajam Paser Utara jatuh dari <b style="color:var(--ink)"
-          >{jurang[0].nilai.toFixed(1)}%</b
+        Angka tahunan tidak memberi tahu kapan sesuatu berubah. BPS juga menerbitkan
+        PDRB per triwulan, dan di situ titik baliknya terlihat persis: pertumbuhan
+        ekonomi Penajam Paser Utara jatuh dari <b style="color:var(--ink)"
+          >{angka(jurang[0].nilai, 1)}%</b
         > pada {jurang[0].label} ke <b style="color:var(--ink)"
-          >{jurang.at(-1)!.nilai.toFixed(1)}%</b
-        > pada {jurang.at(-1)!.label}. Tiga triwulan, dan lonjakan itu habis.
+          >{angka(jurang.at(-1)!.nilai, 1)}%</b
+        > pada {jurang.at(-1)!.label}. Tiga triwulan, dan lonjakan empat tahun itu
+        habis.
       </p>
     </header>
 
     <section class="pt-8">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Tiga triwulan, dari 24% ke nol</h2>
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Balikpapan justru mempercepat di periode yang sama
+      </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Ini yang membedakannya dari guncangan daerah: pada jendela yang sama,
-        Balikpapan justru <em>mempercepat</em>. Kalau seluruh Kalimantan Timur
-        sedang melemah, garis-garis teal itu ikut turun. Mereka tidak.
+        Perlambatan seperti ini bisa saja berarti seluruh Kalimantan Timur sedang
+        lesu. Untuk memeriksanya, grafik berikut memuat tiga wilayah penyangga
+        sebagai pembanding. Selama Penajam Paser Utara jatuh ke nol sepanjang 2025,
+        pertumbuhan Balikpapan naik dari 7,9 ke 11,7 persen. Ketiga garis pembanding
+        tidak mengikuti pola Penajam Paser Utara sama sekali.
       </p>
 
       <Figure
         judul="Laju pertumbuhan PDRB triwulanan (y-on-y)"
         sublabel="Persen terhadap triwulan yang sama tahun sebelumnya"
         svg={svgMomentum}
-        ringkasan={`Pertumbuhan triwulanan PPU memuncak ${puncakYoy.nilai.toFixed(1)} persen pada ${puncakYoy.label}, lalu turun ke ${terakhirYoy.nilai.toFixed(1)} persen pada ${terakhirYoy.label}. Balikpapan, Samarinda, dan Kutai Kartanegara tidak mengikuti pola itu.`}
+        ringkasan={`Pertumbuhan triwulanan PPU memuncak ${angka(puncakYoy.nilai, 1)} persen pada ${puncakYoy.label}, lalu turun ke ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}. Balikpapan, Samarinda, dan Kutai Kartanegara tidak mengikuti pola itu.`}
         catatan="Jingga: Penajam Paser Utara. Teal: tiga wilayah penyangga lain. Data triwulanan hanya tersedia untuk empat wilayah fokus, jadi tidak ada kelompok kontrol di sini."
         kolom={["Wilayah", "Periode", "Laju y-on-y (%)"]}
         baris={yoy.map((d) => [d.wilayah, d.label, d.nilai])}
@@ -182,20 +189,23 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
     </section>
 
     <section class="pt-8">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Tapi tidak ada yang runtuh</h2>
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Ekonominya berhenti bertambah, bukan menyusut
+      </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Pertumbuhan nol bukan berarti ekonominya mengecil — hanya berhenti membesar.
-        Nilai PDRB triwulanan Penajam Paser Utara bertahan di sekitar {(
-          terakhirLevel.nilai / 1000
-        ).toFixed(1)} ribu miliar rupiah, {rasio.toFixed(1)} kali lipat ukurannya pada
-        {awalLevel.label}. Sudah {kuartalDatar} triwulan mendatar di situ.
+        Pertumbuhan nol persen artinya nilai ekonomi tahun ini sama besar dengan
+        tahun lalu — bukan berarti ekonominya mengecil. Perbedaan itu penting, dan
+        cara memastikannya adalah melihat nilai rupiahnya langsung. PDRB triwulanan
+        Penajam Paser Utara bertahan di sekitar {angka(terakhirLevel.nilai / 1000, 1)}
+        ribu miliar rupiah, {angka(rasio, 1)} kali lipat nilainya pada {awalLevel.label},
+        dan sudah {kuartalDatar} triwulan bertahan di situ.
       </p>
 
       <Figure
         judul="Nilai PDRB triwulanan Penajam Paser Utara"
         sublabel="Atas dasar harga konstan, miliar rupiah per triwulan"
         svg={svgLevel}
-        ringkasan={`Nilai PDRB triwulanan PPU naik dari ${awalLevel.nilai.toFixed(0)} miliar pada ${awalLevel.label} ke puncak ${puncakLevel.nilai.toFixed(0)} miliar pada ${puncakLevel.label}, lalu mendatar, bukan turun.`}
+        ringkasan={`Nilai PDRB triwulanan PPU naik dari ${angka(awalLevel.nilai, 0)} miliar pada ${awalLevel.label} ke puncak ${angka(puncakLevel.nilai, 0)} miliar pada ${puncakLevel.label}, lalu mendatar, bukan turun.`}
         catatan="Sumbu dimulai dari nol supaya tinggi kurva sebanding dengan nilainya. Triwulan I secara musiman selalu lebih rendah, jadi penurunan dari triwulan IV ke triwulan I berikutnya bukan tanda pembalikan."
         kolom={["Periode", "PDRB (Miliar Rp)"]}
         baris={ppuLevel.map((d) => [d.label, d.nilai])}
@@ -203,11 +213,14 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
     </section>
 
     <section class="mt-12 border-t pt-12" style="border-color:var(--rule)">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Yang ini benar-benar belum terjawab</h2>
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        Apakah nilai ini bertahan setelah proyeknya selesai
+      </h2>
       <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Dataran setinggi ini adalah kabar baik dibanding kemungkinan terburuknya:
-        aktivitas tidak menguap begitu proyek melambat. Tapi {kuartalDatar} triwulan
-        terlalu pendek untuk disebut dataran permanen. Pertanyaannya bergeser dari
+        Bertahan di nilai setinggi ini lebih baik daripada kemungkinan terburuknya,
+        yaitu aktivitas ekonomi menguap begitu proyek melambat. Tapi {kuartalDatar}
+        triwulan terlalu pendek untuk menyimpulkan nilainya bertahan permanen.
+        Pertanyaan tentang Penajam Paser Utara bergeser dari
         "seberapa cepat tumbuh" menjadi "apakah level ini bertahan tanpa proyek".
       </p>
       <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
