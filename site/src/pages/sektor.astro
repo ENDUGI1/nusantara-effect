@@ -4,7 +4,12 @@ import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
 import Gambar from "../components/Gambar.astro";
 import { renderPlot } from "../lib/plot";
-import { komposisiSektor, sektorKonstruksi, CORE_ID } from "../lib/data";
+import {
+  komposisiSektor,
+  sektorKonstruksi,
+  pertumbuhanSektorRiil,
+  CORE_ID,
+} from "../lib/data";
 import { angka } from "../lib/format";
 
 const WARNA = { inti: "var(--c-inti)", ring: "var(--c-ring)", kontrol: "var(--c-kontrol)" };
@@ -49,15 +54,15 @@ const areaData = [...agregat].map(([k, nilai]) => {
 /* Posisi label dihitung manual: Plot menumpuk pita mengikuti `order`, jadi label
    ditaruh di tengah masing-masing pita pada tahun terakhir. Tanpa ini keempat
    label sektor kecil menumpuk di dasar grafik. */
-const tahunAkhir = Math.max(...areaData.map((d) => d.tahun));
+const tahunAkhirPita = Math.max(...areaData.map((d) => d.tahun));
 let kumulatif = 0;
 const labelPita = urutKelompok
   .map((kelompok) => {
     const nilai =
-      areaData.find((d) => d.tahun === tahunAkhir && d.kelompok === kelompok)?.nilai ?? 0;
+      areaData.find((d) => d.tahun === tahunAkhirPita && d.kelompok === kelompok)?.nilai ?? 0;
     const tengah = kumulatif + nilai / 2;
     kumulatif += nilai;
-    return { kelompok, tahun: tahunAkhir, y: tengah, nilai };
+    return { kelompok, tahun: tahunAkhirPita, y: tengah, nilai };
   })
   .filter((d) => d.nilai >= 4);
 
@@ -120,18 +125,13 @@ const svgArea = renderPlot({
 });
 
 /* ---------- B. Dilusi, bukan penyusutan ---------- */
-const adhkPPU = semua.filter(
-  (f) => f.wilayah_id === CORE_ID && f.indikator.startsWith("PDRB ADHK"),
-);
-const pertumbuhanSektor = [...new Set(adhkPPU.map((f) => f.sektor))]
-  .map((sektor) => {
-    const d = new Map(adhkPPU.filter((f) => f.sektor === sektor).map((f) => [f.tahun, f.nilai]));
-    const a = d.get(2021);
-    const b = d.get(2025);
-    return a && b ? { sektor, awal: a, akhir: b, tumbuh: (b / a - 1) * 100, tambah: b - a } : null;
-  })
-  .filter((x): x is NonNullable<typeof x> => x !== null && x.awal > 40)
-  .sort((p, q) => p.tumbuh - q.tumbuh);
+// Satu sumber dengan halaman utama -- lihat lib/data.ts.
+const riil = pertumbuhanSektorRiil(CORE_ID);
+const pertumbuhanSektor = riil.sektor;
+const { tahunAwal, tahunAkhir } = riil;
+const lainnya = pertumbuhanSektor.filter((d) => !d.sektor.startsWith("F. Konstruksi"));
+const tumbuhLainMin = Math.min(...lainnya.map((d) => d.tumbuh));
+const tumbuhLainMax = Math.max(...lainnya.map((d) => d.tumbuh));
 
 const pendek = (s: string) =>
   s.replace(/^[A-Z,]+\.\s*/, "").replace(/;.*$/, "").slice(0, 30);
@@ -141,7 +141,7 @@ const svgDilusi = renderPlot({
   width: 940,
   marginLeft: 190,
   marginRight: 60,
-  x: { label: "pertumbuhan nilai riil 2021 → 2025 (%)", grid: true },
+  x: { label: `pertumbuhan nilai riil ${tahunAwal} → ${tahunAkhir} (%)`, grid: true },
   y: { label: null, domain: pertumbuhanSektor.map((d) => pendek(d.sektor)) },
   marks: [
     Plot.ruleX([0], { stroke: "var(--muted)" }),
@@ -217,10 +217,7 @@ const svgBanding = renderPlot({
 
 const ppuK = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
 const konstruksiAbs = pertumbuhanSektor.find((d) => d.sektor.startsWith("F. Konstruksi"))!;
-const tambahKonstruksi = konstruksiAbs.tambah;
-const tambahLain = pertumbuhanSektor
-  .filter((d) => !d.sektor.startsWith("F. Konstruksi"))
-  .reduce((s, d) => s + d.tambah, 0);
+const { tambahKonstruksi, tambahLain } = riil;
 ---
 
 <Base
@@ -281,16 +278,16 @@ const tambahLain = pertumbuhanSektor
         ada sektor yang benar-benar menyusut, nilainya harus dilihat dalam rupiah,
         bukan persentase. Grafik berikut memakai harga konstan, sehingga kenaikan
         harga tidak ikut terhitung. Hasilnya: seluruh sektor besar di Penajam Paser
-        Utara tumbuh positif antara 2021 dan 2025. Tidak ada satu pun yang negatif.
+        Utara tumbuh positif antara {tahunAwal} dan {tahunAkhir}. Tidak ada satu pun yang negatif.
       </p>
 
       <Figure
         judul="Pertumbuhan nilai riil per sektor, Penajam Paser Utara"
-        sublabel="PDRB atas dasar harga konstan, perubahan 2021 → 2025"
+        sublabel={`PDRB atas dasar harga konstan, perubahan ${tahunAwal} → ${tahunAkhir}`}
         svg={svgDilusi}
-        ringkasan="Seluruh sektor besar tumbuh positif antara 2021 dan 2025. Konstruksi tumbuh sekitar 651 persen, jauh melampaui sektor lain yang tumbuh 8 sampai 41 persen."
+        ringkasan={`Seluruh sektor besar tumbuh positif antara ${tahunAwal} dan ${tahunAkhir}. Konstruksi tumbuh sekitar ${angka(konstruksiAbs.tumbuh, 0)} persen, jauh melampaui sektor lain yang tumbuh ${angka(tumbuhLainMin, 0)} sampai ${angka(tumbuhLainMax, 0)} persen.`}
         catatan="Hanya sektor dengan nilai dasar di atas 40 miliar rupiah yang ditampilkan, supaya persentase tidak menyesatkan karena basis terlalu kecil."
-        kolom={["Sektor", "2021 (Miliar Rp)", "2025 (Miliar Rp)", "Pertumbuhan (%)"]}
+        kolom={["Sektor", `${tahunAwal} (Miliar Rp)`, `${tahunAkhir} (Miliar Rp)`, "Pertumbuhan (%)"]}
         baris={pertumbuhanSektor.map((d) => [
           d.sektor,
           angka(d.awal, 0),
@@ -314,7 +311,7 @@ const tambahLain = pertumbuhanSektor
         style="border-color:var(--c-inti)"
       >
         <p class="m-0 text-lg leading-relaxed">
-          Antara 2021 dan 2025, konstruksi menambah <b
+          Antara {tahunAwal} dan {tahunAkhir}, konstruksi menambah <b
             >{Math.round(tambahKonstruksi).toLocaleString("id-ID")} miliar rupiah</b
           > ke ekonomi Penajam Paser Utara. Seluruh sektor lain <em>digabung</em>
           menambah <b>{Math.round(tambahLain).toLocaleString("id-ID")} miliar</b>.

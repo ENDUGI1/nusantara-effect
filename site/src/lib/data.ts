@@ -131,7 +131,13 @@ export function pipelineStats() {
   return {
     nTabel: cov.length,
     nFacts: facts.length,
-    nWilayah: new Set(facts.filter((f) => f.layer === "A").map((f) => f.wilayah_id)).size,
+    // 6499 adalah agregat Provinsi Kaltim, bukan kabupaten/kota -- jangan ikut
+    // dihitung. Kaltim punya 10 kabupaten/kota.
+    nWilayah: new Set(
+      facts
+        .filter((f) => f.layer === "A" && f.wilayah_id !== PROVINCE_AGG)
+        .map((f) => f.wilayah_id),
+    ).size,
     nIndikator: new Set(cov.map((c) => `${c.domain}/${c.varId}`)).size,
     rentang: (() => {
       const th = facts.map((f) => Number(f.tahun));
@@ -156,4 +162,43 @@ export function grupOf(wilayahId: string): "inti" | "ring" | "kontrol" | "provin
   if (RING_IDS.includes(wilayahId)) return "ring";
   if (wilayahId === PROVINCE_AGG) return "provinsi";
   return "kontrol";
+}
+
+/**
+ * Perubahan nilai riil (PDRB ADHK) tiap lapangan usaha di satu wilayah antara
+ * dua tahun. Dipakai halaman utama DAN halaman sektor -- satu sumber supaya
+ * keduanya tidak bisa menampilkan angka yang berbeda.
+ *
+ * `tahunAkhir` default ke tahun terbaru yang tersedia, jadi begitu pipeline
+ * menarik data tahun baru, kedua halaman ikut maju tanpa diubah.
+ * Sektor bernilai dasar <= 40 miliar dibuang: persentase dari basis sekecil
+ * itu menyesatkan.
+ */
+export function pertumbuhanSektorRiil(wilayahId: string, tahunAwal = 2021) {
+  const BARIS_TOTAL = /^produk domestik|^pdrb/i;
+  const adhk = komposisiSektor().filter(
+    (f) =>
+      f.wilayah_id === wilayahId &&
+      f.indikator.startsWith("PDRB ADHK") &&
+      !BARIS_TOTAL.test(f.sektor),
+  );
+  const tahunAkhir = Math.max(...adhk.map((f) => f.tahun));
+  const sektor = [...new Set(adhk.map((f) => f.sektor))]
+    .map((nama) => {
+      const d = new Map(adhk.filter((f) => f.sektor === nama).map((f) => [f.tahun, f.nilai]));
+      const a = d.get(tahunAwal);
+      const b = d.get(tahunAkhir);
+      return a && b
+        ? { sektor: nama, awal: a, akhir: b, tumbuh: (b / a - 1) * 100, tambah: b - a }
+        : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null && x.awal > 40)
+    .sort((p, q) => p.tumbuh - q.tumbuh);
+
+  const konstruksi = sektor.find((s) => s.sektor.startsWith("F. Konstruksi"));
+  const tambahLain = sektor
+    .filter((s) => !s.sektor.startsWith("F. Konstruksi"))
+    .reduce((n, s) => n + s.tambah, 0);
+
+  return { tahunAwal, tahunAkhir, sektor, tambahKonstruksi: konstruksi?.tambah ?? 0, tambahLain };
 }
