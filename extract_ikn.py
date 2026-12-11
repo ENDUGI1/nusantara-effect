@@ -93,7 +93,7 @@ COMPARISON_VARS_QUARTERLY: dict[str, str] = {
 # domain berbeda. Memakai var_id Balikpapan (616/45/46) di domain lain memberi
 # tabel yang salah tanpa error -- 6472/45 keluar kecamatan, 6409/45 keluar
 # pengeluaran, 6403 kosong total. Tiap baris di bawah sudah diverifikasi lewat
-# `labelvervar` pada respons nyata; ketiganya "Lapangan Usaha" dengan 18 kategori.
+# `labelvervar` pada respons nyata; ketiganya "Lapangan Usaha" dengan 18 baris (17 lapangan usaha + total PDRB).
 SECTORAL_VARS_BY_DOMAIN: dict[str, dict[str, str]] = {
     "6471": {  # Balikpapan
         "616": "PDRB ADHK menurut lapangan usaha (Miliar Rp)",

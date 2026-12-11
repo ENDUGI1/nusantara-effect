@@ -33,7 +33,7 @@ Dua koreksi penting yang muncul saat verifikasi, dan keduanya membalik bacaan na
 - **Pangsa turun ≠ sektor menyusut.** Pangsa pertambangan PPU jatuh 28,7% → 15,6%,
   tapi nilai riilnya naik 12%. Dengan harga konstan, tidak ada satu sektor pun yang
   menyusut 2021–2025 — konstruksi tumbuh 651% dan mendilusi sisanya. Konstruksi
-  menambah 5.758 miliar; seluruh sektor lain digabung 1.108 miliar.
+  menambah 5.758 miliar; seluruh sektor lain digabung 1.140 miliar.
 - **Lonjakannya sudah berakhir.** Per triwulan, pertumbuhan PPU jatuh dari 24,0%
   (2025 Q1) ke 0,2% (2025 Q4) setelah memuncak 45,8% (2024 Q2). Tapi levelnya
   mendatar, bukan runtuh — bertahan ~2× ukuran pra-IKN selama 4 triwulan.

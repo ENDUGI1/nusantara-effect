@@ -72,7 +72,7 @@ LAYER A (domain provinsi 6400, tabel "Menurut Kabupaten/Kota", satu call = semua
 - 110 Garis kemiskinan menurut kab/kota (Rp/kapita/bulan) — 2015..2025
 LAYER A opsional (triwulanan per kab/kota): 1018 (2022..2026), 1022 (2023..2026)
 
-LAYER B (komposisi sektor, 18 kategori lapangan usaha, 2015..2025).
+LAYER B (komposisi sektor, 17 lapangan usaha + 1 baris total PDRB, 2015..2025).
 var_id BERBEDA TIAP DOMAIN — jangan disamakan:
 
 | wilayah              | domain | PDRB ADHK | Distribusi ADHB | Laju ADHK |

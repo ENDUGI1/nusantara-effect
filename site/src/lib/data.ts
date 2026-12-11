@@ -183,7 +183,7 @@ export function pertumbuhanSektorRiil(wilayahId: string, tahunAwal = 2021) {
       !BARIS_TOTAL.test(f.sektor),
   );
   const tahunAkhir = Math.max(...adhk.map((f) => f.tahun));
-  const sektor = [...new Set(adhk.map((f) => f.sektor))]
+  const semuaSektor = [...new Set(adhk.map((f) => f.sektor))]
     .map((nama) => {
       const d = new Map(adhk.filter((f) => f.sektor === nama).map((f) => [f.tahun, f.nilai]));
       const a = d.get(tahunAwal);
@@ -192,13 +192,26 @@ export function pertumbuhanSektorRiil(wilayahId: string, tahunAwal = 2021) {
         ? { sektor: nama, awal: a, akhir: b, tumbuh: (b / a - 1) * 100, tambah: b - a }
         : null;
     })
-    .filter((x): x is NonNullable<typeof x> => x !== null && x.awal > 40)
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
+  // Saringan basis > 40 miliar HANYA untuk daftar persentase pertumbuhan --
+  // persentase dari basis sekecil itu menyesatkan. Jumlah rupiah di bawah
+  // memakai SEMUA sektor; dulu saringan ini ikut terpakai saat menjumlah dan
+  // lima sektor kecil hilang dari total (1.108 alih-alih 1.140 miliar).
+  const sektor = semuaSektor
+    .filter((x) => x.awal > 40)
     .sort((p, q) => p.tumbuh - q.tumbuh);
 
-  const konstruksi = sektor.find((s) => s.sektor.startsWith("F. Konstruksi"));
-  const tambahLain = sektor
-    .filter((s) => !s.sektor.startsWith("F. Konstruksi"))
-    .reduce((n, s) => n + s.tambah, 0);
+  const konstruksi = semuaSektor.find((s) => s.sektor.startsWith("F. Konstruksi"));
+  const lain = semuaSektor.filter((s) => !s.sektor.startsWith("F. Konstruksi"));
+  const tambahLain = lain.reduce((n, s) => n + s.tambah, 0);
 
-  return { tahunAwal, tahunAkhir, sektor, tambahKonstruksi: konstruksi?.tambah ?? 0, tambahLain };
+  return {
+    tahunAwal,
+    tahunAkhir,
+    sektor,
+    jumlahSektorLain: lain.length,
+    tambahKonstruksi: konstruksi?.tambah ?? 0,
+    tambahLain,
+  };
 }
