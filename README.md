@@ -98,18 +98,24 @@ Keputusan teknis yang menentukan:
 - Font sengaja bukan Inter/Roboto/system-ui.
 - **OG image dibuat dari data** (`scripts/og-image.mjs`, SVG → PNG via sharp),
   jadi kartu pratinjau tidak pernah basi terhadap angkanya.
+- **Cerita gulir (scrollytelling)** di halaman utama: enam langkah, dari peta
+  Kaltim yang polos sampai batang rupiah konstruksi vs sektor lain. Grafiknya
+  tetap dirender sekali saat build; yang berubah antar-langkah hanya warna dan
+  visibilitas, diatur CSS (`styles/cerita.css`) lewat atribut `data-langkah`.
+  Skripnya (`scripts/gulir.ts`) cuma menandai langkah mana yang sedang dibaca.
+  Tanpa JavaScript, ketiga grafik tampil lengkap dalam status akhirnya.
 
-Bobot yang dikirim ke pengunjung:
+Bobot yang dikirim ke pengunjung (gzip):
 
 | halaman | HTML | JS |
 |---|---|---|
-| `/sektor`, `/momentum`, `/data` | 20–33 KB | **0** |
-| `/` | 57 KB | 5 KB — satu island, dimuat hanya saat ter-scroll |
+| `/sektor`, `/momentum`, `/data` | 5–7 KB | **0** |
+| `/` | 67 KB | ~1 KB skrip gulir tersisip + 5 KB island uji kontrol, dimuat saat ter-scroll |
 
-Font 95 KB (4 berkas subset latin). Satu-satunya JavaScript di situs ini adalah
-penukar kelompok kontrol di halaman utama: pembaca bisa mengeluarkan wilayah
-pembanding mana pun dan melihat selisihnya dihitung ulang. Interaktivitas
-sebagai alat verifikasi, bukan alat jelajah.
+Font 95 KB (4 berkas subset latin). JavaScript hanya ada di halaman utama, dan
+keduanya melayani pembaca, bukan hiasan: skrip gulir mengungkap temuan langkah
+demi langkah, dan penukar kelompok kontrol membiarkan pembaca mengeluarkan
+wilayah pembanding mana pun lalu melihat selisihnya dihitung ulang.
 
 ## Menjalankan
 

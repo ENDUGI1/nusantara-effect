@@ -14,10 +14,12 @@ import {
   sektorKonstruksi,
   grupOf,
   geoKaltim,
+  pertumbuhanSektorRiil,
   CORE_ID,
   pipelineStats,
 } from "../lib/data";
-import { angka, tanggalPanjang } from "../lib/format";
+import { angka, bulat, tanggalPanjang } from "../lib/format";
+import "../styles/cerita.css";
 
 const WARNA = {
   inti: "var(--c-inti)",
@@ -37,87 +39,129 @@ const tahunAxis = { label: null, tickFormat: (d: number) => String(d), ticks: 5 
    angkanya, bukan kapan situs ini dibangun ulang. */
 const dataTerbaru = pipelineStats().lastUpdate;
 
-/* ===== 0. Peta wilayah =====
-   Batas administratif sungguhan, bukan diagram garis. Peta ini merangkap dua
-   tugas: menjawab "Sepaku itu di mana" dan memperlihatkan DI MANA kabupaten
-   pembanding berada, sehingga pembagian kelompok analisis bisa dilihat langsung
-   alih-alih hanya dibaca. */
+/* ===== 0. Cerita gulir: peta + konstruksi + batang rupiah =====
+   Ketiga grafik ini membentuk satu cerita yang terungkap langkah demi langkah
+   saat pembaca menggulir (lihat styles/cerita.css dan scripts/gulir.ts).
+
+   Grafiknya tetap dirender SEKALI saat build. Antar-langkah yang berubah hanya
+   warna dan visibilitas bagian-bagiannya, diatur CSS lewat kelas yang
+   dipasang di sini (className pada tiap mark Plot). */
 const wilayahGeo = geoKaltim();
 const fiturKaltim = wilayahGeo.features.map((f) => ({
   ...f,
   properties: { ...f.properties, grup: grupOf(f.properties.id) },
 }));
-
-const WARNA_GRUP: Record<string, string> = {
-  inti: "var(--c-inti)",
-  ring: "var(--c-ring)",
-  kontrol: "var(--c-kontrol)",
-};
+const fiturGrup = (g: string) => fiturKaltim.filter((f) => f.properties.grup === g);
 
 // Titik kota untuk orientasi; koordinat perkiraan pusat kota.
-// dx/dy diatur satu per satu karena ketiganya berdekatan di pesisir selatan
-// dan label otomatis pasti bertumpuk.
-const kota = [
-  { nama: "Sepaku — kawasan inti IKN", lon: 116.72, lat: -0.98, ikn: true, dx: -12, dy: -12, anchor: "end" },
-  { nama: "Balikpapan", lon: 116.85, lat: -1.24, ikn: false, dx: 12, dy: 14, anchor: "start" },
-  { nama: "Samarinda", lon: 117.15, lat: -0.5, ikn: false, dx: 12, dy: -10, anchor: "start" },
+// dx/dy diatur satu per satu karena ketiganya berdekatan di pesisir selatan.
+const kotaSepaku = [
+  { nama: "Sepaku — kawasan inti IKN", lon: 116.72, lat: -0.98, dx: -12, dy: -12, anchor: "end" },
 ];
+const kotaLain = [
+  { nama: "Balikpapan", lon: 116.85, lat: -1.24, dx: 12, dy: 14, anchor: "start" },
+  { nama: "Samarinda", lon: 117.15, lat: -0.5, dx: 12, dy: -10, anchor: "start" },
+];
+const labelKota = (data: typeof kotaLain, className: string, tebal: boolean) =>
+  Plot.text(data, {
+    className,
+    x: "lon",
+    y: "lat",
+    text: "nama",
+    textAnchor: "anchor",
+    dx: "dx",
+    dy: "dy",
+    fontSize: 12.5,
+    fontWeight: tebal ? 600 : 400,
+    fill: "var(--ink)",
+    // halo warna kertas: label tetap terbaca di atas isian wilayah apa pun
+    stroke: "var(--paper)",
+    strokeWidth: 3.5,
+    paintOrder: "stroke",
+  });
 
 const svgPeta = renderPlot({
-  width: 620,
+  width: 560,
   height: 470,
   marginTop: 10,
   marginBottom: 10,
   projection: {
     type: "mercator",
     domain: { type: "FeatureCollection", features: fiturKaltim } as any,
-    inset: 6,
+    inset: 8,
   },
   marks: [
-    Plot.geo(fiturKaltim, {
-      fill: (d: any) => WARNA_GRUP[d.properties.grup] ?? "var(--c-kontrol)",
-      fillOpacity: (d: any) => (d.properties.grup === "kontrol" ? 0.28 : 0.72),
+    // Warna di bawah adalah status AKHIR (langkah 3 dan tanpa JS).
+    // Langkah 1-2 menimpanya lewat CSS.
+    Plot.geo(fiturGrup("kontrol"), {
+      className: "w-kontrol",
+      fill: "var(--c-kontrol)",
+      fillOpacity: 0.3,
       stroke: "var(--paper)",
       strokeWidth: 1,
     }),
-    Plot.geo(
-      fiturKaltim.filter((f) => f.properties.grup === "inti"),
-      { stroke: "var(--c-inti)", strokeWidth: 1.6, fill: "none" },
-    ),
-    Plot.dot(kota, {
+    Plot.geo(fiturGrup("ring"), {
+      className: "w-ring",
+      fill: "var(--c-ring)",
+      fillOpacity: 0.75,
+      stroke: "var(--paper)",
+      strokeWidth: 1,
+    }),
+    Plot.geo(fiturGrup("inti"), {
+      className: "w-inti",
+      fill: "var(--c-inti)",
+      fillOpacity: 0.85,
+      stroke: "var(--c-inti)",
+      strokeWidth: 1.6,
+    }),
+    Plot.dot(kotaSepaku, {
+      className: "w-sepaku",
       x: "lon",
       y: "lat",
-      r: (d: any) => (d.ikn ? 5 : 3),
+      r: 13,
+      fill: "var(--c-inti)",
+      fillOpacity: 0.25,
+    }),
+    Plot.dot(kotaSepaku, {
+      className: "w-sepaku",
+      x: "lon",
+      y: "lat",
+      r: 5,
       fill: "var(--ink)",
       stroke: "var(--paper)",
       strokeWidth: 1.5,
     }),
-    // stroke = halo warna kertas, supaya label tetap terbaca di atas isian
-    // wilayah apa pun tanpa perlu kotak latar
-    Plot.text(kota, {
+    labelKota(kotaSepaku as any, "w-label-sepaku", true),
+    Plot.dot(kotaLain, {
+      className: "w-titik-kota",
       x: "lon",
       y: "lat",
-      text: "nama",
-      textAnchor: "anchor",
-      dx: "dx",
-      dy: "dy",
-      fontSize: 12.5,
-      fontWeight: (d: any) => (d.ikn ? 600 : 400),
+      r: 3,
       fill: "var(--ink)",
       stroke: "var(--paper)",
-      strokeWidth: 3.5,
-      paintOrder: "stroke",
+      strokeWidth: 1.5,
     }),
+    labelKota(kotaLain, "w-label-kota", false),
   ],
 });
 
+// Warna kotak legenda harus SAMA dengan yang tampak di peta, termasuk
+// opasitasnya -- wilayah pembanding digambar 30%, jadi kotaknya juga.
+const campurKertas = (warna: string, persen: number) =>
+  `color-mix(in srgb, ${warna} ${persen}%, var(--paper))`;
 const legendaPeta = [
-  { warna: "var(--c-inti)", label: "Penajam Paser Utara", ket: "lokasi IKN" },
-  { warna: "var(--c-ring)", label: "Tiga wilayah penyangga", ket: "Balikpapan, Samarinda, Kutai Kartanegara" },
-  { warna: "var(--c-kontrol)", label: "Enam kabupaten pembanding", ket: "tidak kebagian proyek IKN" },
+  { warna: campurKertas("var(--c-inti)", 85), label: "Penajam Paser Utara", ket: "lokasi IKN" },
+  { warna: campurKertas("var(--c-ring)", 75), label: "Tiga wilayah penyangga", ket: "Balikpapan, Samarinda, Kutai Kartanegara" },
+  { warna: campurKertas("var(--c-kontrol)", 30), label: "Enam kabupaten pembanding", ket: "tidak kebagian proyek IKN" },
 ];
 
-/* ---------- 1. Grafik jangkar: pangsa konstruksi PPU ---------- */
+// Penduduk PPU sebelum IKN, untuk memperkenalkan skala kabupaten ini.
+// Catatan: angka proyeksi BPS SP2020 (lihat halaman Data & Metode).
+const pendudukPPU2021 = faktaLapisA("943").find(
+  (f) => f.wilayah_id === CORE_ID && f.tahun === 2021,
+)?.nilai;
+
+/* ---------- konstruksi PPU: sebelum vs sesudah 2021 ---------- */
 const konstruksiPPU = komposisiSektor()
   .filter(
     (f) =>
@@ -128,35 +172,25 @@ const konstruksiPPU = komposisiSektor()
   .sort((a, b) => a.tahun - b.tahun);
 
 const puncak = konstruksiPPU.reduce((a, b) => (b.nilai > a.nilai ? b : a));
+const konstruksiPra = konstruksiPPU.filter((d) => d.tahun <= 2021);
+// 2021 ikut di dua potongan supaya garisnya bersambung tanpa celah
+const konstruksiPasca = konstruksiPPU.filter((d) => d.tahun >= 2021);
+const praMin = Math.min(...konstruksiPra.map((d) => d.nilai));
+const praMaks = Math.max(...konstruksiPra.map((d) => d.nilai));
 
-const svgJangkar = renderPlot({
-  height: 440,
-  width: 940,
-  marginLeft: 46,
-  marginRight: 24,
-  marginBottom: 34,
+const svgKonstruksiMentah = renderPlot({
+  width: 560,
+  height: 400,
+  marginLeft: 42,
+  marginRight: 22,
+  marginTop: 30,
+  marginBottom: 32,
   x: { ...tahunAxis, ticks: 6 },
-  y: {
-    label: null,
-    grid: true,
-    domain: [0, 60],
-    tickFormat: (d: number) => `${d}%`,
-  },
+  y: { label: null, grid: true, domain: [0, 60], tickFormat: (d: number) => `${d}%` },
   marks: [
-    Plot.areaY(konstruksiPPU, {
-      x: "tahun",
-      y: "nilai",
-      fill: WARNA.inti,
-      fillOpacity: 0.1,
-    }),
-    Plot.lineY(konstruksiPPU, {
-      x: "tahun",
-      y: "nilai",
-      stroke: WARNA.inti,
-      strokeWidth: 2.5,
-    }),
-    Plot.ruleX([2022], { stroke: "var(--muted)", strokeDasharray: "3,4" }),
+    Plot.ruleX([2022], { className: "k-garis-ikn", stroke: "var(--muted)", strokeDasharray: "3,4" }),
     Plot.text([{ x: 2022, y: 58 }], {
+      className: "k-garis-ikn",
       x: "x",
       y: "y",
       text: () => "UU IKN disahkan",
@@ -165,8 +199,25 @@ const svgJangkar = renderPlot({
       fontSize: 12,
       fill: "var(--muted)",
     }),
-    Plot.dot([puncak], { x: "tahun", y: "nilai", fill: WARNA.inti, r: 4.5 }),
+    Plot.areaY(konstruksiPra, { className: "k-pra", x: "tahun", y: "nilai", fill: WARNA.inti, fillOpacity: 0.12 }),
+    Plot.lineY(konstruksiPra, { className: "k-pra", x: "tahun", y: "nilai", stroke: WARNA.inti, strokeWidth: 2.6 }),
+    Plot.areaY(konstruksiPasca, {
+      className: "k-pasca-area",
+      x: "tahun",
+      y: "nilai",
+      fill: WARNA.inti,
+      fillOpacity: 0.12,
+    }),
+    Plot.lineY(konstruksiPasca, {
+      className: "k-pasca-garis",
+      x: "tahun",
+      y: "nilai",
+      stroke: WARNA.inti,
+      strokeWidth: 2.6,
+    }),
+    Plot.dot([puncak], { className: "k-puncak", x: "tahun", y: "nilai", fill: WARNA.inti, r: 4.5 }),
     Plot.text([puncak], {
+      className: "k-puncak",
       x: "tahun",
       y: "nilai",
       text: (d: any) => `${angka(d.nilai, 1)}%`,
@@ -177,8 +228,30 @@ const svgJangkar = renderPlot({
     }),
   ],
 });
+// pathLength="1" membuat panjang garis = 1 satuan, sehingga CSS bisa
+// "menggambar" garisnya dengan stroke-dashoffset tanpa tahu panjang aslinya.
+const svgKonstruksi = svgKonstruksiMentah.replace(
+  /(<g[^>]*class="k-pasca-garis"[^>]*>\s*<path)/,
+  '$1 pathLength="1"',
+);
 
-/* ---------- 2. Small multiples: laju pertumbuhan 11 kab/kota ---------- */
+/* ---------- batang rupiah: tambahan nilai riil per kelompok sektor ---------- */
+const riil = pertumbuhanSektorRiil(CORE_ID);
+const batangMaks = Math.max(riil.tambahKonstruksi, riil.tambahLain);
+const batang = [
+  {
+    label: "Konstruksi",
+    nilai: riil.tambahKonstruksi,
+    warna: "var(--c-inti)",
+  },
+  {
+    label: `${riil.jumlahSektorLain} lapangan usaha lain, digabung`,
+    nilai: riil.tambahLain,
+    warna: "var(--c-ring)",
+  },
+].map((b) => ({ ...b, lebar: `${((b.nilai / batangMaks) * 100).toFixed(1)}%` }));
+
+/* ---------- 2. Small multiples: 10 kab/kota + agregat provinsi ---------- */
 const laju = faktaLapisA("95");
 const urutan = [...new Set(laju.map((f) => f.wilayah_id))]
   .map((id) => {
@@ -348,21 +421,43 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
   title="Efek Nusantara — dampak pembangunan IKN pada ekonomi Kalimantan Timur"
   deskripsi="Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen setahun. Analisis data BPS: seberapa besar lonjakannya, dari sektor apa datangnya, dan mengapa sekarang berhenti."
 >
-  <!-- HERO -->
-  <section class="mx-auto max-w-5xl px-5 pt-20 pb-8">
-    <p
-      class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
-      style="color:var(--c-inti)"
-    >
-      Analisis data · Kalimantan Timur · 2015–2026
-    </p>
-    <p class="mt-2 mb-0 text-sm" style="color:var(--muted)">
-      Data BPS diperbarui terakhir {dataTerbaru ? tanggalPanjang(dataTerbaru) : "—"}
-    </p>
-    <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.08] md:text-6xl">
-      Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen
-      setahun
-    </h1>
+  <!-- HERO SINEMATIK -->
+  <section class="pahlawan">
+    <img
+      class="pahlawan-foto"
+      src="/gambar/ikn-sumbu-kebangsaan-2000.webp"
+      srcset="/gambar/ikn-sumbu-kebangsaan-800.webp 800w, /gambar/ikn-sumbu-kebangsaan-1400.webp 1400w, /gambar/ikn-sumbu-kebangsaan-2000.webp 2000w"
+      sizes="100vw"
+      width="2000"
+      height="1333"
+      alt="Kawasan Sumbu Kebangsaan IKN pada sore hari, dengan Istana Garuda dan Istana Negara di kejauhan serta bangunan perkantoran bertingkat di sisi kanan."
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+    />
+    <div class="pahlawan-gelap" aria-hidden="true"></div>
+    <div class="pahlawan-isi mx-auto max-w-5xl px-5">
+      <p
+        class="pahlawan-label m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+      >
+        Analisis data · Kalimantan Timur · 2015–2026
+      </p>
+      <h1 class="mt-4 mb-5 max-w-3xl text-4xl leading-[1.06] md:text-6xl">
+        Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen
+        setahun
+      </h1>
+      <p class="pahlawan-redup m-0 max-w-2xl text-lg leading-relaxed md:text-xl">
+        Hampir seluruhnya dari satu sektor. Dan lonjakan itu sudah berhenti.
+      </p>
+      <p class="pahlawan-redup mt-5 mb-0 text-sm">
+        Data BPS diperbarui terakhir {dataTerbaru ? tanggalPanjang(dataTerbaru) : "—"}
+      </p>
+    </div>
+    <p class="pahlawan-kredit">Foto: Otorita Ibu Kota Nusantara</p>
+  </section>
+
+  <!-- PEMBUKA -->
+  <section class="mx-auto max-w-5xl px-5 pt-14 pb-4">
     <p class="m-0 mb-5 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
       Pemerintah mulai membangun Ibu Kota Nusantara di Kecamatan Sepaku, Kabupaten
       Penajam Paser Utara, pada 2022. Sejak itu, <b style="color:var(--ink)"
@@ -381,27 +476,11 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     </p>
   </section>
 
-  <!-- FOTO PEMBUKA -->
-  <section class="mx-auto max-w-5xl px-5 pt-4 pb-10">
-    <Gambar
-      nama="ikn-sumbu-kebangsaan"
-      lebar={[800, 1400, 2000]}
-      rasio={3840 / 2559}
-      utama={true}
-      alt="Kawasan Sumbu Kebangsaan IKN pada sore hari, dengan Istana Garuda dan Istana Negara di kejauhan serta bangunan perkantoran bertingkat di sisi kanan."
-      keterangan="Kawasan inti IKN di Kecamatan Sepaku, Penajam Paser Utara."
-      kredit="Otorita Ibu Kota Nusantara"
-    />
-  </section>
-
-  <!-- PETA WILAYAH -->
-  <section class="mx-auto max-w-5xl px-5 pb-8">
-    <!-- min-w-0 wajib: anak grid punya min-width:auto bawaan, jadi kolom peta
-         menolak menyusut di bawah lebar SVG-nya dan seluruh halaman ikut bisa
-         digeser mendatar di ponsel. -->
-    <div class="grid gap-8 md:grid-cols-[1fr_15rem] md:items-center">
-      <figure class="chart m-0 min-w-0">
-        <div class="overflow-x-auto" style="--chart-min:460px">
+  <!-- CERITA GULIR -->
+  <section class="gulir mx-auto max-w-6xl px-5 pt-10" aria-label="Cerita: satu sektor menelan ekonomi Penajam Paser Utara">
+    <div class="gulir-grafik">
+      <div class="gulir-panggung">
+        <figure class="chart lapis lapis-peta" data-lapis="peta">
           <p class="sr-table">
             Peta Kalimantan Timur. Kawasan inti IKN berada di Kecamatan Sepaku,
             Kabupaten Penajam Paser Utara, di pesisir selatan provinsi, berbatasan
@@ -409,58 +488,158 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
             kabupaten pembanding tersebar di bagian tengah dan utara provinsi.
           </p>
           <Fragment set:html={svgPeta} />
-        </div>
-      </figure>
+          <ul class="legenda-peta m-0 mt-3 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-sm">
+            {
+              legendaPeta.map((l) => (
+                <li class="flex items-center gap-2" style="color:var(--ink)">
+                  <span
+                    class="inline-block h-3 w-3 rounded-sm"
+                    style={`background:${l.warna}`}
+                    aria-hidden="true"
+                  />
+                  {l.label}
+                </li>
+              ))
+            }
+          </ul>
+          <figcaption class="mt-2 text-xs" style="color:var(--muted)">
+            Batas wilayah: geoBoundaries (BPS via HDX/OCHA), CC BY 3.0 IGO.
+          </figcaption>
+        </figure>
 
-      <div>
-        <div class="mb-6 flex items-start gap-3">
-          <img
-            src="/gambar/logo-nusantara-240.webp"
-            alt="Logo Ibu Kota Nusantara"
-            width="240"
-            height="240"
-            loading="lazy"
-            style="width:52px;height:auto;flex-shrink:0"
-          />
-          <p class="m-0 text-sm leading-relaxed" style="color:var(--muted)">
-            <b style="color:var(--ink)">Ibu Kota Nusantara</b> ditetapkan lewat
-            UU 3/2022 dan dibangun di Kecamatan Sepaku, Penajam Paser Utara.
+        <figure class="chart lapis lapis-konstruksi" data-lapis="konstruksi">
+          <figcaption>
+            <p class="judul-lapis">Porsi sektor konstruksi dalam ekonomi Penajam Paser Utara</p>
+            <p class="m-0 mb-2 text-sm" style="color:var(--muted)">
+              Distribusi PDRB atas dasar harga berlaku, persen
+            </p>
+          </figcaption>
+          <p class="sr-table">
+            Porsi konstruksi di Penajam Paser Utara berkisar {angka(praMin, 0)} sampai
+            {angka(praMaks, 0)} persen pada 2015–2021, lalu naik ke puncak
+            {angka(puncak.nilai, 1)} persen pada {puncak.tahun}.
           </p>
-        </div>
+          <Fragment set:html={svgKonstruksi} />
+          <div class="sr-table">
+            <table>
+              <caption>Porsi sektor konstruksi PPU per tahun</caption>
+              <thead><tr><th scope="col">Tahun</th><th scope="col">Porsi (%)</th></tr></thead>
+              <tbody>
+                {konstruksiPPU.map((d) => <tr><td>{d.tahun}</td><td>{angka(d.nilai, 2)}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </figure>
 
-        <h2 class="mt-0 mb-4 text-base" style="color:var(--ink)">
-          Tiga kelompok yang dibandingkan
-        </h2>
-        <ul class="m-0 list-none p-0">
+        <figure class="lapis lapis-batang m-0" data-lapis="batang">
+          <figcaption class="mb-6">
+            <p class="judul-lapis">Tambahan nilai ekonomi Penajam Paser Utara</p>
+            <p class="m-0 text-sm" style="color:var(--muted)">
+              PDRB atas dasar harga konstan, {riil.tahunAwal} → {riil.tahunAkhir}, miliar rupiah
+            </p>
+          </figcaption>
           {
-            legendaPeta.map((l) => (
-              <li class="mb-4 flex gap-3">
-                <span
-                  class="mt-1.5 inline-block h-3 w-3 shrink-0 rounded-sm"
-                  style={`background:${l.warna}`}
-                  aria-hidden="true"
-                />
-                <span>
-                  <span class="block text-sm" style="color:var(--ink)">
-                    {l.label}
-                  </span>
-                  <span class="block text-sm" style="color:var(--muted)">
-                    {l.ket}
-                  </span>
-                </span>
-              </li>
+            batang.map((b) => (
+              <div class="batang-baris">
+                <div class="batang-label">
+                  <span>{b.label}</span>
+                  <span>+{bulat(b.nilai)}</span>
+                </div>
+                <div class="batang-jalur" aria-hidden="true">
+                  <div class="batang-isi" style={`--lebar:${b.lebar};background:${b.warna}`} />
+                </div>
+              </div>
             ))
           }
-        </ul>
-        <p class="mt-5 mb-0 text-xs leading-relaxed" style="color:var(--muted)">
-          Batas wilayah: geoBoundaries (BPS via HDX/OCHA), CC BY 3.0 IGO.
-        </p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="gulir-langkah">
+      <div class="langkah" data-langkah="1" data-lapis="peta">
+        <div class="kartu">
+          <p>
+            Kalimantan Timur terdiri atas sepuluh kabupaten dan kota. Di banyak
+            daerahnya, tambang adalah sektor terbesar — di Kutai Kartanegara, lebih
+            dari 60 persen ekonominya.
+          </p>
+        </div>
+      </div>
+
+      <div class="langkah" data-langkah="2" data-lapis="peta">
+        <div class="kartu">
+          <p>
+            Pada 2022, pemerintah mulai membangun <b>Ibu Kota Nusantara</b> di
+            Kecamatan Sepaku, Kabupaten Penajam Paser Utara — kabupaten di pesisir
+            selatan{pendudukPPU2021
+              ? ` dengan penduduk sekitar ${bulat(pendudukPPU2021)} ribu jiwa`
+              : ""}.
+          </p>
+          <div class="mt-4 flex items-center gap-3">
+            <img
+              src="/gambar/logo-nusantara-240.webp"
+              alt="Logo Ibu Kota Nusantara"
+              width="240"
+              height="240"
+              loading="lazy"
+              style="width:40px;height:auto"
+            />
+            <span class="text-sm" style="color:var(--muted)">
+              Ditetapkan lewat UU 3/2022
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="langkah" data-langkah="3" data-lapis="peta">
+        <div class="kartu">
+          <p>
+            Untuk mengukur dampaknya, tulisan ini membandingkan tiga kelompok:
+            <b>Penajam Paser Utara</b>, tiga wilayah penyangga di sekitarnya, dan
+            enam kabupaten yang tidak kebagian proyek IKN.
+          </p>
+        </div>
+      </div>
+
+      <div class="langkah" data-langkah="4" data-lapis="konstruksi">
+        <div class="kartu">
+          <p>
+            BPS memecah ekonomi tiap daerah menjadi 17 lapangan usaha. Di Penajam Paser
+            Utara, porsi konstruksi bertahan di kisaran {angka(praMin, 0)} sampai
+            {angka(praMaks, 0)} persen selama tujuh tahun.
+          </p>
+        </div>
+      </div>
+
+      <div class="langkah" data-langkah="5" data-lapis="konstruksi">
+        <div class="kartu">
+          <p>
+            Lalu pembangunan dimulai. Pada {puncak.tahun}, konstruksi menyumbang
+            <b>{angka(puncak.nilai, 1)} persen</b> — lebih dari separuh seluruh nilai
+            ekonomi kabupaten itu datang dari kegiatan membangun.
+          </p>
+        </div>
+      </div>
+
+      <div class="langkah" data-langkah="6" data-lapis="batang">
+        <div class="kartu">
+          <p>
+            Dalam rupiah: antara {riil.tahunAwal} dan {riil.tahunAkhir}, konstruksi
+            menambah <b>{bulat(riil.tambahKonstruksi)} miliar</b> ke ekonomi Penajam
+            Paser Utara.
+          </p>
+          <p>
+            {riil.jumlahSektorLain} lapangan usaha lainnya, digabung, menambah
+            {bulat(riil.tambahLain)} miliar. Sekitar
+            {angka(riil.tambahKonstruksi / riil.tambahLain, 1)} banding satu.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ANGKA KUNCI -->
-  <section class="mx-auto max-w-5xl px-5">
+  <!-- ANGKA KUNCI (rangkuman setelah cerita) -->
+  <section class="mx-auto max-w-5xl px-5 pt-8">
     <div
       class="grid gap-px border-y sm:grid-cols-3"
       style="border-color:var(--rule)"
@@ -496,43 +675,18 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     </div>
   </section>
 
-  <!-- GRAFIK JANGKAR -->
   <article class="mx-auto max-w-5xl px-5">
-    <section class="pt-16">
-      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
-        Setengah ekonomi kabupaten itu adalah kegiatan membangun
-      </h2>
-      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Badan Pusat Statistik memecah PDRB menjadi 18 lapangan usaha — pertanian,
-        pertambangan, perdagangan, konstruksi, dan seterusnya. Sebelum IKN,
-        konstruksi menyumbang sekitar sepersepuluh ekonomi Penajam Paser Utara,
-        porsi yang wajar untuk kabupaten seukuran itu. Pada {puncak.tahun}, porsinya
-        {angka(puncak.nilai, 1)} persen. Lebih dari separuh nilai yang dihasilkan
-        kabupaten tersebut datang dari orang membangun sesuatu.
-      </p>
-
-      <Figure
-        judul="Pangsa sektor konstruksi terhadap PDRB Penajam Paser Utara"
-        sublabel="Distribusi PDRB atas dasar harga berlaku, persen"
-        svg={svgJangkar}
-        ringkasan={`Pangsa konstruksi PPU naik dari sekitar ${angka(konstruksiPPU[0].nilai, 1)} persen pada ${konstruksiPPU[0].tahun} menjadi puncak ${angka(puncak.nilai, 1)} persen pada ${puncak.tahun}.`}
-        catatan="Garis putus-putus menandai pengesahan UU IKN, Februari 2022."
-        kolom={["Tahun", "Pangsa konstruksi (%)"]}
-        baris={konstruksiPPU.map((d) => [d.tahun, d.nilai])}
-      />
-    </section>
-
     <!-- SMALL MULTIPLES -->
     <section class="pt-8">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
-        Sepuluh kabupaten tetangga tidak mengalaminya
+        Sembilan kabupaten dan kota lain tidak mengalaminya
       </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         Angka 20 persen baru berarti kalau ada pembandingnya. Grafik berikut memuat
-        seluruh 11 kabupaten dan kota di Kalimantan Timur dengan skala sumbu yang
-        sama persis. Sepuluh di antaranya bergerak di kisaran 0 sampai 10 persen
-        setahun — kisaran normal untuk daerah di provinsi ini. Penajam Paser Utara
-        menembus 30 persen.
+        kesepuluh kabupaten dan kota di Kalimantan Timur, ditambah angka provinsi
+        secara keseluruhan, dengan skala sumbu yang sama persis. Sembilan daerah lain
+        bergerak di kisaran 0 sampai 10 persen setahun — kisaran normal untuk
+        provinsi ini. Penajam Paser Utara menembus 30 persen.
       </p>
 
       <Figure
@@ -541,7 +695,7 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         svg={svgPanel}
         svgMobile={svgPanelMobile}
         minLebar="540px"
-        ringkasan="Panel kecil laju pertumbuhan 11 kabupaten/kota Kalimantan Timur. Penajam Paser Utara mencapai sekitar 30 persen pada 2023 dan 2024, sementara wilayah lain berada di bawah 10 persen."
+        ringkasan="Panel kecil laju pertumbuhan 10 kabupaten/kota Kalimantan Timur ditambah agregat provinsi. Penajam Paser Utara mencapai sekitar 30 persen pada 2023 dan 2024, sementara wilayah lain berada di bawah 10 persen."
         catatan="Jingga: Penajam Paser Utara. Teal: wilayah penyangga (Balikpapan, Samarinda, Kutai Kartanegara). Abu: kabupaten/kota pembanding."
         kolom={["Wilayah", "Tahun", "Laju (%)"]}
         baris={laju.map((d) => [d.wilayah, d.tahun, d.nilai])}
@@ -694,4 +848,7 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
       </p>
     </section>
   </article>
+  <script>
+    import "../scripts/gulir.ts";
+  </script>
 </Base>

@@ -1,0 +1,357 @@
+/*
+  Hero sinematik + cerita gulir (scrollytelling) halaman utama.
+
+  Prinsip yang dipegang di seluruh berkas ini:
+
+  1. Status BAWAAN = status AKHIR. Tanpa JavaScript (atau sebelum skrip jalan)
+     ketiga grafik tampil bertumpuk dan lengkap: peta berwarna penuh, garis
+     konstruksi utuh, batang terisi. Skrip gulir.ts menambah [data-siap], dan
+     baru setelah itu aturan langkah-demi-langkah di bawah berlaku. Jadi kalau
+     skripnya gagal, pembaca kehilangan animasinya -- bukan isinya.
+
+  2. Grafik TIDAK dirender ulang per langkah. Tiap bagian grafik punya kelas
+     sendiri (className di Plot), dan CSS memutuskan warna/visibilitasnya
+     berdasarkan atribut data-langkah. Peta yang berat dirender sekali saja.
+
+  3. Gerak hanya untuk mengungkap fakta. prefers-reduced-motion sudah
+     mematikan durasi transisi secara global (global.css); di sini tidak ada
+     animasi dekoratif yang berjalan terus.
+*/
+
+/* ===================== HERO ===================== */
+
+.pahlawan {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(90svh, 880px);
+  overflow: hidden;
+  background: #17120c;
+}
+
+.pahlawan-foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* jaga Istana Garuda (kiri atas foto) tetap masuk bingkai di layar tegak */
+  object-position: 32% 36%;
+  animation: pahlawan-masuk 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Gradasi gelap dari bawah: teks putih di atasnya selalu berada di atas
+   lapisan hampir hitam, berapa pun terangnya lampu di foto. */
+.pahlawan-gelap {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to top,
+      rgba(17, 13, 9, 0.96) 0%,
+      rgba(17, 13, 9, 0.88) 38%,
+      /* titik 55-62% adalah ketinggian label kecil di atas judul; di situlah
+         lampu Istana Negara paling terang, jadi lapisannya harus tetap pekat */
+      rgba(17, 13, 9, 0.66) 58%,
+      rgba(17, 13, 9, 0.2) 80%,
+      rgba(17, 13, 9, 0.05) 100%
+    );
+}
+
+.pahlawan-isi {
+  width: 100%;
+  padding-top: 9rem;
+  padding-bottom: 3.5rem;
+  color: #efe6d6;
+}
+
+.pahlawan-isi > * {
+  animation: naik-pelan 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pahlawan-isi > :nth-child(2) { animation-delay: 0.12s; }
+.pahlawan-isi > :nth-child(3) { animation-delay: 0.24s; }
+.pahlawan-isi > :nth-child(4) { animation-delay: 0.36s; }
+
+.pahlawan h1 {
+  color: #fffaf1;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
+}
+
+.pahlawan-label {
+  color: #f0956a; /* jingga yang dicerahkan: 4,5:1 di atas latar gelap */
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+.pahlawan-redup {
+  color: #cfc4b2;
+}
+
+.pahlawan-kredit {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(239, 230, 214, 0.72);
+}
+
+@keyframes pahlawan-masuk {
+  from { transform: scale(1.05); }
+  to { transform: scale(1); }
+}
+@keyframes naik-pelan {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===================== CERITA GULIR ===================== */
+
+/* --- status bawaan (tanpa JS): grafik bertumpuk, langkah di bawahnya --- */
+
+.gulir-grafik .lapis + .lapis {
+  margin-top: 3rem;
+}
+
+/* Grafik di panel gulir harus muat di panel, jadi aturan "lebar minimum +
+   geser mendatar" dari global.css dimatikan di sini. */
+.gulir figure.chart svg {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  /* isi selebar panel: SVG dirender 560px dan diskalakan lewat viewBox */
+  width: 100%;
+  height: auto;
+}
+
+.gulir .judul-lapis {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.gulir .langkah .kartu p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.gulir .langkah .kartu p + p {
+  margin-top: 0.75rem;
+}
+.gulir .langkah .kartu b {
+  color: var(--c-inti);
+}
+
+/* batang rupiah (langkah 6) -- HTML biasa, bukan SVG */
+.batang-baris + .batang-baris {
+  margin-top: 1.5rem;
+}
+.batang-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.batang-label span:last-child {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.batang-jalur {
+  height: 2.6rem;
+  background: color-mix(in srgb, var(--rule) 55%, transparent);
+}
+.batang-isi {
+  height: 100%;
+  width: var(--lebar);
+}
+
+/* label kota & legenda peta: ukuran huruf dinaikkan di layar sempit.
+   Di dalam SVG, font-size CSS dihitung dalam satuan viewBox, jadi angka
+   besar di sini tetap jadi huruf ~11px setelah SVG mengecil ke lebar ponsel. */
+@media (max-width: 767px) {
+  .gulir .lapis-peta svg text { font-size: 21px; }
+  .gulir .lapis-konstruksi svg text { font-size: 17px; }
+}
+
+/* --- status dengan JS: panel menempel, langkah bergulir --- */
+
+.gulir[data-siap] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Di ponsel panel dan langkah menempati sel grid yang SAMA, jadi kartu
+   langkah bergulir melintas di atas grafik yang menempel. */
+.gulir[data-siap] .gulir-grafik,
+.gulir[data-siap] .gulir-langkah {
+  grid-area: 1 / 1;
+}
+
+.gulir[data-siap] .gulir-grafik {
+  /* align-self:start wajib -- tanpa itu item grid merentang setinggi baris
+     dan position:sticky tidak punya ruang untuk bekerja */
+  align-self: start;
+  position: sticky;
+  top: var(--tinggi-kepala, 5rem);
+  /* ponsel: grafik hanya menempati setengah atas layar; kartu langkah
+     diaktifkan di ~60% tinggi layar (lihat gulir.ts), jadi terbaca di
+     bawah grafik alih-alih menutupinya */
+  height: 46svh;
+  z-index: 0;
+}
+
+.gulir[data-siap] .gulir-panggung {
+  position: relative;
+  height: 100%;
+}
+
+.gulir[data-siap] .lapis {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+.gulir[data-siap] .lapis.tampil {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease;
+}
+/* Sisakan ruang untuk judul/legenda di atas-bawah grafik; tanpa batas ini
+   peta yang diperlebar menjorok keluar panel di layar yang pendek. */
+.gulir[data-siap] .lapis svg {
+  max-height: calc(100% - 5.5rem);
+}
+
+.gulir[data-siap] .gulir-langkah {
+  position: relative;
+  z-index: 1;
+  padding: 58svh 0 35svh;
+  pointer-events: none;
+}
+.gulir[data-siap] .langkah {
+  min-height: 95svh;
+  display: flex;
+  align-items: flex-start;
+}
+.gulir[data-siap] .kartu p {
+  font-size: 1.05rem;
+}
+.gulir[data-siap] .kartu {
+  pointer-events: auto;
+  max-width: 28rem;
+  padding: 1rem 1.15rem;
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  border: 1px solid var(--rule);
+  box-shadow: 0 10px 30px -12px rgba(23, 20, 15, 0.25);
+}
+
+@media (min-width: 768px) {
+  .gulir[data-siap] {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: 3.5rem;
+  }
+  .gulir[data-siap] .gulir-grafik {
+    grid-area: 1 / 1;
+    height: calc(100svh - var(--tinggi-kepala, 4rem) - 2rem);
+  }
+  .gulir[data-siap] .gulir-langkah {
+    grid-area: 1 / 2;
+    padding: 32svh 0 45svh;
+  }
+  .gulir[data-siap] .langkah {
+    min-height: 85svh;
+    align-items: center;
+  }
+  /* di layar lebar kartu tidak perlu latar: teks berdiri di kolomnya sendiri,
+     dan langkah yang tidak aktif meredup supaya mata tahu mana yang dibaca */
+  .gulir[data-siap] .kartu {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    opacity: 0.28;
+    transition: opacity 0.45s ease;
+  }
+  .gulir[data-siap] .langkah.aktif .kartu {
+    opacity: 1;
+  }
+  .gulir[data-siap] .kartu p {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- peta: warna per langkah --- */
+
+.gulir[data-siap] :is(.w-kontrol, .w-ring, .w-inti) {
+  transition: fill 0.8s ease, fill-opacity 0.8s ease, stroke 0.8s ease;
+}
+/* langkah 1: provinsi polos, satu warna netral */
+.gulir[data-siap][data-langkah="1"] :is(.w-kontrol, .w-ring, .w-inti),
+/* langkah 2: hanya PPU yang menyala */
+.gulir[data-siap][data-langkah="2"] :is(.w-kontrol, .w-ring) {
+  fill: #c9c0b0;
+  fill-opacity: 0.6;
+}
+.gulir[data-siap][data-langkah="1"] .w-inti {
+  stroke: var(--paper);
+}
+
+.gulir[data-siap] :is(.w-sepaku, .w-label-sepaku, .w-titik-kota, .w-label-kota, .legenda-peta) {
+  transition: opacity 0.6s ease;
+}
+.gulir[data-siap][data-langkah="1"] :is(.w-sepaku, .w-label-sepaku),
+.gulir[data-siap]:is([data-langkah="1"], [data-langkah="2"])
+  :is(.w-titik-kota, .w-label-kota, .legenda-peta) {
+  opacity: 0;
+}
+
+/* --- grafik konstruksi: garis pasca-2021 "tergambar" di langkah 5 --- */
+
+.gulir[data-siap] .k-pasca-garis path {
+  /* pathLength="1" disuntikkan saat build, jadi panjang garis = 1 satuan */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.gulir[data-siap] :is(.k-pasca-area, .k-puncak, .k-garis-ikn) {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.gulir[data-siap][data-langkah="5"] .k-pasca-garis path {
+  stroke-dashoffset: 0;
+}
+.gulir[data-siap][data-langkah="5"] .k-garis-ikn {
+  opacity: 1;
+}
+.gulir[data-siap][data-langkah="5"] .k-pasca-area {
+  opacity: 1;
+  transition-delay: 0.9s;
+}
+.gulir[data-siap][data-langkah="5"] .k-puncak {
+  opacity: 1;
+  transition-delay: 1.5s;
+}
+
+/* --- batang rupiah: terisi di langkah 6 --- */
+
+.gulir[data-siap] .batang-isi {
+  width: 0;
+  transition: width 1.3s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.gulir[data-siap][data-langkah="6"] .batang-isi {
+  width: var(--lebar);
+}
+.gulir[data-siap][data-langkah="6"] .batang-baris + .batang-baris .batang-isi {
+  transition-delay: 0.35s;
+}
