@@ -1,0 +1,26 @@
+{
+  "name": "efek-nusantara-video",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Video naratif Efek Nusantara (Remotion), dibangun dari data yang sama dengan situs",
+  "scripts": {
+    "data": "python siapkan.py",
+    "vtt": "python buat_vtt.py out/efek-nusantara.vtt",
+    "studio": "remotion studio",
+    "render": "remotion render EfekNusantara out/efek-nusantara.mp4",
+    "still": "remotion still EfekNusantara out/cuplikan.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "@remotion/google-fonts": "4.0.290",
+    "d3-geo": "^3.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.290"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.0",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,528 @@
+/**
+ * Ketujuh adegan + kartu penutup.
+ *
+ * Setiap animasi dipicu oleh saatKata(segmen, kata): angka muncul tepat saat
+ * narator menyebutnya. Kalau suara dibuat ulang dengan tempo berbeda, animasi
+ * ikut bergeser sendiri -- tidak ada detik yang diketik tangan.
+ */
+import React from "react";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { geoMercator, geoPath } from "d3-geo";
+import data from "../data.json";
+import kaltim from "../kaltim.json";
+import { Adegan, Label, progres } from "../Adegan";
+import { F, FPS, W, angka, saatKata, segmen } from "../tema";
+
+const LEBAR = 1920;
+const TINGGI = 1080;
+
+// ===================== 1. PEMBUKA =====================
+
+export const Pembuka: React.FC = () => {
+  const f = useCurrentFrame();
+  const s = segmen("pembuka");
+  const zum = interpolate(f, [0, s.panjang], [1.08, 1]);
+  const judul = progres(f, 8, 40);
+  const tanya = progres(f, saatKata("pembuka", "Apa"), saatKata("pembuka", "Apa") + 20);
+  return (
+    <Adegan id="pembuka" gelap>
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <Img
+          src={staticFile("foto/ikn.webp")}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "35% 35%",
+            transform: `scale(${zum})`,
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(to top, rgba(17,13,9,.94) 0%, rgba(17,13,9,.75) 38%, rgba(17,13,9,.3) 70%, rgba(17,13,9,.1) 100%)",
+          }}
+        />
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: 140, right: 140, bottom: 250 }}>
+        <Label warna="#f0956a" style={{ opacity: judul }}>
+          Analisis data · Kalimantan Timur
+        </Label>
+        <div
+          style={{
+            fontFamily: F.display,
+            fontWeight: 600,
+            fontSize: 150,
+            lineHeight: 1,
+            color: "#fffaf1",
+            marginTop: 24,
+            opacity: judul,
+            transform: `translateY(${(1 - judul) * 30}px)`,
+          }}
+        >
+          Efek Nusantara
+        </div>
+        <div
+          style={{
+            fontFamily: F.teks,
+            fontSize: 44,
+            color: "#e8dcc8",
+            marginTop: 28,
+            opacity: tanya,
+            transform: `translateY(${(1 - tanya) * 20}px)`,
+          }}
+        >
+          Dampak pembangunan IKN pada ekonomi Kalimantan Timur
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          right: 40,
+          top: 30,
+          fontFamily: F.teks,
+          fontSize: 20,
+          color: "rgba(239,230,214,.7)",
+        }}
+      >
+        Foto: Otorita Ibu Kota Nusantara
+      </div>
+    </Adegan>
+  );
+};
+
+// ===================== 2. PETA =====================
+
+type Fitur = { properties: { id: string; nama: string }; geometry: unknown };
+const fitur = (kaltim as { features: Fitur[] }).features;
+const PPU = "6409";
+
+export const Peta: React.FC = () => {
+  const f = useCurrentFrame();
+  const proyeksi = geoMercator().fitSize([820, 860], kaltim as never);
+  const jalur = geoPath(proyeksi);
+  const nyala = progres(f, saatKata("peta", "Penajam"), saatKata("peta", "Penajam") + 18);
+  const angkaMuncul = progres(f, saatKata("peta", "0,28"), saatKata("peta", "0,28") + 15);
+  const peta = progres(f, 0, 30);
+
+  const campur = (a: string, b: string, t: number) => {
+    const h = (x: string) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
+    const [ra, ga, ba] = h(a);
+    const [rb, gb, bb] = h(b);
+    return `rgb(${ra + (rb - ra) * t},${ga + (gb - ga) * t},${ba + (bb - ba) * t})`;
+  };
+
+  return (
+    <Adegan id="peta">
+      <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0 }}>
+        <g transform="translate(200,80)" opacity={peta}>
+          {fitur.map((ft) => {
+            const ini = ft.properties.id === PPU;
+            return (
+              <path
+                key={ft.properties.id}
+                d={jalur(ft as never) ?? ""}
+                fill={ini ? campur(W.netral, W.inti, nyala) : W.netral}
+                stroke={W.kertas}
+                strokeWidth={1.5}
+              />
+            );
+          })}
+        </g>
+      </svg>
+      <div style={{ position: "absolute", left: 1120, top: 300, width: 680 }}>
+        <Label style={{ opacity: nyala }}>Penajam Paser Utara</Label>
+        <div
+          style={{
+            fontFamily: F.teks,
+            fontSize: 30,
+            color: W.redup,
+            marginTop: 30,
+            opacity: angkaMuncul,
+          }}
+        >
+          pertumbuhan ekonomi per tahun, 2015–2021
+        </div>
+        <div
+          style={{
+            fontFamily: F.display,
+            fontWeight: 600,
+            fontSize: 200,
+            lineHeight: 1,
+            color: W.tinta,
+            marginTop: 8,
+            opacity: angkaMuncul,
+            transform: `translateY(${(1 - angkaMuncul) * 24}px)`,
+          }}
+        >
+          {angka(data.lajuPra, 2)}%
+        </div>
+      </div>
+    </Adegan>
+  );
+};
+
+// ===================== 3. LONJAKAN =====================
+
+export const Lonjakan: React.FC = () => {
+  const f = useCurrentFrame();
+  const x0 = 220;
+  const x1 = 1700;
+  const maks = 25;
+  const sx = (v: number) => x0 + (Math.max(-2, Math.min(maks, v)) / maks) * (x1 - x0);
+  const y = 520;
+
+  const tPPU = progres(f, saatKata("lonjakan", "melonjak"), saatKata("lonjakan", "persen") + 6);
+  const tLain = progres(f, saatKata("lonjakan", "Sembilan"), saatKata("lonjakan", "lainnya") + 6);
+  const tGaris = progres(f, saatKata("lonjakan", "10,2"), saatKata("lonjakan", "10,2") + 15);
+  const muncul = progres(f, 0, 25);
+
+  const ppu = data.wilayahPasca.find((w) => w.id === PPU)!;
+  const nilaiPPU = ppu.pra + (ppu.pasca - ppu.pra) * tPPU;
+
+  return (
+    <Adegan id="lonjakan">
+      <div style={{ position: "absolute", left: x0, top: 150 }}>
+        <Label>Rata-rata pertumbuhan per tahun, sesudah 2022</Label>
+        <div style={{ fontFamily: F.teks, fontSize: 30, color: W.redup, marginTop: 14 }}>
+          tiap titik satu kabupaten/kota · bergerak dari rata-rata 2015–2021
+        </div>
+      </div>
+      <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0, opacity: muncul }}>
+        <line x1={x0} x2={x1} y1={y} y2={y} stroke={W.garis} strokeWidth={2} />
+        {[0, 5, 10, 15, 20, 25].map((v) => (
+          <g key={v}>
+            <line x1={sx(v)} x2={sx(v)} y1={y - 8} y2={y + 8} stroke={W.garis} strokeWidth={2} />
+            <text x={sx(v)} y={y + 52} textAnchor="middle" fontFamily={F.teks} fontSize={26} fill={W.redup}>
+              {v}%
+            </text>
+          </g>
+        ))}
+        {/* garis acuan: laju TAHUNAN tertinggi daerah lain -- ukuran berbeda dari titik
+            (rata-rata), jadi labelnya menyebut itu terang-terangan */}
+        <g opacity={tGaris}>
+          <line
+            x1={sx(data.lajuLainMaks)}
+            x2={sx(data.lajuLainMaks)}
+            y1={y - 170}
+            y2={y + 20}
+            stroke={W.redup}
+            strokeDasharray="6 8"
+            strokeWidth={2}
+          />
+          <text x={sx(data.lajuLainMaks) + 12} y={y - 150} fontFamily={F.teks} fontSize={24} fill={W.redup}>
+            {`tahun terbaik daerah lain: ${angka(data.lajuLainMaks, 1)}%`}
+          </text>
+        </g>
+        {data.wilayahPasca
+          .filter((w) => w.id !== PPU)
+          .map((w) => {
+            const v = w.pra + (w.pasca - w.pra) * tLain;
+            return (
+              <circle
+                key={w.id}
+                cx={sx(v)}
+                cy={y}
+                r={16}
+                fill={w.grup.startsWith("perlakuan") ? W.ring : W.kontrol}
+                fillOpacity={0.75}
+                stroke={W.kertas}
+                strokeWidth={2}
+              />
+            );
+          })}
+        <circle cx={sx(nilaiPPU)} cy={y} r={26} fill={W.inti} stroke={W.kertas} strokeWidth={3} />
+        <text
+          x={sx(nilaiPPU)}
+          y={y - 56}
+          textAnchor="middle"
+          fontFamily={F.display}
+          fontWeight={600}
+          fontSize={72}
+          fill={W.inti}
+        >
+          {angka(nilaiPPU, 1)}%
+        </text>
+        <text
+          x={sx(nilaiPPU)}
+          y={y + 100}
+          textAnchor="middle"
+          fontFamily={F.teks}
+          fontWeight={600}
+          fontSize={28}
+          fill={W.inti}
+        >
+          Penajam Paser Utara
+        </text>
+      </svg>
+    </Adegan>
+  );
+};
+
+// ===================== grafik garis bersama =====================
+
+type Titik = { x: number; y: number };
+const jalurGaris = (t: Titik[]) => t.map((p, i) => `${i ? "L" : "M"}${p.x},${p.y}`).join("");
+
+// ===================== 4. KONSTRUKSI =====================
+
+export const Konstruksi: React.FC = () => {
+  const f = useCurrentFrame();
+  const x0 = 260;
+  const x1 = 1560;
+  const yb = 860;
+  const yt = 230;
+  const tahun = data.konstruksi.map((d) => d.tahun);
+  const tMin = Math.min(...tahun);
+  const tMaks = Math.max(...tahun);
+  const sx = (t: number) => x0 + ((t - tMin) / (tMaks - tMin)) * (x1 - x0);
+  const sy = (v: number) => yb - (v / 60) * (yb - yt);
+
+  const pra = data.konstruksi.filter((d) => d.tahun <= 2021).map((d) => ({ x: sx(d.tahun), y: sy(d.nilai) }));
+  const pasca = data.konstruksi.filter((d) => d.tahun >= 2021).map((d) => ({ x: sx(d.tahun), y: sy(d.nilai) }));
+
+  const gPra = progres(f, saatKata("konstruksi", "Porsi"), saatKata("konstruksi", "dari", 1));
+  const gPasca = progres(f, saatKata("konstruksi", "menjadi"), saatKata("konstruksi", "pada") + 8);
+  const sumbu = progres(f, 0, 25);
+  const puncak = data.puncak;
+  const nilaiPuncak = 15 + (puncak.nilai - 15) * gPasca;
+
+  return (
+    <Adegan id="konstruksi">
+      <div style={{ position: "absolute", left: x0, top: 110 }}>
+        <Label>Porsi konstruksi dalam ekonomi Penajam Paser Utara</Label>
+      </div>
+      <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0 }}>
+        <g opacity={sumbu}>
+          {[0, 10, 20, 30, 40, 50, 60].map((v) => (
+            <g key={v}>
+              <line x1={x0} x2={x1} y1={sy(v)} y2={sy(v)} stroke={W.garis} strokeWidth={1.5} />
+              <text x={x0 - 18} y={sy(v) + 9} textAnchor="end" fontFamily={F.teks} fontSize={26} fill={W.redup}>
+                {v}%
+              </text>
+            </g>
+          ))}
+          {tahun
+            .filter((t) => t % 2 === 1 || t === tMaks)
+            .map((t) => (
+              <text key={t} x={sx(t)} y={yb + 46} textAnchor="middle" fontFamily={F.teks} fontSize={26} fill={W.redup}>
+                {t}
+              </text>
+            ))}
+          <line x1={sx(2022)} x2={sx(2022)} y1={yt - 10} y2={yb} stroke={W.redup} strokeDasharray="6 8" strokeWidth={2} />
+          {/* label di KIRI garis: sisi kanan atas dipakai angka puncak 52,5% */}
+          <text x={sx(2022) - 14} y={yt + 14} textAnchor="end" fontFamily={F.teks} fontSize={24} fill={W.redup}>
+            UU IKN disahkan
+          </text>
+        </g>
+        <path d={jalurGaris(pra)} fill="none" stroke={W.inti} strokeWidth={6} pathLength={1}
+          strokeDasharray={1} strokeDashoffset={1 - gPra} strokeLinecap="round" />
+        <path d={jalurGaris(pasca)} fill="none" stroke={W.inti} strokeWidth={6} pathLength={1}
+          strokeDasharray={1} strokeDashoffset={1 - gPasca} strokeLinecap="round" />
+        <g opacity={gPasca}>
+          <circle cx={sx(puncak.tahun)} cy={sy(puncak.nilai)} r={11} fill={W.inti} />
+          <text x={sx(puncak.tahun)} y={sy(puncak.nilai) - 32} textAnchor="middle" fontFamily={F.display}
+            fontWeight={600} fontSize={64} fill={W.inti}>
+            {angka(nilaiPuncak, 1)}%
+          </text>
+        </g>
+      </svg>
+    </Adegan>
+  );
+};
+
+// ===================== 5. RUPIAH =====================
+
+export const Rupiah: React.FC = () => {
+  const f = useCurrentFrame();
+  const maks = Math.max(data.tambahKonstruksi, data.tambahLain);
+  const lebar = 1300;
+  const tK = progres(f, saatKata("rupiah", "konstruksi"), saatKata("rupiah", "triliun") + 10);
+  const tL = progres(f, saatKata("rupiah", "Enam"), saatKata("rupiah", "triliun", 1) + 10);
+  const baris = [
+    { label: "Konstruksi", nilai: data.tambahKonstruksi, warna: W.inti, t: tK },
+    { label: `${data.jumlahSektorLain} lapangan usaha lain, digabung`, nilai: data.tambahLain, warna: W.ring, t: tL },
+  ];
+  return (
+    <Adegan id="rupiah">
+      <div style={{ position: "absolute", left: 260, top: 200, width: lebar }}>
+        <Label>{`Tambahan nilai ekonomi Penajam Paser Utara, 2021–${data.tahunAkhirRiil}`}</Label>
+        <div style={{ fontFamily: F.teks, fontSize: 28, color: W.redup, marginTop: 12 }}>
+          harga konstan, sehingga kenaikan harga tidak ikut terhitung
+        </div>
+        {baris.map((b) => (
+          <div key={b.label} style={{ marginTop: 80, opacity: Math.min(1, b.t * 3) }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+              <span style={{ fontFamily: F.teks, fontSize: 34, color: W.tinta }}>{b.label}</span>
+              <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 64, color: b.warna }}>
+                +Rp{angka((b.nilai / 1000) * b.t, 2)} triliun
+              </span>
+            </div>
+            <div style={{ height: 70, background: "rgba(221,212,198,.55)", marginTop: 14 }}>
+              <div style={{ height: "100%", width: `${(b.nilai / maks) * 100 * b.t}%`, background: b.warna }} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </Adegan>
+  );
+};
+
+// ===================== 6. MOMENTUM =====================
+
+export const Momentum: React.FC = () => {
+  const f = useCurrentFrame();
+  const x0 = 260;
+  const x1 = 1560;
+  const yb = 840;
+  const yt = 230;
+  const tMin = data.yoy[0].t;
+  const tMaks = data.yoy[data.yoy.length - 1].t;
+  const sx = (t: number) => x0 + ((t - tMin) / (tMaks - tMin)) * (x1 - x0);
+  const sy = (v: number) => yb - (v / 50) * (yb - yt);
+  const titik = data.yoy.map((d) => ({ x: sx(d.t), y: sy(d.nilai) }));
+
+  const gambar = progres(f, 10, saatKata("momentum", "berhenti") + 20);
+  const tAwal = progres(f, saatKata("momentum", "awal"), saatKata("momentum", "awal") + 15);
+  const tAkhir = progres(f, saatKata("momentum", "0,2"), saatKata("momentum", "0,2") + 15);
+  const a = data.awal2025;
+  const z = data.akhir2025;
+  const tahun = [...new Set(data.yoy.map((d) => d.tahun))];
+
+  return (
+    <Adegan id="momentum">
+      <div style={{ position: "absolute", left: x0, top: 110 }}>
+        <Label>Pertumbuhan ekonomi PPU per triwulan</Label>
+        <div style={{ fontFamily: F.teks, fontSize: 28, color: W.redup, marginTop: 12 }}>
+          dibanding triwulan yang sama tahun sebelumnya
+        </div>
+      </div>
+      <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0 }}>
+        {[0, 10, 20, 30, 40, 50].map((v) => (
+          <g key={v}>
+            <line x1={x0} x2={x1} y1={sy(v)} y2={sy(v)} stroke={W.garis} strokeWidth={1.5} />
+            <text x={x0 - 18} y={sy(v) + 9} textAnchor="end" fontFamily={F.teks} fontSize={26} fill={W.redup}>
+              {v}%
+            </text>
+          </g>
+        ))}
+        {tahun.map((t) => (
+          <text key={t} x={sx(t)} y={yb + 46} textAnchor="middle" fontFamily={F.teks} fontSize={26} fill={W.redup}>
+            {t}
+          </text>
+        ))}
+        <path d={jalurGaris(titik)} fill="none" stroke={W.inti} strokeWidth={6} pathLength={1}
+          strokeDasharray={1} strokeDashoffset={1 - gambar} strokeLinejoin="round" strokeLinecap="round" />
+        <g opacity={tAwal}>
+          <circle cx={sx(a.t)} cy={sy(a.nilai)} r={12} fill={W.inti} />
+          <text x={sx(a.t)} y={sy(a.nilai) - 30} textAnchor="middle" fontFamily={F.display} fontWeight={600}
+            fontSize={56} fill={W.inti}>{angka(a.nilai, 1)}%</text>
+          <text x={sx(a.t)} y={sy(a.nilai) - 92} textAnchor="middle" fontFamily={F.teks} fontSize={24}
+            fill={W.redup}>{a.label}</text>
+        </g>
+        {/* label di KIRI titik: di kanannya garis naik lagi ke triwulan berikutnya */}
+        <g opacity={tAkhir}>
+          <circle cx={sx(z.t)} cy={sy(z.nilai)} r={12} fill={W.inti} />
+          <text x={sx(z.t) - 26} y={sy(z.nilai) - 30} textAnchor="end" fontFamily={F.display} fontWeight={600}
+            fontSize={56} fill={W.inti}>{angka(z.nilai, 1)}%</text>
+          <text x={sx(z.t) - 26} y={sy(z.nilai) - 92} textAnchor="end" fontFamily={F.teks} fontSize={24}
+            fill={W.redup}>{z.label}</text>
+        </g>
+      </svg>
+    </Adegan>
+  );
+};
+
+// ===================== 7. PENUTUP =====================
+
+export const Penutup: React.FC = () => {
+  const f = useCurrentFrame();
+  const x0 = 260;
+  const x1 = 1560;
+  const yb = 760;
+  const yt = 300;
+  const lv = data.level;
+  const tMin = lv[0].t;
+  const tMaks = lv[lv.length - 1].t;
+  const vMaks = Math.max(...lv.map((d) => d.nilai)) * 1.1;
+  const sx = (t: number) => x0 + ((t - tMin) / (tMaks - tMin)) * (x1 - x0);
+  const sy = (v: number) => yb - (v / vMaks) * (yb - yt);
+  const titik = lv.map((d) => ({ x: sx(d.t), y: sy(d.nilai) }));
+  const area = `${jalurGaris(titik)}L${x1},${yb}L${x0},${yb}Z`;
+
+  const gambar = progres(f, 10, saatKata("penutup", "bertambah") + 10);
+  const redup = interpolate(
+    f,
+    [saatKata("penutup", "Pertanyaannya") - 10, saatKata("penutup", "Pertanyaannya") + 10],
+    [1, 0.18],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const tanya = progres(f, saatKata("penutup", "Pertanyaannya"), saatKata("penutup", "Pertanyaannya") + 20);
+
+  return (
+    <Adegan id="penutup">
+      <div style={{ opacity: redup }}>
+        <div style={{ position: "absolute", left: x0, top: 170 }}>
+          <Label>Nilai ekonomi PPU per triwulan (harga konstan)</Label>
+        </div>
+        <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0 }}>
+          <path d={area} fill={W.inti} fillOpacity={0.12 * gambar} />
+          <path d={jalurGaris(titik)} fill="none" stroke={W.inti} strokeWidth={6} pathLength={1}
+            strokeDasharray={1} strokeDashoffset={1 - gambar} strokeLinejoin="round" />
+          <line x1={x0} x2={x1} y1={yb} y2={yb} stroke={W.garis} strokeWidth={2} />
+          {[...new Set(lv.map((d) => d.tahun))].map((t) => (
+            <text key={t} x={sx(t)} y={yb + 46} textAnchor="middle" fontFamily={F.teks} fontSize={26} fill={W.redup}>
+              {t}
+            </text>
+          ))}
+        </svg>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 160,
+          right: 160,
+          top: 380,
+          textAlign: "center",
+          fontFamily: F.display,
+          fontWeight: 600,
+          fontSize: 92,
+          lineHeight: 1.12,
+          color: W.tinta,
+          opacity: tanya,
+          transform: `translateY(${(1 - tanya) * 24}px)`,
+        }}
+      >
+        Apakah ukuran barunya bertahan setelah proyeknya selesai?
+      </div>
+    </Adegan>
+  );
+};
+
+// ===================== KARTU PENUTUP (tanpa narasi) =====================
+
+export const Kredit: React.FC = () => {
+  const f = useCurrentFrame();
+  const muncul = progres(f, 0, 20);
+  const baris = (teks: string, ukuran = 30, warna = W.redup) => (
+    <div style={{ fontFamily: F.teks, fontSize: ukuran, color: warna, marginTop: 18 }}>{teks}</div>
+  );
+  return (
+    <AbsoluteFill style={{ background: W.kertas, justifyContent: "center", alignItems: "center", opacity: muncul }}>
+      <div style={{ textAlign: "center" }}>
+        <div style={{ fontFamily: F.display, fontWeight: 600, fontSize: 110, color: W.tinta }}>Efek Nusantara</div>
+        {baris("Analisis deskriptif, bukan bukti sebab-akibat. Metode dan keterbatasannya ada di situs.", 32, W.tinta)}
+        <div style={{ height: 40 }} />
+        {baris("Sumber data: Badan Pusat Statistik")}
+        {baris("Foto: Otorita Ibu Kota Nusantara · Batas wilayah: geoBoundaries (CC BY 3.0 IGO)")}
+        {baris("Narasi: suara sintetis")}
+        <div style={{ fontFamily: F.mono, fontSize: 28, color: W.inti, marginTop: 46 }}>
+          github.com/ENDUGI1/nusantara-effect
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// dipakai Video.tsx untuk durasi kartu penutup
+export const DETIK_KREDIT = FPS;

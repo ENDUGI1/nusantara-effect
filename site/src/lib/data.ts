@@ -215,3 +215,17 @@ export function pertumbuhanSektorRiil(wilayahId: string, tahunAwal = 2021) {
     tambahLain,
   };
 }
+
+/**
+ * Transkrip video, disusun dari kata-kata yang BENAR-BENAR diucapkan narator
+ * (stempel waktu ElevenLabs di video/src/narasi.json) -- bukan dari naskah.
+ * Kalau naskah diubah tapi suaranya belum dibuat ulang, transkrip ini tetap
+ * cocok dengan apa yang terdengar.
+ */
+export function transkripVideo(): string[] {
+  const p = resolve(REPO_ROOT, "video/src/narasi.json");
+  const segmen = JSON.parse(readFileSync(p, "utf-8")) as { kata: [string, number, number][] }[];
+  return segmen.map((s) =>
+    s.kata.map((k) => k[0]).join(" "),
+  );
+}

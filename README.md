@@ -68,6 +68,8 @@ data/staging/       facts_long.csv + rejects.csv
 data/curated/       perbandingan_wilayah.csv, triwulanan.csv, komposisi_sektor.csv
 data/catalog/       katalog variabel per domain (referensi)
 site/               situs Astro (baca CSV saat build)
+video/              video naratif 1 menit 46 detik (Remotion + narasi ElevenLabs),
+                    dibangun dari data yang sama; lihat video/README.md
 ```
 
 `docs/` (ToU BPS bertanda tangan) dan `.agents/` sengaja tidak masuk repo —

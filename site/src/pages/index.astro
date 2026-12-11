@@ -17,6 +17,7 @@ import {
   pertumbuhanSektorRiil,
   CORE_ID,
   pipelineStats,
+  transkripVideo,
 } from "../lib/data";
 import { angka, bulat, tanggalPanjang } from "../lib/format";
 import "../styles/cerita.css";
@@ -38,6 +39,7 @@ const tahunAxis = { label: null, tickFormat: (d: number) => String(d), ticks: 5 
    tanggal build -- yang penting bagi pembaca adalah kapan BPS memperbarui
    angkanya, bukan kapan situs ini dibangun ulang. */
 const dataTerbaru = pipelineStats().lastUpdate;
+const transkrip = transkripVideo();
 
 /* ===== 0. Cerita gulir: peta + konstruksi + batang rupiah =====
    Ketiga grafik ini membentuk satu cerita yang terungkap langkah demi langkah
@@ -486,6 +488,11 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
       <b style="color:var(--ink)">apakah masih berlangsung</b>. Seluruh angkanya
       berasal dari Badan Pusat Statistik.
     </p>
+    <p class="mt-6 mb-0">
+      <a href="#video" class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
+        >Lebih suka menonton? Versi video, 1 menit 46 detik ↓</a
+      >
+    </p>
   </section>
 
   <!-- CERITA GULIR -->
@@ -833,6 +840,39 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
           >Lihat kapan persisnya momentum berbalik →</a
         >
       </p>
+    </section>
+
+    <!-- VIDEO NARATIF -->
+    <section id="video" class="mt-16 border-t pt-12" style="border-color:var(--rule);scroll-margin-top:5rem">
+      <h2 class="mt-0 mb-2 max-w-2xl text-3xl">Versi video</h2>
+      <p class="mt-0 mb-6 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Temuan yang sama dalam 1 menit 46 detik, dengan narasi dan teks terjemahan.
+        Setiap angka yang diucapkan dihitung dari data yang sama dengan halaman ini.
+      </p>
+      {/* preload="none": berkas 14 MB tidak diunduh sampai pembaca menekan putar */}
+      <video
+        controls
+        preload="none"
+        playsinline
+        poster="/video/sampul.webp"
+        width="1920"
+        height="1080"
+        style="display:block;width:100%;height:auto;background:#17120c"
+      >
+        <source src="/video/efek-nusantara.mp4" type="video/mp4" />
+        Peramban ini tidak dapat memutar video.
+        <a href="/video/efek-nusantara.mp4">Unduh videonya</a>.
+      </video>
+      <p class="mt-2 mb-0 text-sm" style="color:var(--muted)">
+        Teks terjemahan sudah tertanam di video. Narasi memakai suara sintetis. Foto
+        pembuka: Otorita Ibu Kota Nusantara.
+      </p>
+      <details class="mt-5">
+        <summary class="cursor-pointer text-sm" style="color:var(--c-inti)">Baca transkrip</summary>
+        <div class="mt-3 max-w-2xl space-y-3 leading-relaxed" style="color:var(--ink)">
+          {transkrip.map((paragraf) => <p class="m-0">{paragraf}</p>)}
+        </div>
+      </details>
     </section>
 
     <!-- PENUTUP -->

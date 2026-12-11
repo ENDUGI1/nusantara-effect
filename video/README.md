@@ -1,0 +1,59 @@
+# Video naratif — Efek Nusantara
+
+Video ±1 menit 46 detik yang merangkum temuan situs, dibangun dengan
+[Remotion](https://www.remotion.dev) dari **data yang sama** dengan situs.
+Narasi berbahasa Indonesia dibuat dengan suara sintetis ElevenLabs.
+
+## Prinsip
+
+- **Naskah tidak diketik tangan.** `siapkan.py` menghitung setiap angka yang
+  diucapkan narator langsung dari `data/curated/`, dengan logika yang sama
+  dengan situs. Angka di video tidak bisa berbeda dengan angka di situs.
+- **Animasi dipicu kata, bukan detik.** ElevenLabs mengembalikan stempel waktu
+  per kata (`src/narasi.json`). Fungsi `saatKata()` di `src/tema.ts` membuat
+  angka muncul tepat saat narator menyebutnya. Kalau suara dibuat ulang dengan
+  tempo berbeda, animasi ikut bergeser sendiri.
+- **Teks terjemahan kata demi kata** di setiap adegan, karena video di media
+  sosial kebanyakan diputar tanpa suara. Situs memakai versi WebVTT-nya
+  (`buat_vtt.py`) untuk pemutar video.
+
+## Struktur
+
+```
+siapkan.py        data + naskah narasi -> src/data.json
+buat_vtt.py       teks terjemahan WebVTT untuk pemutar video di situs
+src/tema.ts       warna, huruf, jadwal adegan dari durasi narasi, saatKata()
+src/Adegan.tsx    pembungkus adegan: transisi, suara, teks terjemahan
+src/adegan/       tujuh adegan + kartu penutup
+src/narasi.json   durasi + stempel waktu kata per segmen (dari ElevenLabs)
+src/kaltim.json   batas wilayah (salinan site/src/data/kaltim.geojson)
+public/narasi/    tujuh berkas MP3 narasi
+public/foto/      foto pembuka (Otorita Ibu Kota Nusantara)
+```
+
+## Membuat ulang
+
+```bash
+npm install
+npm run studio                      # pratinjau di browser
+npm run render                      # -> out/efek-nusantara.mp4
+python buat_vtt.py out/efek-nusantara.vtt
+```
+
+## Setelah data BPS baru masuk
+
+1. Jalankan pipeline situs (`extract_ikn.py`, `transform_ikn.py`, `analyze_ikn.py`).
+2. `python siapkan.py` — periksa naskah yang dicetak. Kalau angkanya berubah,
+   kalimatnya mungkin perlu disesuaikan (mis. "lonjakan itu sudah berhenti"
+   belum tentu tetap benar).
+3. Buat ulang suara untuk segmen yang angkanya berubah saja (biaya ElevenLabs
+   ±1 kredit per karakter; seluruh naskah ±1.100 kredit), unduh MP3-nya ke
+   `public/narasi/<id>.mp3`, dan perbarui stempel waktu kata segmen itu di
+   `src/narasi.json`.
+4. Render ulang.
+
+Suara: "Vivan" (ElevenLabs, model eleven_v4). Narasi diumumkan sebagai suara
+sintetis di kartu penutup.
+
+Lisensi Remotion: gratis untuk perorangan dan perusahaan kecil; lihat
+[remotion.dev/license](https://www.remotion.dev/license).

@@ -1,0 +1,396 @@
+{
+ "lajuPra": 0.28,
+ "lajuPasca": 20.27,
+ "lajuLainMaks": 10.24,
+ "wilayahPasca": [
+  {
+   "id": "6474",
+   "nama": "Bontang",
+   "pra": -0.55,
+   "pasca": 1.83,
+   "grup": "kontrol"
+  },
+  {
+   "id": "6401",
+   "nama": "Paser",
+   "pra": 0.79,
+   "pasca": 2.46,
+   "grup": "kontrol"
+  },
+  {
+   "id": "6411",
+   "nama": "Mahakam Ulu",
+   "pra": 3.28,
+   "pasca": 3.1,
+   "grup": "kontrol"
+  },
+  {
+   "id": "6403",
+   "nama": "Kutai Kartanegara",
+   "pra": -0.42,
+   "pasca": 4.47,
+   "grup": "perlakuan-ring"
+  },
+  {
+   "id": "6405",
+   "nama": "Berau",
+   "pra": 2.43,
+   "pasca": 4.79,
+   "grup": "kontrol"
+  },
+  {
+   "id": "6402",
+   "nama": "Kutai Barat",
+   "pra": 1.91,
+   "pasca": 5.91,
+   "grup": "kontrol"
+  },
+  {
+   "id": "6404",
+   "nama": "Kutai Timur",
+   "pra": 1.46,
+   "pasca": 6.04,
+   "grup": "kontrol"
+  },
+  {
+   "id": "6471",
+   "nama": "Balikpapan",
+   "pra": 3.37,
+   "pasca": 6.23,
+   "grup": "perlakuan-ring"
+  },
+  {
+   "id": "6472",
+   "nama": "Samarinda",
+   "pra": 2.31,
+   "pasca": 7.52,
+   "grup": "perlakuan-ring"
+  },
+  {
+   "id": "6409",
+   "nama": "Penajam Paser Utara",
+   "pra": 0.28,
+   "pasca": 20.27,
+   "grup": "perlakuan-inti"
+  }
+ ],
+ "konstruksi": [
+  {
+   "tahun": 2015,
+   "nilai": 9.93
+  },
+  {
+   "tahun": 2016,
+   "nilai": 9.67
+  },
+  {
+   "tahun": 2017,
+   "nilai": 9.88
+  },
+  {
+   "tahun": 2018,
+   "nilai": 10.58
+  },
+  {
+   "tahun": 2019,
+   "nilai": 11.38
+  },
+  {
+   "tahun": 2020,
+   "nilai": 12.64
+  },
+  {
+   "tahun": 2021,
+   "nilai": 14.74
+  },
+  {
+   "tahun": 2022,
+   "nilai": 23.81
+  },
+  {
+   "tahun": 2023,
+   "nilai": 40.49
+  },
+  {
+   "tahun": 2024,
+   "nilai": 52.46
+  },
+  {
+   "tahun": 2025,
+   "nilai": 52.06
+  }
+ ],
+ "puncak": {
+  "tahun": 2024,
+  "nilai": 52.46
+ },
+ "tahunAkhirRiil": 2025,
+ "tambahKonstruksi": 5758.110000000001,
+ "tambahLain": 1139.89,
+ "jumlahSektorLain": 16,
+ "yoy": [
+  {
+   "t": 2023.0,
+   "label": "2023 Q1",
+   "tahun": 2023,
+   "q": 1,
+   "nilai": 20.91
+  },
+  {
+   "t": 2023.25,
+   "label": "2023 Q2",
+   "tahun": 2023,
+   "q": 2,
+   "nilai": 24.32
+  },
+  {
+   "t": 2023.5,
+   "label": "2023 Q3",
+   "tahun": 2023,
+   "q": 3,
+   "nilai": 29.7
+  },
+  {
+   "t": 2023.75,
+   "label": "2023 Q4",
+   "tahun": 2023,
+   "q": 4,
+   "nilai": 40.66
+  },
+  {
+   "t": 2024.0,
+   "label": "2024 Q1",
+   "tahun": 2024,
+   "q": 1,
+   "nilai": 25.82
+  },
+  {
+   "t": 2024.25,
+   "label": "2024 Q2",
+   "tahun": 2024,
+   "q": 2,
+   "nilai": 45.8
+  },
+  {
+   "t": 2024.5,
+   "label": "2024 Q3",
+   "tahun": 2024,
+   "q": 3,
+   "nilai": 31.57
+  },
+  {
+   "t": 2024.75,
+   "label": "2024 Q4",
+   "tahun": 2024,
+   "q": 4,
+   "nilai": 21.9
+  },
+  {
+   "t": 2025.0,
+   "label": "2025 Q1",
+   "tahun": 2025,
+   "q": 1,
+   "nilai": 23.96
+  },
+  {
+   "t": 2025.25,
+   "label": "2025 Q2",
+   "tahun": 2025,
+   "q": 2,
+   "nilai": 4.21
+  },
+  {
+   "t": 2025.5,
+   "label": "2025 Q3",
+   "tahun": 2025,
+   "q": 3,
+   "nilai": 1.65
+  },
+  {
+   "t": 2025.75,
+   "label": "2025 Q4",
+   "tahun": 2025,
+   "q": 4,
+   "nilai": 0.22
+  },
+  {
+   "t": 2026.0,
+   "label": "2026 Q1",
+   "tahun": 2026,
+   "q": 1,
+   "nilai": 4.13
+  }
+ ],
+ "level": [
+  {
+   "t": 2022.0,
+   "label": "2022 Q1",
+   "tahun": 2022,
+   "q": 1,
+   "nilai": 1711.72
+  },
+  {
+   "t": 2022.25,
+   "label": "2022 Q2",
+   "tahun": 2022,
+   "q": 2,
+   "nilai": 1752.83
+  },
+  {
+   "t": 2022.5,
+   "label": "2022 Q3",
+   "tahun": 2022,
+   "q": 3,
+   "nilai": 1936.81
+  },
+  {
+   "t": 2022.75,
+   "label": "2022 Q4",
+   "tahun": 2022,
+   "q": 4,
+   "nilai": 2032.21
+  },
+  {
+   "t": 2023.0,
+   "label": "2023 Q1",
+   "tahun": 2023,
+   "q": 1,
+   "nilai": 2069.57
+  },
+  {
+   "t": 2023.25,
+   "label": "2023 Q2",
+   "tahun": 2023,
+   "q": 2,
+   "nilai": 2179.17
+  },
+  {
+   "t": 2023.5,
+   "label": "2023 Q3",
+   "tahun": 2023,
+   "q": 3,
+   "nilai": 2512.13
+  },
+  {
+   "t": 2023.75,
+   "label": "2023 Q4",
+   "tahun": 2023,
+   "q": 4,
+   "nilai": 2858.5
+  },
+  {
+   "t": 2024.0,
+   "label": "2024 Q1",
+   "tahun": 2024,
+   "q": 1,
+   "nilai": 2603.89
+  },
+  {
+   "t": 2024.25,
+   "label": "2024 Q2",
+   "tahun": 2024,
+   "q": 2,
+   "nilai": 3177.15
+  },
+  {
+   "t": 2024.5,
+   "label": "2024 Q3",
+   "tahun": 2024,
+   "q": 3,
+   "nilai": 3305.14
+  },
+  {
+   "t": 2024.75,
+   "label": "2024 Q4",
+   "tahun": 2024,
+   "q": 4,
+   "nilai": 3484.56
+  },
+  {
+   "t": 2025.0,
+   "label": "2025 Q1",
+   "tahun": 2025,
+   "q": 1,
+   "nilai": 3227.8
+  },
+  {
+   "t": 2025.25,
+   "label": "2025 Q2",
+   "tahun": 2025,
+   "q": 2,
+   "nilai": 3310.98
+  },
+  {
+   "t": 2025.5,
+   "label": "2025 Q3",
+   "tahun": 2025,
+   "q": 3,
+   "nilai": 3359.67
+  },
+  {
+   "t": 2025.75,
+   "label": "2025 Q4",
+   "tahun": 2025,
+   "q": 4,
+   "nilai": 3492.26
+  },
+  {
+   "t": 2026.0,
+   "label": "2026 Q1",
+   "tahun": 2026,
+   "q": 1,
+   "nilai": 3361.01
+  }
+ ],
+ "yoyPuncak": {
+  "t": 2024.25,
+  "label": "2024 Q2",
+  "tahun": 2024,
+  "q": 2,
+  "nilai": 45.8
+ },
+ "awal2025": {
+  "t": 2025.0,
+  "label": "2025 Q1",
+  "tahun": 2025,
+  "q": 1,
+  "nilai": 23.96
+ },
+ "akhir2025": {
+  "t": 2025.75,
+  "label": "2025 Q4",
+  "tahun": 2025,
+  "q": 4,
+  "nilai": 0.22
+ },
+ "naskah": [
+  {
+   "id": "pembuka",
+   "teks": "Pada 2022, pemerintah mulai membangun ibu kota baru di Kecamatan Sepaku, Penajam Paser Utara, Kalimantan Timur. [pause] Apa yang terjadi pada ekonomi di sekitarnya?"
+  },
+  {
+   "id": "peta",
+   "teks": "Kalimantan Timur terdiri atas sepuluh kabupaten dan kota. Sebelum pembangunan dimulai, ekonomi Penajam Paser Utara nyaris tidak bergerak: rata-rata tumbuh hanya 0,28 persen per tahun."
+  },
+  {
+   "id": "lonjakan",
+   "teks": "Sejak IKN dibangun, angka itu melonjak menjadi 20,3 persen per tahun. Sembilan kabupaten dan kota lainnya? Tidak satu pun tumbuh lebih dari 10,2 persen dalam setahun."
+  },
+  {
+   "id": "konstruksi",
+   "teks": "Hampir seluruh lonjakan itu datang dari satu sektor. Porsi konstruksi dalam ekonomi Penajam Paser Utara naik dari sekitar 10 persen… menjadi 52,5 persen pada 2024."
+  },
+  {
+   "id": "rupiah",
+   "teks": "Dalam rupiah, antara 2021 dan 2025, konstruksi menambah hampir 5,8 triliun rupiah. Enam belas lapangan usaha lainnya, digabung, hanya menambah sekitar 1,1 triliun."
+  },
+  {
+   "id": "momentum",
+   "teks": "Tapi lonjakan itu sudah berhenti. Pada awal 2025, ekonominya masih tumbuh 24 persen. Di akhir tahun yang sama, tinggal 0,2 persen."
+  },
+  {
+   "id": "penutup",
+   "teks": "Ekonominya tidak menyusut — hanya berhenti bertambah. [pause] Pertanyaannya sekarang: apakah ukuran barunya akan bertahan, ketika proyek pembangunan selesai?"
+  }
+ ]
+}
