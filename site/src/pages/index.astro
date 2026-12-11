@@ -321,6 +321,18 @@ function buatPanel(kolom: number, lebar: number, tinggi: number) {
 }
 
 const svgPanel = buatPanel(4, 940, 440);
+
+// Angka untuk paragraf pengantar panel kecil -- dihitung, bukan diketik.
+// (Kalimat lama "kisaran 0 sampai 10 persen" keliru: Bontang -2,5% pada 2024,
+// Balikpapan 10,2% pada 2025.)
+const lajuPasca = laju.filter((f) => f.tahun >= 2022);
+const lajuTahunAkhir = Math.max(...lajuPasca.map((f) => f.tahun));
+const lajuLainMaks = Math.max(
+  ...lajuPasca.filter((f) => f.wilayah_id !== CORE_ID && f.wilayah_id !== "6499").map((f) => f.nilai),
+);
+const lajuPpuMaks = lajuPasca
+  .filter((f) => f.wilayah_id === CORE_ID)
+  .reduce((a, b) => (b.nilai > a.nilai ? b : a));
 const svgPanelMobile = buatPanel(2, 560, 720);
 
 /* ---------- 3. DiD: selisih terhadap kelompok kontrol ---------- */
@@ -684,9 +696,10 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         Angka 20 persen baru berarti kalau ada pembandingnya. Grafik berikut memuat
         kesepuluh kabupaten dan kota di Kalimantan Timur, ditambah angka provinsi
-        secara keseluruhan, dengan skala sumbu yang sama persis. Sembilan daerah lain
-        bergerak di kisaran 0 sampai 10 persen setahun — kisaran normal untuk
-        provinsi ini. Penajam Paser Utara menembus 30 persen.
+        secara keseluruhan, dengan skala sumbu yang sama persis. Sepanjang
+        2022–{lajuTahunAkhir}, tidak satu pun dari sembilan daerah lain tumbuh lebih
+        dari {angka(lajuLainMaks, 1)} persen dalam setahun. Penajam Paser Utara
+        mencapai {angka(lajuPpuMaks.nilai, 1)} persen pada {lajuPpuMaks.tahun}.
       </p>
 
       <Figure
