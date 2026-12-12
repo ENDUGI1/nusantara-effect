@@ -219,6 +219,20 @@
    "tahun": 2026,
    "q": 1,
    "nilai": 4.13
+  },
+  {
+   "t": 2026.25,
+   "label": "2026 Q2",
+   "tahun": 2026,
+   "q": 2,
+   "nilai": 3.31
+  },
+  {
+   "t": 2026.5,
+   "label": "2026 Q3",
+   "tahun": 2026,
+   "q": 3,
+   "nilai": 7.44
   }
  ],
  "level": [
@@ -340,6 +354,20 @@
    "tahun": 2026,
    "q": 1,
    "nilai": 3361.01
+  },
+  {
+   "t": 2026.25,
+   "label": "2026 Q2",
+   "tahun": 2026,
+   "q": 2,
+   "nilai": 3420.43
+  },
+  {
+   "t": 2026.5,
+   "label": "2026 Q3",
+   "tahun": 2026,
+   "q": 3,
+   "nilai": 3609.55
   }
  ],
  "yoyPuncak": {
@@ -363,6 +391,15 @@
   "q": 4,
   "nilai": 0.22
  },
+ "terakhirYoy": {
+  "t": 2026.5,
+  "label": "2026 Q3",
+  "tahun": 2026,
+  "q": 3,
+  "nilai": 7.44
+ },
+ "naikLagi": true,
+ "levelRekor": true,
  "naskah": [
   {
    "id": "pembuka",
@@ -390,7 +427,7 @@
   },
   {
    "id": "penutup",
-   "teks": "Ekonominya tidak menyusut — hanya berhenti bertambah. [pause] Pertanyaannya sekarang: apakah ukuran barunya akan bertahan, ketika proyek pembangunan selesai?"
+   "teks": "Ekonominya tidak menyusut, hanya mendatar. [pause] Lalu, pada triwulan ketiga 2026, ekonominya tumbuh lagi, 7,4 persen. Nilainya kini yang tertinggi sepanjang catatan. [pause] Pertanyaannya sekarang: apakah ukuran barunya akan bertahan, ketika proyek pembangunan selesai?"
   }
  ]
 }

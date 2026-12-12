@@ -1,7 +1,7 @@
 {
   "status": "OK",
   "data-availability": "available",
-  "last_update": "2025-02-28 07:12:27",
+  "last_update": "2026-07-24 04:50:57",
   "subject": [
     {
       "val": 531,
@@ -112,5 +112,5 @@
     "64999301170": 452741.91,
     "64999301180": 464694.43
   },
-  "related": []
+  "related": null
 }

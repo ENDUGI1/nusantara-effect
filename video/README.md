@@ -1,6 +1,6 @@
 # Video naratif — Efek Nusantara
 
-Video ±1 menit 46 detik yang merangkum temuan situs, dibangun dengan
+Video ±1 menit 57 detik yang merangkum temuan situs, dibangun dengan
 [Remotion](https://www.remotion.dev) dari **data yang sama** dengan situs.
 Narasi berbahasa Indonesia dibuat dengan suara sintetis ElevenLabs.
 

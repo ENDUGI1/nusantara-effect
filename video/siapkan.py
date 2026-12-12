@@ -144,6 +144,14 @@ yoy_puncak = max(yoy, key=lambda d: d["nilai"])
 y2025 = [d for d in yoy if d["tahun"] == 2025]
 awal25, akhir25 = y2025[0], y2025[-1]
 
+# Setelah 2025: apakah pertumbuhan pulih? Arah kalimat penutup ditentukan
+# data, sama dengan logika situs (naik >= 2 poin dari titik terendah).
+lembah = min((d for d in yoy if d["t"] > yoy_puncak["t"]), key=lambda d: d["nilai"])
+terakhir = yoy[-1]
+naik_lagi = terakhir["t"] > lembah["t"] and terakhir["nilai"] - lembah["nilai"] >= 2
+level_rekor = all(d["nilai"] <= level[-1]["nilai"] for d in level)
+URUTAN = {1: "pertama", 2: "kedua", 3: "ketiga", 4: "keempat"}
+
 # ---------- naskah narasi ----------
 # Ditulis untuk eleven_v4: angka dalam bentuk tertulis biasa. Angka miliaran
 # diubah ke triliun karena "5.758 miliar" mudah terbaca sebagai desimal.
@@ -204,8 +212,15 @@ naskah = [
     {
         "id": "penutup",
         "teks": (
-            "Ekonominya tidak menyusut — hanya berhenti bertambah. [pause] "
-            "Pertanyaannya sekarang: apakah ukuran barunya akan bertahan, "
+            (
+                "Ekonominya tidak menyusut, hanya mendatar. [pause] "
+                f"Lalu, pada triwulan {URUTAN[terakhir['q']]} {terakhir['tahun']}, "
+                f"ekonominya tumbuh lagi, {angka(terakhir['nilai'], 1)} persen. "
+                + ("Nilainya kini yang tertinggi sepanjang catatan. [pause] " if level_rekor else "[pause] ")
+                if naik_lagi
+                else "Ekonominya tidak menyusut — hanya berhenti bertambah. [pause] "
+            )
+            + "Pertanyaannya sekarang: apakah ukuran barunya akan bertahan, "
             "ketika proyek pembangunan selesai?"
         ),
     },
@@ -227,6 +242,9 @@ data = {
     "yoyPuncak": yoy_puncak,
     "awal2025": awal25,
     "akhir2025": akhir25,
+    "terakhirYoy": terakhir,
+    "naikLagi": naik_lagi,
+    "levelRekor": level_rekor,
     "naskah": naskah,
 }
 

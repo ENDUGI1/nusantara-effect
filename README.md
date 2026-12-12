@@ -34,10 +34,13 @@ Dua koreksi penting yang muncul saat verifikasi, dan keduanya membalik bacaan na
   tapi nilai riilnya naik 12%. Dengan harga konstan, tidak ada satu sektor pun yang
   menyusut 2021–2025 — konstruksi tumbuh 651% dan mendilusi sisanya. Konstruksi
   menambah 5.758 miliar; seluruh sektor lain digabung 1.140 miliar.
-- **Lonjakannya sudah berakhir.** Per triwulan, pertumbuhan PPU jatuh dari 24,0%
-  (2025 Q1) ke 0,2% (2025 Q4) setelah memuncak 45,8% (2024 Q2). Tapi levelnya
-  mendatar, bukan runtuh — bertahan ~2× ukuran pra-IKN selama 4 triwulan.
-  Balikpapan justru mempercepat di jendela yang sama, jadi ini khas PPU.
+- **Lonjakannya sudah berakhir, ekonominya tidak.** Per triwulan, pertumbuhan PPU
+  jatuh dari 24,0% (2025 Q1) ke 0,2% (2025 Q4) setelah memuncak 45,8% (2024 Q2).
+  Levelnya mendatar sepanjang 2025, bukan runtuh, lalu tumbuh lagi: 3,3–4,1% di
+  awal 2026 dan 7,4% pada 2026 Q3, ke nilai triwulanan tertinggi (3.610 miliar).
+  Itu jauh di bawah lonjakan 20–45%, tapi di atas laju PPU sebelum IKN (maks. 2,6%
+  setahun pada 2017–2019). Baru satu triwulan; belum bisa disebut tren.
+  Balikpapan justru mempercepat saat PPU melambat, jadi perlambatan 2025 khas PPU.
 
 Ceritanya: lonjakan PPU nyata dan besar, tapi hampir seluruhnya konstruksi.
 Perbaikan kesejahteraan jauh lebih kecil daripada lonjakan output — itu justru
@@ -68,7 +71,7 @@ data/staging/       facts_long.csv + rejects.csv
 data/curated/       perbandingan_wilayah.csv, triwulanan.csv, komposisi_sektor.csv
 data/catalog/       katalog variabel per domain (referensi)
 site/               situs Astro (baca CSV saat build)
-video/              video naratif 1 menit 46 detik (Remotion + narasi ElevenLabs),
+video/              video naratif 1 menit 57 detik (Remotion + narasi ElevenLabs),
                     dibangun dari data yang sama; lihat video/README.md
 ```
 
@@ -145,8 +148,8 @@ memakan waktu berhari-hari:
 
 ## Catatan data
 
-- Cakupan 2015–2025; PDRB tahunan kab/kota (var 93) berhenti di 2024.
-- Triwulanan tersedia sampai 2026 (var 1018 sejak 2022, var 1022 sejak 2023).
+- Cakupan tahunan 2015–2025 (PDRB 2026 setahun penuh belum terbit).
+- Triwulanan sampai 2026 Q3 (var 1018 sejak 2022, var 1022 sejak 2023); ditarik Desember 2026.
 - **Penduduk hanya 2020–2026.** Var 171 seri SP2010 sudah mati; penggantinya
   var 943 (proyeksi SP2020) tidak punya baseline pra-2020. Indikator apa pun
   yang dinormalkan per kapita mewarisi keterbatasan ini.

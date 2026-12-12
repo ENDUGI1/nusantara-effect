@@ -88,10 +88,28 @@ Penajam Paser Utara 6409 | Kutai Kartanegara 6403.
 ## Aturan kerja
 - Token dibaca dari env `BPS_API_KEY`. Jangan pernah hardcode / commit token.
 - Simpan respons mentah apa adanya ke `data/raw/` (reproducible). Transform baca dari raw.
-- Rate limit ~1s antar request. Tanpa parameter `th`, total request hanya ~21-23, bukan ratusan.
+- Jeda 2 detik antar request (lihat "Perubahan sistem" di bawah). `th` wajib, maks. 2 tahun per request.
 - Wajib tampilkan atribusi "Layanan ini menggunakan API Badan Pusat Statistik (BPS)" di dashboard (ToU BPS).
 - Kalau ada tabel kosong: cek `data-availability`. Jika `list-not-available`, ganti var_id — jangan utak-atik tahun.
 
 ## Definition of done tahap ini
 `coverage_report.csv` terisi: tiap tabel menunjukkan jumlah nilai > 0, rentang tahun mencapai
 2023-2025, dan jumlah vervar (wilayah/sektor) masuk akal. Setelah itu lanjut ke tahap TRANSFORM.
+
+## Perubahan sistem (Desember 2026)
+
+- **Pendaftaran pindah ke SSO PST** (`sso-pst.bps.go.id`), dibuka dari tombol
+  "Login / Signup" di webapi.bps.go.id. Akun WebAPI lama tidak otomatis ikut:
+  "Lupa password" untuk email lama tidak mengirim apa-apa. Yang berhasil: masuk
+  dengan Google, lalu membuat aplikasi baru (maks. 3 aplikasi per akun).
+  Status layanan: `sso-pst.bps.go.id/status`; bantuan: pst@bps.go.id.
+- **Key baru 64 karakter heksa** (dulu 32). Audit kebocoran harus memakai
+  `[0-9a-f]{32,}`, bukan `\b[0-9a-f]{32}\b`.
+- **Batas laju lebih ketat.** Jeda 1,2 detik memicu HTTP 429 setelah beberapa
+  permintaan. Sekarang jeda 2 detik, dan `api_get` mencoba ulang 429 dengan
+  menunggu `Retry-After` (BPS mengirim 60 detik).
+- **Key ada di URL**, jadi pesan galat bawaan `requests` mencetaknya. `api_get`
+  menangkap semua galat dan menyamarkan key sebelum mencetak. Jangan biarkan
+  exception `requests` lolos mentah ke traceback.
+- Penarikan yang terputus bisa dilanjutkan: `--refresh --lanjut 12` memakai
+  ulang berkas raw yang ditulis dalam 12 jam terakhir.

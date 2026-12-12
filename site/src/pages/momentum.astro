@@ -3,7 +3,7 @@ import * as Plot from "@observablehq/plot";
 import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
 import { renderPlot } from "../lib/plot";
-import { triwulanan, CORE_ID } from "../lib/data";
+import { triwulanan, faktaLapisA, CORE_ID } from "../lib/data";
 import { angka } from "../lib/format";
 
 const WARNA = { inti: "var(--c-inti)", ring: "var(--c-ring)", kontrol: "var(--c-kontrol)" };
@@ -39,18 +39,30 @@ const ppuYoy = yoy.filter((f) => f.wilayah_id === CORE_ID);
 const puncakYoy = ppuYoy.reduce((a, b) => (b.nilai > a.nilai ? b : a));
 const terakhirYoy = ppuYoy.at(-1)!;
 const jurang = ppuYoy.filter((f) => f.tahun === 2025);
+/* Titik terendah setelah puncak. "Naik lagi" hanya dikatakan kalau datanya
+   memang naik jelas (>= 2 poin) dari titik itu. */
+const lembahYoy = ppuYoy
+  .filter((f) => f.t > puncakYoy.t)
+  .reduce((a, b) => (b.nilai < a.nilai ? b : a));
+const naikLagi = terakhirYoy.t > lembahYoy.t && terakhirYoy.nilai - lembahYoy.nilai >= 2;
+/* Pembanding: laju tahunan PPU sebelum IKN diumumkan (2017-2019). */
+const lajuPraIkn = faktaLapisA("95").filter((d) => d.wilayah_id === CORE_ID && d.tahun >= 2017 && d.tahun <= 2019);
+const praMaks = Math.max(...lajuPraIkn.map((d) => d.nilai));
 
-/* Keempat garis berakhir di nilai yang berdekatan (2–7%), jadi melabeli
+/* Keempat garis berakhir di nilai yang berdekatan (2–8%), jadi melabeli
    satu-satu pasti bertabrakan. Ketiga wilayah penyangga dijadikan satu label
-   kelompok — toh yang perlu dibedakan pembaca hanya PPU versus sisanya. */
+   kelompok — toh yang perlu dibedakan pembaca hanya PPU versus sisanya.
+   Label kelompok diletakkan di sisi yang berlawanan dengan ujung garis PPU,
+   dengan jarak minimum, supaya keduanya tidak pernah bertumpuk. */
 const ujungRing = NAMA_RING.map((w) => yoy.filter((f) => f.wilayah === w).at(-1)!);
+const rataRing = ujungRing.reduce((s, d) => s + d.nilai, 0) / ujungRing.length;
+const ppuDiAtas = terakhirYoy.nilai >= rataRing;
+const yRing = ppuDiAtas
+  ? Math.min(rataRing - 1.6, terakhirYoy.nilai - 4)
+  : Math.max(rataRing + 1.6, terakhirYoy.nilai + 4);
 const labelUjung = [
   { t: terakhirYoy.t, y: terakhirYoy.nilai, s: "Penajam Paser Utara" },
-  {
-    t: Math.max(...ujungRing.map((d) => d.t)),
-    y: ujungRing.reduce((s, d) => s + d.nilai, 0) / ujungRing.length + 1.6,
-    s: "Tiga wilayah penyangga",
-  },
+  { t: Math.max(...ujungRing.map((d) => d.t)), y: yRing, s: "Tiga wilayah penyangga" },
 ];
 
 const svgMomentum = renderPlot({
@@ -67,7 +79,16 @@ const svgMomentum = renderPlot({
       { x: "t", y: "nilai", z: "wilayah", stroke: WARNA.ring, strokeWidth: 1.4, strokeOpacity: 0.5 },
     ),
     Plot.lineY(ppuYoy, { x: "t", y: "nilai", stroke: WARNA.inti, strokeWidth: 2.6 }),
-    Plot.dot([puncakYoy, terakhirYoy], { x: "t", y: "nilai", fill: WARNA.inti, r: 4.5 }),
+    Plot.dot([puncakYoy, lembahYoy, terakhirYoy], { x: "t", y: "nilai", fill: WARNA.inti, r: 4.5 }),
+    Plot.text([lembahYoy], {
+      x: "t",
+      y: "nilai",
+      text: (d: any) => `${angka(d.nilai, 1)}%`,
+      dy: 16,
+      fontSize: 12,
+      fontWeight: 600,
+      fill: WARNA.inti,
+    }),
     Plot.text([puncakYoy], {
       x: "t",
       y: "nilai",
@@ -105,6 +126,9 @@ const awalLevel = ppuLevel[0];
 const puncakLevel = ppuLevel.reduce((a, b) => (b.nilai > a.nilai ? b : a));
 const terakhirLevel = ppuLevel.at(-1)!;
 const rasio = terakhirLevel.nilai / awalLevel.nilai;
+/* Laju y-on-y antara titik terendah dan triwulan terbaru (tidak termasuk keduanya). */
+const pulih2026 = ppuYoy.filter((f) => f.t > lembahYoy.t && f.t < terakhirYoy.t).map((f) => f.nilai);
+const levelRekor = ppuLevel.every((f) => f.nilai <= terakhirLevel.nilai);
 
 const svgLevel = renderPlot({
   height: 400,
@@ -132,15 +156,34 @@ const svgLevel = renderPlot({
       fill: "var(--muted)",
     }),
     Plot.dot([terakhirLevel], { x: "t", y: "nilai", fill: WARNA.inti, r: 4.5 }),
+    ...(levelRekor
+      ? [
+          Plot.text([terakhirLevel], {
+            x: "t",
+            y: "nilai",
+            text: () => "tertinggi",
+            dy: -14,
+            textAnchor: "end",
+            fontSize: 12,
+            fontWeight: 600,
+            fill: WARNA.inti,
+          }),
+        ]
+      : []),
   ],
 });
 
-const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
+/* Triwulan "mendatar": dari titik pertumbuhan berhenti sampai sebelum
+   pertumbuhan pulih (atau sampai sekarang kalau belum pulih). */
+const awalPulih = naikLagi
+  ? ppuYoy.find((f) => f.t > lembahYoy.t && f.nilai - lembahYoy.nilai >= 2)!.t
+  : Infinity;
+const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25 && f.t < awalPulih).length;
 ---
 
 <Base
   title="Momentum — Efek Nusantara"
-  deskripsi="Pertumbuhan ekonomi Penajam Paser Utara jatuh dari 24 ke 0,2 persen sepanjang 2025. Tapi nilai ekonominya tidak menyusut — bertahan di dua kali lipat ukuran sebelum IKN."
+  deskripsi={`Pertumbuhan ekonomi Penajam Paser Utara jatuh dari ${angka(jurang[0].nilai, 0)} ke ${angka(lembahYoy.nilai, 1)} persen sepanjang 2025, tanpa ekonominya menyusut.${naikLagi ? ` Pada ${terakhirYoy.label} ekonominya tumbuh lagi ${angka(terakhirYoy.nilai, 1)} persen.` : ""}`}
 >
   <article class="mx-auto max-w-5xl px-5">
     <header class="pt-20 pb-8">
@@ -162,6 +205,13 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
           >{angka(jurang.at(-1)!.nilai, 1)}%</b
         > pada {jurang.at(-1)!.label}. Tiga triwulan, dan lonjakan empat tahun itu
         habis.
+        {naikLagi ? (
+          <>
+            {" "}Setahun kemudian ceritanya berubah lagi: pada {terakhirYoy.label}
+            ekonomi Penajam Paser Utara tumbuh <b style="color:var(--ink)"
+              >{angka(terakhirYoy.nilai, 1)}%</b>.
+          </>
+        ) : null}
       </p>
     </header>
 
@@ -181,7 +231,7 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
         judul="Laju pertumbuhan PDRB triwulanan (y-on-y)"
         sublabel="Persen terhadap triwulan yang sama tahun sebelumnya"
         svg={svgMomentum}
-        ringkasan={`Pertumbuhan triwulanan PPU memuncak ${angka(puncakYoy.nilai, 1)} persen pada ${puncakYoy.label}, lalu turun ke ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}. Balikpapan, Samarinda, dan Kutai Kartanegara tidak mengikuti pola itu.`}
+        ringkasan={`Pertumbuhan triwulanan PPU memuncak ${angka(puncakYoy.nilai, 1)} persen pada ${puncakYoy.label}, jatuh ke ${angka(lembahYoy.nilai, 1)} persen pada ${lembahYoy.label}${naikLagi ? `, lalu naik lagi ke ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}` : `, dan ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}`}. Balikpapan, Samarinda, dan Kutai Kartanegara tidak mengikuti pola itu.`}
         catatan="Jingga: Penajam Paser Utara. Teal: tiga wilayah penyangga lain. Data triwulanan hanya tersedia untuk empat wilayah fokus, jadi tidak ada kelompok kontrol di sini."
         kolom={["Wilayah", "Periode", "Laju y-on-y (%)"]}
         baris={yoy.map((d) => [d.wilayah, d.label, d.nilai])}
@@ -190,22 +240,40 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
 
     <section class="pt-8">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
-        Ekonominya berhenti bertambah, bukan menyusut
+        {naikLagi ? "Setahun mendatar, lalu naik lagi" : "Ekonominya berhenti bertambah, bukan menyusut"}
       </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         Pertumbuhan nol persen artinya nilai ekonomi tahun ini sama besar dengan
         tahun lalu — bukan berarti ekonominya mengecil. Perbedaan itu penting, dan
-        cara memastikannya adalah melihat nilai rupiahnya langsung. PDRB triwulanan
-        Penajam Paser Utara bertahan di sekitar {angka(terakhirLevel.nilai / 1000, 1)}
-        ribu miliar rupiah, {angka(rasio, 1)} kali lipat nilainya pada {awalLevel.label},
-        dan sudah {kuartalDatar} triwulan bertahan di situ.
+        cara memastikannya adalah melihat nilai rupiahnya langsung.
+        {naikLagi ? (
+          <>
+            {" "}PDRB triwulanan Penajam Paser Utara {`mendatar sepanjang 2025${
+              pulih2026.length > 0
+                ? `, tumbuh pelan di awal ${terakhirYoy.tahun} (${angka(Math.min(...pulih2026), 1)}–${angka(Math.max(...pulih2026), 1)} persen)`
+                : ""
+            }, lalu naik ke ${angka(terakhirLevel.nilai / 1000, 1)} ribu miliar rupiah pada`}{" "}
+            {terakhirLevel.label}
+            {levelRekor ? ", nilai tertinggi yang pernah dicatat" : ""}. Itu{" "}
+            {angka(rasio, 1)} kali lipat nilainya pada {awalLevel.label}.
+          </>
+        ) : (
+          <>
+            {" "}PDRB triwulanan Penajam Paser Utara bertahan di sekitar{" "}
+            {angka(terakhirLevel.nilai / 1000, 1)} ribu miliar rupiah,{" "}
+            {angka(rasio, 1)} kali lipat nilainya pada {awalLevel.label}, dan sudah{" "}
+            {kuartalDatar} triwulan bertahan di situ.
+          </>
+        )}
       </p>
 
       <Figure
         judul="Nilai PDRB triwulanan Penajam Paser Utara"
         sublabel="Atas dasar harga konstan, miliar rupiah per triwulan"
         svg={svgLevel}
-        ringkasan={`Nilai PDRB triwulanan PPU naik dari ${angka(awalLevel.nilai, 0)} miliar pada ${awalLevel.label} ke puncak ${angka(puncakLevel.nilai, 0)} miliar pada ${puncakLevel.label}, lalu mendatar, bukan turun.`}
+        ringkasan={levelRekor
+          ? `Nilai PDRB triwulanan PPU naik dari ${angka(awalLevel.nilai, 0)} miliar pada ${awalLevel.label}, mendatar sepanjang 2025, lalu mencapai nilai tertinggi ${angka(terakhirLevel.nilai, 0)} miliar pada ${terakhirLevel.label}.`
+          : `Nilai PDRB triwulanan PPU naik dari ${angka(awalLevel.nilai, 0)} miliar pada ${awalLevel.label} ke puncak ${angka(puncakLevel.nilai, 0)} miliar pada ${puncakLevel.label}, lalu mendatar, bukan turun.`}
         catatan="Sumbu dimulai dari nol supaya tinggi kurva sebanding dengan nilainya. Triwulan I secara musiman selalu lebih rendah, jadi penurunan dari triwulan IV ke triwulan I berikutnya bukan tanda pembalikan."
         kolom={["Periode", "PDRB (Miliar Rp)"]}
         baris={ppuLevel.map((d) => [d.label, d.nilai])}
@@ -216,13 +284,26 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25).length;
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
         Apakah nilai ini bertahan setelah proyeknya selesai
       </h2>
-      <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Bertahan di nilai setinggi ini lebih baik daripada kemungkinan terburuknya,
-        yaitu aktivitas ekonomi menguap begitu proyek melambat. Tapi {kuartalDatar}
-        triwulan terlalu pendek untuk menyimpulkan nilainya bertahan permanen.
-        Pertanyaan tentang Penajam Paser Utara bergeser dari
-        "seberapa cepat tumbuh" menjadi "apakah level ini bertahan tanpa proyek".
-      </p>
+      {naikLagi ? (
+        <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+          Kemungkinan terburuknya, yaitu aktivitas ekonomi menguap begitu lonjakan
+          berhenti, tidak terjadi. Ekonominya mendatar, lalu tumbuh lagi. Tapi
+          jangan membacanya berlebihan: {angka(terakhirYoy.nilai, 1)} persen itu
+          baru satu triwulan. Angka itu lebih cepat dari laju Penajam Paser Utara
+          sebelum IKN (paling tinggi {angka(praMaks, 1)} persen setahun pada
+          2017–2019), tetapi jauh dari lonjakan 2022–2024. Pembangunan IKN juga
+          masih berjalan, jadi data ini belum bisa menjawab pertanyaan
+          sebenarnya: apakah ukuran barunya bertahan ketika proyek selesai.
+        </p>
+      ) : (
+        <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+          Bertahan di nilai setinggi ini lebih baik daripada kemungkinan terburuknya,
+          yaitu aktivitas ekonomi menguap begitu proyek melambat. Tapi {kuartalDatar}
+          triwulan terlalu pendek untuk menyimpulkan nilainya bertahan permanen.
+          Pertanyaan tentang Penajam Paser Utara bergeser dari
+          "seberapa cepat tumbuh" menjadi "apakah level ini bertahan tanpa proyek".
+        </p>
+      )}
       <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         Dan satu peringatan yang membuat angka ini bisa keliru dibaca: laju y-on-y
         diukur terhadap basis 2024 yang luar biasa tinggi. Turun ke nol sebagian

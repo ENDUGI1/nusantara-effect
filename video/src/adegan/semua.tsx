@@ -376,18 +376,23 @@ export const Momentum: React.FC = () => {
   const x1 = 1560;
   const yb = 840;
   const yt = 230;
-  const tMin = data.yoy[0].t;
-  const tMaks = data.yoy[data.yoy.length - 1].t;
+  /* Adegan ini menceritakan 2025 ("di akhir tahun yang sama, tinggal 0,2
+     persen"), jadi garisnya berhenti di akhir 2025. Kalau tidak, garis akan
+     naik lagi ke 2026 tepat saat narator menyebut angka terendah. Pemulihan
+     2026 diceritakan di adegan penutup. */
+  const yoy = data.yoy.filter((d) => d.t <= data.akhir2025.t);
+  const tMin = yoy[0].t;
+  const tMaks = yoy[yoy.length - 1].t;
   const sx = (t: number) => x0 + ((t - tMin) / (tMaks - tMin)) * (x1 - x0);
   const sy = (v: number) => yb - (v / 50) * (yb - yt);
-  const titik = data.yoy.map((d) => ({ x: sx(d.t), y: sy(d.nilai) }));
+  const titik = yoy.map((d) => ({ x: sx(d.t), y: sy(d.nilai) }));
 
   const gambar = progres(f, 10, saatKata("momentum", "berhenti") + 20);
   const tAwal = progres(f, saatKata("momentum", "awal"), saatKata("momentum", "awal") + 15);
   const tAkhir = progres(f, saatKata("momentum", "0,2"), saatKata("momentum", "0,2") + 15);
   const a = data.awal2025;
   const z = data.akhir2025;
-  const tahun = [...new Set(data.yoy.map((d) => d.tahun))];
+  const tahun = [...new Set(yoy.map((d) => d.tahun))];
 
   return (
     <Adegan id="momentum">
@@ -450,7 +455,14 @@ export const Penutup: React.FC = () => {
   const titik = lv.map((d) => ({ x: sx(d.t), y: sy(d.nilai) }));
   const area = `${jalurGaris(titik)}L${x1},${yb}L${x0},${yb}Z`;
 
-  const gambar = progres(f, 10, saatKata("penutup", "bertambah") + 10);
+  /* Narasi baru (data 2026 Q3): "mendatar ... tumbuh lagi ... tertinggi".
+     Narasi lama, kalau data belum pulih: "... berhenti bertambah". */
+  const akhirGambar = data.naikLagi ? saatKata("penutup", "persen") : saatKata("penutup", "bertambah");
+  const gambar = progres(f, 10, akhirGambar + 10);
+  const rekor = data.naikLagi && data.levelRekor
+    ? progres(f, saatKata("penutup", "Nilainya"), saatKata("penutup", "Nilainya") + 15)
+    : 0;
+  const ujung = lv[lv.length - 1];
   const redup = interpolate(
     f,
     [saatKata("penutup", "Pertanyaannya") - 10, saatKata("penutup", "Pertanyaannya") + 10],
@@ -470,6 +482,14 @@ export const Penutup: React.FC = () => {
           <path d={jalurGaris(titik)} fill="none" stroke={W.inti} strokeWidth={6} pathLength={1}
             strokeDasharray={1} strokeDashoffset={1 - gambar} strokeLinejoin="round" />
           <line x1={x0} x2={x1} y1={yb} y2={yb} stroke={W.garis} strokeWidth={2} />
+          {/* label di KIRI titik: titiknya ada di tepi kanan grafik */}
+          <g opacity={rekor}>
+            <circle cx={sx(ujung.t)} cy={sy(ujung.nilai)} r={12} fill={W.inti} />
+            <text x={sx(ujung.t) - 26} y={sy(ujung.nilai) - 30} textAnchor="end" fontFamily={F.display}
+              fontWeight={600} fontSize={52} fill={W.inti}>tertinggi</text>
+            <text x={sx(ujung.t) - 26} y={sy(ujung.nilai) - 90} textAnchor="end" fontFamily={F.teks}
+              fontSize={24} fill={W.redup}>{ujung.label}</text>
+          </g>
           {[...new Set(lv.map((d) => d.tahun))].map((t) => (
             <text key={t} x={sx(t)} y={yb + 46} textAnchor="middle" fontFamily={F.teks} fontSize={26} fill={W.redup}>
               {t}

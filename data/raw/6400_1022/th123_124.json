@@ -1,7 +1,7 @@
 {
   "status": "OK",
   "data-availability": "available",
-  "last_update": "2026-06-05 09:03:27",
+  "last_update": "2026-12-07 18:33:20",
   "subject": [
     {
       "val": 531,
@@ -16,7 +16,7 @@
       "subj": "Produk Domestik Regional Bruto (Kabupaten/Kota)",
       "def": "",
       "decimal": 2,
-      "note": ""
+      "note": "Sumber: Badan Pusat Statistik\n<br>2026: Angka sangat sangat sementara\n<br>2025: Angka sangat sementara\n<br>2024: Angka sementara"
     }
   ],
   "turvar": [
@@ -202,5 +202,5 @@
     "64741022012434": -0.48,
     "64741022012435": -2.51
   },
-  "related": []
+  "related": null
 }

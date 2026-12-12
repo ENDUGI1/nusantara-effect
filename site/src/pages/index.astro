@@ -412,11 +412,21 @@ const triPPU = triwulanan()
   .sort((a, b) => a.t - b.t);
 const triYoy = triPPU.filter((f) => f.var_id === "1022");
 const triLevel = triPPU.filter((f) => f.var_id === "1018");
-const puncakTri = Math.max(...triYoy.map((f) => f.nilai));
+const labelTri = (f: { tahun: number; periode: string }) =>
+  `${f.tahun} Q${URUT_TRI[f.periode]}`;
+const puncakTriF = triYoy.reduce((a, b) => (b.nilai > a.nilai ? b : a));
+const puncakTri = puncakTriF.nilai;
 const tahun2025 = triYoy.filter((f) => f.tahun === 2025);
 const jurangAwal = tahun2025[0].nilai;
-const jurangAkhir = tahun2025.at(-1)!.nilai;
-const kuartalDatar = triLevel.filter((f) => f.t >= 2025.25).length;
+/* Titik terendah SETELAH puncak, dan triwulan terbaru. Kalimat "tumbuh lagi"
+   hanya dipakai kalau datanya memang naik jelas dari titik terendah. */
+const lembahTri = triYoy
+  .filter((f) => f.t > puncakTriF.t)
+  .reduce((a, b) => (b.nilai < a.nilai ? b : a));
+const terakhirTri = triYoy.at(-1)!;
+const naikLagi = terakhirTri.t > lembahTri.t && terakhirTri.nilai - lembahTri.nilai >= 2;
+const levelTerakhir = triLevel.at(-1)!;
+const levelRekor = triLevel.every((f) => f.nilai <= levelTerakhir.nilai);
 
 /* ---------- 4. Kesejahteraan ---------- */
 const kesejahteraan = didKesejahteraan().filter((d) => d.did !== null);
@@ -433,7 +443,7 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
 
 <Base
   title="Efek Nusantara — dampak pembangunan IKN pada ekonomi Kalimantan Timur"
-  deskripsi="Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen setahun. Analisis data BPS: seberapa besar lonjakannya, dari sektor apa datangnya, dan mengapa sekarang berhenti."
+  deskripsi="Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen setahun. Analisis data BPS: seberapa besar lonjakannya, dari sektor apa datangnya, dan apa yang terjadi setelah lonjakannya berhenti."
 >
   <!-- HERO SINEMATIK -->
   <section class="pahlawan">
@@ -490,7 +500,7 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     </p>
     <p class="mt-6 mb-0">
       <a href="#video" class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
-        >Lebih suka menonton? Versi video, 1 menit 46 detik ↓</a
+        >Lebih suka menonton? Versi video, 1 menit 57 detik ↓</a
       >
     </p>
   </section>
@@ -810,16 +820,26 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         Seluruh angka di atas adalah rata-rata empat tahun, dan rata-rata
         menyembunyikan kapan sesuatu terjadi. BPS juga menerbitkan PDRB per
         triwulan. Data itu menunjukkan pertumbuhan ekonomi Penajam Paser Utara
-        jatuh dari {angka(jurangAwal, 1)} persen pada triwulan pertama 2025 ke
-        {angka(jurangAkhir, 1)} persen pada triwulan keempat. Nilai ekonominya
-        sendiri tidak menyusut — berhenti bertambah.
+        jatuh dari {angka(jurangAwal, 1)} persen pada {labelTri(tahun2025[0])} ke
+        {angka(lembahTri.nilai, 1)} persen pada {labelTri(lembahTri)}. Nilai
+        ekonominya tidak menyusut, hanya mendatar.
+        {naikLagi ? (
+          <>
+            {" "}Lalu, pada 2026, ekonominya tumbuh lagi:{" "}
+            <b style="color:var(--ink)">{angka(terakhirTri.nilai, 1)} persen</b> pada{" "}
+            {labelTri(terakhirTri)}
+            {levelRekor ? ", dengan nilai triwulanan tertinggi yang pernah dicatat" : ""}.
+            Itu jauh di bawah lonjakan 20–45 persen, tetapi tetap lebih cepat dari
+            laju tahunannya di tahun mana pun sebelum IKN.
+          </>
+        ) : null}
       </p>
       <div class="grid gap-px border-y sm:grid-cols-3" style="border-color:var(--rule)">
         {
           [
-            { n: `${angka(puncakTri, 1)}%`, l: "puncak pertumbuhan triwulanan (2024 Q2)" },
-            { n: `${angka(jurangAkhir, 1)}%`, l: "triwulan terakhir 2025" },
-            { n: `${kuartalDatar} triwulan`, l: "level mendatar tanpa turun" },
+            { n: `${angka(puncakTri, 1)}%`, l: `puncak pertumbuhan triwulanan (${labelTri(puncakTriF)})` },
+            { n: `${angka(lembahTri.nilai, 1)}%`, l: `titik terendah sesudahnya (${labelTri(lembahTri)})` },
+            { n: `${angka(terakhirTri.nilai, 1)}%`, l: `triwulan terbaru (${labelTri(terakhirTri)})` },
           ].map((k) => (
             <div class="py-8">
               <div
@@ -837,7 +857,7 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
       </div>
       <p class="mt-6 mb-0">
         <a href="/momentum" class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
-          >Lihat kapan persisnya momentum berbalik →</a
+          >Lihat kapan persisnya momentum berubah →</a
         >
       </p>
     </section>
@@ -846,7 +866,7 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     <section id="video" class="mt-16 border-t pt-12" style="border-color:var(--rule);scroll-margin-top:5rem">
       <h2 class="mt-0 mb-2 max-w-2xl text-3xl">Versi video</h2>
       <p class="mt-0 mb-6 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Temuan yang sama dalam 1 menit 46 detik, dengan narasi dan teks terjemahan.
+        Temuan yang sama dalam 1 menit 57 detik, dengan narasi dan teks terjemahan.
         Setiap angka yang diucapkan dihitung dari data yang sama dengan halaman ini.
       </p>
       {/* preload="none": berkas 14 MB tidak diunduh sampai pembaca menekan putar */}

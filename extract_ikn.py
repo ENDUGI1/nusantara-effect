@@ -118,7 +118,9 @@ SECTORAL_VARS_BY_DOMAIN: dict[str, dict[str, str]] = {
 }
 
 TIMEOUT = 30
-SLEEP_BETWEEN = 1.2   # jeda antar-request; sopan terhadap bandwidth cap BPS
+SLEEP_BETWEEN = 2.0   # jeda antar-request. Sistem API baru (Des 2026) membalas
+                      # HTTP 429 pada jeda 1,2 dtk; 2 dtk + coba ulang di api_get.
+MAKS_COBA_429 = 6     # percobaan ulang saat kena 429, jeda berlipat dua tiap kali
 TH_ID_MIN = 115       # 2015 -- batas bawah yang relevan untuk baseline pra-IKN
 TH_ID_MAX = 126       # 2026 -- tolak tahun proyeksi ke depan (mis. var 943 s/d 2035)
 TH_PER_REQUEST = 2    # batas keras dari API, jangan dinaikkan
@@ -138,13 +140,38 @@ def die(msg: str) -> None:
     sys.exit(1)
 
 
+def samarkan(teks: str, key: str) -> str:
+    """Ganti key dengan <KEY> di teks apa pun yang akan dicetak."""
+    return teks.replace(key, "<KEY>") if key else teks
+
+
 def api_get(path: str, key: str) -> dict:
-    """GET satu endpoint BPS, kembalikan JSON. Deteksi blokir WAF (non-JSON)."""
+    """GET satu endpoint BPS, kembalikan JSON.
+
+    PENTING: key adalah bagian dari URL, dan pesan galat bawaan requests
+    menyertakan URL lengkap. Karena itu setiap galat ditangkap di sini dan
+    dicetak ulang dengan key disamarkan -- jangan biarkan exception requests
+    lolos apa adanya ke traceback.
+    """
     url = f"{BASE}/{path}/key/{key}"
-    resp = SESSION.get(url, timeout=TIMEOUT)
+    jeda = SLEEP_BETWEEN * 2
+    for coba in range(1, MAKS_COBA_429 + 1):
+        try:
+            resp = SESSION.get(url, timeout=TIMEOUT)
+        except requests.RequestException as e:
+            die(f"Koneksi gagal ke {BASE}/{path}: {samarkan(str(e), key)}")
+        if resp.status_code != 429:
+            break
+        tunggu = float(resp.headers.get("Retry-After") or jeda)
+        print(f"    429 terlalu banyak permintaan -- tunggu {tunggu:.0f} dtk "
+              f"(percobaan {coba}/{MAKS_COBA_429})", file=sys.stderr)
+        time.sleep(tunggu)
+        jeda *= 2
     if resp.status_code == 401:
         die("HTTP 401 - API key tidak valid. Cek token di profil webapi.bps.go.id.")
-    resp.raise_for_status()
+    if resp.status_code >= 400:
+        die(f"HTTP {resp.status_code} untuk {BASE}/{path} "
+            f"(setelah {coba} percobaan). Coba lagi dengan --refresh --lanjut 12.")
     try:
         return resp.json()
     except ValueError:
@@ -193,7 +220,8 @@ def is_valid_payload(payload: dict) -> bool:
     return isinstance(dc, dict) and len(dc) > 0
 
 
-def fetch_table(domain: str, var: str, key: str, refresh: bool) -> tuple[list[dict], int]:
+def fetch_table(domain: str, var: str, key: str, refresh: bool,
+                lanjut_jam: float = 0) -> tuple[list[dict], int]:
     """Ambil seluruh batch tahun untuk satu tabel. Simpan tiap batch apa adanya.
 
     Return (daftar payload valid, jumlah request yang benar-benar dikirim).
@@ -212,7 +240,13 @@ def fetch_table(domain: str, var: str, key: str, refresh: bool) -> tuple[list[di
         raw_path = table_dir / f"th{batch[0]}_{batch[-1]}.json"
 
         payload: dict | None = None
-        if raw_path.exists() and not refresh:
+        # --refresh --lanjut N: berkas yang baru ditulis (dalam N jam) dianggap
+        # sudah segar, jadi penarikan yang terputus bisa diteruskan.
+        baru_ditulis = (
+            lanjut_jam > 0 and raw_path.exists()
+            and time.time() - raw_path.stat().st_mtime < lanjut_jam * 3600
+        )
+        if raw_path.exists() and (not refresh or baru_ditulis):
             try:
                 cached = json.loads(raw_path.read_text(encoding="utf-8"))
                 if is_valid_payload(cached):
@@ -283,8 +317,8 @@ def summarize(payloads: list[dict]) -> dict:
 
 
 def process(domain: str, var: str, label: str, key: str,
-            rows: list[dict], refresh: bool) -> int:
-    payloads, n_requests = fetch_table(domain, var, key, refresh)
+            rows: list[dict], refresh: bool, lanjut_jam: float = 0) -> int:
+    payloads, n_requests = fetch_table(domain, var, key, refresh, lanjut_jam)
     s = summarize(payloads)
 
     ok = s["availability"] == "available" and s["n_values"] > 0
@@ -334,6 +368,9 @@ def main() -> None:
                     help="Ikut tarik tabel PDRB triwulanan per kab/kota (Layer A opsional)")
     ap.add_argument("--refresh", action="store_true",
                     help="Abaikan cache raw, tarik ulang semua batch dari API")
+    ap.add_argument("--lanjut", type=float, default=0, metavar="JAM",
+                    help="Dengan --refresh: pakai ulang berkas raw yang ditulis dalam "
+                         "JAM jam terakhir (melanjutkan penarikan yang terputus)")
     args = ap.parse_args()
 
     key = os.environ.get("BPS_API_KEY")
@@ -349,13 +386,13 @@ def main() -> None:
     if args.quarterly:
         layer_a.update(COMPARISON_VARS_QUARTERLY)
     for var, label in layer_a.items():
-        total_requests += process(PROVINCE_DOMAIN, var, label, key, rows, args.refresh)
+        total_requests += process(PROVINCE_DOMAIN, var, label, key, rows, args.refresh, args.lanjut)
 
     print("\n=== LAYER B: komposisi sektor per wilayah (domain kabupaten/kota) ===")
     for domain, name in KAB_DOMAINS.items():
         print(f"- {name} ({domain})")
         for var, label in SECTORAL_VARS_BY_DOMAIN[domain].items():
-            total_requests += process(domain, var, label, key, rows, args.refresh)
+            total_requests += process(domain, var, label, key, rows, args.refresh, args.lanjut)
 
     save_report(rows, Path("coverage_report.csv"))
     print(f"- Request dikirim ke BPS: {total_requests}")
