@@ -81,6 +81,17 @@ var_id BERBEDA TIAP DOMAIN — jangan disamakan:
 | Samarinda            | 6472   | 70        | 175             | 68        |
 | Penajam Paser Utara  | 6409   | 37        | 33              | 35        |
 | Kutai Kartanegara    | 6403   | 42        | 49              | 56        |
+| Paser                | 6401   | 47        | 39              | —         |
+| Kutai Barat          | 6402   | 40        | 31              | —         |
+| Kutai Timur          | 6404   | 221       | 41              | —         |
+| Berau                | 6405   | 106       | 109             | —         |
+| Mahakam Ulu          | 6411   | 36        | 32              | —         |
+| Bontang              | 6474   | 114       | 115             | —         |
+
+Enam yang terakhir adalah kelompok pembanding (ditambahkan Desember 2026). Berau
+berbeda sendiri: sektornya ditulis "(F) Konstruksi", totalnya "Total PDRB", dan untuk
+2019-2024 nilainya dikirim dua kali, yang kedua dalam juta rupiah dengan turvar yang
+tidak terdaftar. `transform_ikn.py` menyeragamkan namanya dan membuang salinannya.
 
 Kode domain: Provinsi Kaltim 6400 | Balikpapan 6471 | Samarinda 6472 |
 Penajam Paser Utara 6409 | Kutai Kartanegara 6403.

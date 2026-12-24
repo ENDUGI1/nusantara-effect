@@ -70,7 +70,8 @@ const sint = csv(C + "uji_sintetis.csv");
 const lain = Math.max(...csv(C + "uji_plasebo_wilayah.csv").filter((r) => r.wilayah_id !== PPU).map((r) => +r.selisih_akhir_persen));
 const fakta = csv("data/staging/facts_long.csv");
 const tabel = new Set(fakta.map((r) => `${r.domain}/${r.var_id}`)).size;
-const indikator = new Set(fakta.filter((r) => r.layer === "A").map((r) => r.var_id)).size;
+// Daftar yang sama dengan halaman Jelajah.
+const indikator = readFileSync(resolve(SITE, "src/lib/data.ts"), "utf-8").match(/^  \{ id: "[\w-]+",.*level:/gm).length;
 for (const [n, v] of Object.entries({ did, kon, awal25, terakhir })) if (!v) throw new Error(`Data kartu kosong: ${n}`);
 if (!pangsa.length || !sint.length) throw new Error("Data kartu kosong: pangsa/sintetis");
 

@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -98,6 +99,9 @@ def is_salinan(key: str, nilai, datacontent: dict, dims: list[dict[str, str]]) -
     dimensinya. Salinan hanya diakui kalau nilainya sama dengan aslinya, atau
     beda paling banyak satu angka terakhir (0,01): enam nilai memang dibulatkan
     berbeda, dan versi turvar 0 yang berjumlah tepat 100%.
+
+    Berau (6405/106, 2019-2024) punya kasus serupa: salinannya memakai satuan
+    juta rupiah, jadi nilainya tepat 1000 kali aslinya. Itu juga diakui.
     """
     vervar, var, turvar, tahun, turtahun = dims
     for v in vervar:
@@ -106,13 +110,23 @@ def is_salinan(key: str, nilai, datacontent: dict, dims: list[dict[str, str]]) -
                 for x in var:
                     if (key.startswith(v + x) and key.endswith(t + tt)
                             and len(key) > len(v + x + t + tt)
-                            and any(abs(float(datacontent.get(v + x + tv + t + tt, "nan")) - float(nilai)) < 0.011
-                                    for tv in turvar)):
+                            and any(abs(float(datacontent.get(v + x + tv + t + tt, "nan")) - float(nilai) / k) < 0.011
+                                    for tv in turvar for k in (1, 1000))):
                         return True
     return False
 
 
-SALINAN = "salinan dobel dari BPS (beda <= 0,01)"
+SALINAN = "salinan dobel dari BPS (beda <= 0,01, atau satuan juta)"
+
+
+def normalize_sektor(label: str) -> str:
+    """Samakan penulisan sektor antar daerah.
+
+    Berau menulis "(F) Konstruksi" dan "Total PDRB"; daerah lain "F. Konstruksi"
+    dan "PRODUK DOMESTIK REGIONAL BRUTO".
+    """
+    label = re.sub(r"^\(([A-Z](?:,[A-Z])*)\)\s*", r"\1. ", label.strip())
+    return "PRODUK DOMESTIK REGIONAL BRUTO" if label == "Total PDRB" else label
 
 
 def normalize_periode(label: str) -> str:
@@ -165,7 +179,7 @@ def transform_table(table_dir: Path, rows: list[dict], rejects: list[dict]) -> N
                 sektor_id, sektor = "", ""
             else:
                 wilayah_id, wilayah = domain, KAB_DOMAINS.get(domain, domain)
-                sektor_id, sektor = vervar_id, vervar[vervar_id].strip()
+                sektor_id, sektor = vervar_id, normalize_sektor(vervar[vervar_id])
 
             rows.append({
                 "layer": layer,

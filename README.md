@@ -21,12 +21,15 @@ The capital is being built in Penajam Paser Utara, a regency in East Kalimantan.
 | | 2015–2021 average | 2022–2025 average | Change relative to comparison regions |
 |---|---|---|---|
 | Economic growth per year | 0.28% | 20.27% | **+17.5 points** |
-| Construction’s share of the economy | 11.3% | 42.2% | no comparison data |
+| Construction’s share of the economy | 11.3% | 42.2% | **+29.9 points** |
 | Unemployment rate | 5.31% | 2.62% | −1.5 points |
 | People in poverty | 7.51% | 6.67% | −0.6 points |
 
 - **It was nearly all construction.** Between 2021 and 2025 construction added 5.76
   trillion rupiah in real terms; the 16 other sectors combined added 1.14 trillion.
+- **It was not a province-wide building boom.** Construction output rose 651% here from
+  2021 to 2025, against 45% in the six comparison regions combined. The three areas next
+  to the capital did no better than that: +39%, +41%, and −5%.
 - **The surge is over, but the economy did not shrink.** Quarterly growth fell from
   24.0% in early 2025 to 0.2% by the end of the year, then recovered to 7.4% in
   2026 Q3.
@@ -59,9 +62,9 @@ BPS Web API → extract → transform → analyze → stress tests → automated
 
 | Part | Notes |
 |---|---|
-| Data pipeline | Python standard library plus `requests`. 23 tables from BPS-Statistics Indonesia, raw responses kept as received, 3,821 tidy rows, nothing imputed |
+| Data pipeline | Python standard library plus `requests`. 35 tables from BPS-Statistics Indonesia, raw responses kept as received, 6,197 tidy rows, nothing imputed |
 | Synthetic control | Solved exactly over all 63 subsets of comparison regions, no statistics package |
-| Checks | `periksa_ikn.py` reconciles growth rates with levels, quarters with full years, and the video narration with the data. [GitHub Actions](.github/workflows/periksa.yml) reruns the pipeline on every push and fails if any output changes, then checks every page for broken links, missing figures, and untranslated text |
+| Checks | `periksa_ikn.py` reconciles growth rates with levels, quarters with full years, sectors with totals, and the video narration with the data. [GitHub Actions](.github/workflows/periksa.yml) reruns the pipeline on every push and fails if any output changes, then checks every page for broken links, missing figures, and untranslated text |
 | Website | Astro, with charts drawn as SVG at build time. Four of the six pages ship no JavaScript, and every chart has a table equivalent for screen readers |
 | Two languages | English and Indonesian text sit side by side over one set of calculations, so the numbers cannot drift apart |
 | Video | Two-minute narrated explainer built with Remotion from the same data files |

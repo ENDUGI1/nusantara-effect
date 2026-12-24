@@ -91,6 +91,17 @@ for r in fakta:
 cek("pangsa sektor berjumlah 100% (selisih <= 0,2)",
     [f"{k}: {v:.2f}" for k, v in pangsa.items() if abs(v - 100) > 0.2])
 
+# Jebakan var_id per domain: tabel yang salah tetap terisi rapi, tanpa error.
+# Bukti tabel sektornya benar: jumlahnya sama dengan PDRB resmi daerah itu.
+riil: dict = defaultdict(float)
+for r in fakta:
+    if r["layer"] == "B" and r["indikator"].startswith("PDRB ADHK") and r["periode"] == "Tahunan" \
+            and not re.match(r"(<[^>]+>)*\s*(produk domestik|pdrb)", r["sektor"], re.I):
+        riil[(r["wilayah_id"], int(r["tahun"]))] += float(r["nilai"])
+cek("jumlah sektor sama dengan PDRB resmi di 10 kabupaten/kota (selisih <= 0,1%)",
+    [f"{w} {t}: {riil.get((w, t))} vs {a('93', w, t)}" for w in KAB for t in tahun
+     if (w, t) not in riil or abs(riil[(w, t)] / a("93", w, t) - 1) > 0.001])
+
 print("=== ANALISIS ===")
 # Jendela "sesudah" ditulis tangan (nama kolom dan teks situs menyebut tahunnya).
 # Begitu PDRB setahun yang baru masuk, memperpanjangnya adalah keputusan sadar.

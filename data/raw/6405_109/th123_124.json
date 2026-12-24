@@ -1,0 +1,158 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 08:55:41",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 109,
+      "label": "[Seri 2010] Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+      "unit": "Persen",
+      "subj": "Produk Domestik Regional Bruto ( Lapangan Usaha )",
+      "def": "[Seri 2010] Distribusi PDRB Kabupaten Berau Atas Dasar Harga Berlaku Menurut Lapangan Usaha ",
+      "decimal": 2,
+      "note": "[Seri 2010] Distribusi PDRB Kabupaten Berau Atas Dasar Harga Berlaku Menurut Lapangan Usaha "
+    }
+  ],
+  "turvar": [
+    {
+      "val": 109,
+      "label": "ADHB"
+    }
+  ],
+  "labelvervar": "Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "(A) Pertanian, Kehutanan, dan Perikanan"
+    },
+    {
+      "val": 2,
+      "label": "(B) Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "(C) Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "(D) Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "(E) Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "(F) Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "(G) Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "(H) Transportasi dan Pergudangan"
+    },
+    {
+      "val": 9,
+      "label": "(I) Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "(J) Informasi dan Komunikasi"
+    },
+    {
+      "val": 11,
+      "label": "(K) Jasa Keuangan dan Asuransi"
+    },
+    {
+      "val": 12,
+      "label": "(L) Real Estat"
+    },
+    {
+      "val": 13,
+      "label": "(M,N) Jasa Perusahaan"
+    },
+    {
+      "val": 14,
+      "label": "(O) Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib"
+    },
+    {
+      "val": 15,
+      "label": "(P) Jasa Pendidikan"
+    },
+    {
+      "val": 16,
+      "label": "(Q) Jasa Kesehatan dan Kegiatan Sosial"
+    },
+    {
+      "val": 17,
+      "label": "(R,S,T,U) Jasa lainnya"
+    },
+    {
+      "val": 18,
+      "label": "Total PDRB"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 123,
+      "label": "2023"
+    },
+    {
+      "val": 124,
+      "label": "2024"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "11091091230": 11.26,
+    "11091091240": 12.42,
+    "21091091230": 58.27,
+    "21091091240": 53.08,
+    "31091091230": 4.33,
+    "31091091240": 4.94,
+    "41091091230": 0.04,
+    "41091091240": 0.04,
+    "51091091230": 0.04,
+    "51091091240": 0.04,
+    "61091091230": 4.47,
+    "61091091240": 5.15,
+    "71091091230": 6.49,
+    "71091091240": 7.23,
+    "81091091230": 5.91,
+    "81091091240": 6.67,
+    "91091091230": 1.02,
+    "91091091240": 1.17,
+    "101091091230": 0.9,
+    "101091091240": 0.99,
+    "111091091230": 0.53,
+    "111091091240": 0.6,
+    "121091091230": 0.74,
+    "121091091240": 0.79,
+    "131091091230": 0.09,
+    "131091091240": 0.11,
+    "141091091230": 1.03,
+    "141091091240": 1.35,
+    "151091091230": 2.76,
+    "151091091240": 3.07,
+    "161091091230": 1.38,
+    "161091091240": 1.5,
+    "171091091230": 0.74,
+    "171091091240": 0.85,
+    "181091091230": 100,
+    "181091091240": 100
+  },
+  "related": null
+}

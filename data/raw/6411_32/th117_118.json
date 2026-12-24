@@ -1,0 +1,158 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 08:46:35",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 32,
+      "label": "[Seri 2010] Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha Kabupaten Mahakam Ulu",
+      "unit": "Persen",
+      "subj": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "def": "2023: Angka sementara ,\n2024: Angka sangat sementara ",
+      "decimal": 2,
+      "note": ""
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kategori/Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan, dan Perikanan"
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan"
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi"
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan"
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estate"
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan"
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib"
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan"
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial"
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa Lainnya"
+    },
+    {
+      "val": 18,
+      "label": "PRODUK DOMESTIK REGIONAL BRUTO"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 117,
+      "label": "2017"
+    },
+    {
+      "val": 118,
+      "label": "2018"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "13201170": 76.74,
+    "13201180": 75.63,
+    "23201170": 7.56,
+    "23201180": 7.42,
+    "33201170": 0.54,
+    "33201180": 0.54,
+    "43201170": 0.02,
+    "43201180": 0.02,
+    "53201170": 0.03,
+    "53201180": 0.03,
+    "63201170": 5.48,
+    "63201180": 5.93,
+    "73201170": 4.16,
+    "73201180": 4.54,
+    "83201170": 3.4,
+    "83201180": 3.68,
+    "93201170": 0.11,
+    "93201180": 0.12,
+    "103201170": 0.17,
+    "103201180": 0.19,
+    "113201170": 0.08,
+    "113201180": 0.1,
+    "123201170": 0.16,
+    "123201180": 0.16,
+    "133201170": 0.03,
+    "133201180": 0.03,
+    "143201170": 1.22,
+    "143201180": 1.28,
+    "153201170": 0.16,
+    "153201180": 0.17,
+    "163201170": 0.1,
+    "163201180": 0.11,
+    "173201170": 0.05,
+    "173201180": 0.05,
+    "183201170": 100,
+    "183201180": 100
+  },
+  "related": null
+}

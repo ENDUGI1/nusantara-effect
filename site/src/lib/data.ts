@@ -85,7 +85,24 @@ export const sektorKonstruksi = () =>
     perubahan: Number(r.perubahan_poin_persen),
     puncakTahun: Number(r.puncak_tahun),
     puncakPangsa: Number(r.puncak_pangsa),
+    grup: r.grup as "inti" | "ring" | "kontrol",
+    tahunAkhir: Number(r.tahun_akhir),
+    riilAwal: Number(r.riil_2021_miliar),
+    riilAkhir: Number(r.riil_akhir_miliar),
+    tumbuhRiil: Number(r.tumbuh_riil_persen),
   }));
+
+/** Konstruksi di enam daerah pembanding: digabung (nilai riil) dan rentangnya. */
+export function konstruksiPembanding() {
+  const k = sektorKonstruksi().filter((d) => d.grup === "kontrol");
+  const jumlah = (f: (d: (typeof k)[number]) => number) => k.reduce((n, d) => n + f(d), 0);
+  return {
+    tumbuhGabungan: (jumlah((d) => d.riilAkhir) / jumlah((d) => d.riilAwal) - 1) * 100,
+    tumbuhMin: Math.min(...k.map((d) => d.tumbuhRiil)),
+    tumbuhMaks: Math.max(...k.map((d) => d.tumbuhRiil)),
+    perubahanPorsi: jumlah((d) => d.perubahan) / k.length,
+  };
+}
 
 /**
  * Batas administratif 10 kabupaten/kota Kalimantan Timur.
@@ -216,11 +233,14 @@ const URUT_TRIWULAN: Record<string, number> = {
 
 /** `level: true` = besaran yang masuk akal dibaca sebagai indeks (awal = 100).
  *  `nama` dan `satuan`: [Indonesia, Inggris]. */
-const DAFTAR_JELAJAH = [
+const DAFTAR_JELAJAH: { id: string; sektor?: string; nama: string[]; satuan: string[]; desimal: number; level: boolean }[] = [
   { id: "95", nama: ["Pertumbuhan ekonomi (tahunan)", "Economic growth (annual)"], satuan: ["persen", "percent"], desimal: 2, level: false },
   { id: "1022", nama: ["Pertumbuhan ekonomi (triwulanan)", "Economic growth (quarterly)"], satuan: ["persen", "percent"], desimal: 2, level: false },
   { id: "93", nama: ["Ukuran ekonomi, PDRB (tahunan)", "Size of the economy, GRDP (annual)"], satuan: ["miliar rupiah", "billion rupiah"], desimal: 0, level: true },
   { id: "1018", nama: ["Ukuran ekonomi, PDRB (triwulanan)", "Size of the economy, GRDP (quarterly)"], satuan: ["miliar rupiah", "billion rupiah"], desimal: 0, level: true },
+  // Dua berikut dari tabel sektor tiap daerah (Lapis B), bukan tabel provinsi.
+  { id: "konstruksi-riil", sektor: "PDRB ADHK", nama: ["Nilai konstruksi", "Construction output"], satuan: ["miliar rupiah", "billion rupiah"], desimal: 0, level: true },
+  { id: "konstruksi", sektor: "Distribusi", nama: ["Porsi konstruksi dalam ekonomi", "Construction’s share of the economy"], satuan: ["persen", "percent"], desimal: 2, level: false },
   { id: "158", nama: ["Porsi terhadap ekonomi provinsi", "Share of the provincial economy"], satuan: ["persen", "percent"], desimal: 2, level: false },
   { id: "526", nama: ["PDRB per kapita", "GRDP per capita"], satuan: ["juta rupiah", "million rupiah"], desimal: 1, level: true },
   { id: "111", nama: ["Penduduk miskin (persentase)", "People in poverty (percentage)"], satuan: ["persen", "percent"], desimal: 2, level: false },
@@ -255,6 +275,11 @@ const CATATAN_JELAJAH: Record<string, string[]> = {
     "Ini proyeksi, bukan hasil hitungan lapangan. Lonjakan Penajam Paser Utara berasal dari asumsi perpindahan penduduk ke IKN.",
     "This is a projection, not a count. The jump in Penajam Paser Utara comes from assumed migration to the new capital.",
   ],
+  "konstruksi-riil": HARGA_KONSTAN,
+  konstruksi: [
+    "Memakai harga berlaku. Di daerah batu bara, porsi ini bisa turun hanya karena harga batu bara naik.",
+    "At current prices. In coal regions this share can fall simply because the price of coal went up.",
+  ],
   "110": [
     "Dalam rupiah tahun berjalan, jadi sebagian besar kenaikannya adalah kenaikan harga.",
     "In current rupiah, so most of the increase is inflation.",
@@ -263,13 +288,18 @@ const CATATAN_JELAJAH: Record<string, string[]> = {
 
 export function dataJelajah(en = false) {
   const b = en ? 1 : 0;
-  const fakta = read("data/staging/facts_long.csv").filter((r) => r.layer === "A");
+  const semua = read("data/staging/facts_long.csv");
+  const fakta = semua.filter((r) => r.layer === "A");
+  const konstruksi = semua.filter((r) => r.layer === "B" && r.sektor.startsWith("F. "));
   const nama = new Map(fakta.map((r) => [r.wilayah_id, r.wilayah]));
   const urutan = [CORE_ID, ...RING_IDS, ...CONTROL_IDS, PROVINCE_AGG];
   const indikator = DAFTAR_JELAJAH.map((i) => {
     const triwulan = i.id === "1018" || i.id === "1022";
-    const baris = fakta
-      .filter((r) => r.var_id === i.id && (triwulan ? URUT_TRIWULAN[r.periode] : r.periode === "Tahunan"))
+    const sumber = i.sektor
+      ? konstruksi.filter((r) => r.indikator.startsWith(i.sektor!))
+      : fakta.filter((r) => r.var_id === i.id);
+    const baris = sumber
+      .filter((r) => (triwulan ? URUT_TRIWULAN[r.periode] : r.periode === "Tahunan"))
       .map((r) => ({
         w: r.wilayah_id,
         p: triwulan ? `${r.tahun} Q${URUT_TRIWULAN[r.periode]}` : r.tahun,

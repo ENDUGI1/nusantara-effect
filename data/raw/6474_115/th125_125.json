@@ -1,0 +1,136 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-03-13 03:23:48",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 115,
+      "label": "[Seri 2010] Distribusi PDRB Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+      "unit": "persen",
+      "subj": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "def": "",
+      "decimal": 2,
+      "note": ""
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan, dan Perikanan"
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan"
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi"
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan dan Asuransi"
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estat"
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan"
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib"
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan"
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial"
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa lainnya"
+    },
+    {
+      "val": 18,
+      "label": "PRODUK DOMESTIK REGIONAL BRUTO"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 125,
+      "label": "2025"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "111501250": 1.21,
+    "211501250": 0.3,
+    "311501250": 75.29,
+    "411501250": 0.05,
+    "511501250": 0.03,
+    "611501250": 8.5,
+    "711501250": 3.89,
+    "811501250": 2.11,
+    "911501250": 0.72,
+    "1011501250": 1.01,
+    "1111501250": 0.98,
+    "1211501250": 0.51,
+    "1311501250": 0.67,
+    "1411501250": 1.71,
+    "1511501250": 1.37,
+    "1611501250": 1.12,
+    "1711501250": 0.53,
+    "1811501250": 100
+  },
+  "related": null
+}

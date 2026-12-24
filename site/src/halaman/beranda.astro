@@ -12,6 +12,7 @@ import {
   didKesejahteraan,
   triwulanan,
   sektorKonstruksi,
+  konstruksiPembanding,
   grupOf,
   geoKaltim,
   pertumbuhanSektorRiil,
@@ -463,6 +464,7 @@ const ppuTpt = kesejahteraan.find(
   (d) => d.wilayah_id === CORE_ID && d.indikator.startsWith("TPT"),
 )!;
 const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
+const konstruksiLain = konstruksiPembanding();
 ---
 
 <Base
@@ -830,6 +832,15 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         max={didMax}
         en={en}
       />
+      <p class="mt-0 mb-5 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Construction draws the same picture. From 2021 to {ppuKonstruksi.tahunAkhir}, its real
+        output rose {angka(konstruksiLain.tumbuhGabungan, 0)} percent in the six comparison regions
+        combined, and <b style="color:var(--ink)">{angka(ppuKonstruksi.tumbuhRiil, 0)} percent</b> in
+        Penajam Paser Utara. <a href={rute("sektor")} style="color:var(--c-inti)">Compare all ten regions →</a></>) : (<>Konstruksinya menunjukkan gambaran yang sama. Dari 2021 ke {ppuKonstruksi.tahunAkhir}, nilai
+        riilnya naik {angka(konstruksiLain.tumbuhGabungan, 0)} persen di enam daerah pembanding
+        digabung, dan <b style="color:var(--ink)">{angka(ppuKonstruksi.tumbuhRiil, 0)} persen</b> di
+        Penajam Paser Utara. <a href={rute("sektor")} style="color:var(--c-inti)">Bandingkan sepuluh daerahnya →</a></>)}
+      </p>
       <p class="mt-0 mb-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         {en ? (<>A stricter approach is to build a “twin” of Penajam Paser Utara out of a mix of
         other regions that moved the same way before 2022. In {sintAkhir.tahun}, the real

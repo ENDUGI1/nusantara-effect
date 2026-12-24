@@ -1,0 +1,158 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 08:10:06",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 39,
+      "label": "Tahunan - Distribusi PDRB Kabupaten Paser Atas Dasar Harga Berlaku Menurut Lapangan Usaha",
+      "unit": "Persen",
+      "subj": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "def": "",
+      "decimal": 2,
+      "note": ""
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kategori/Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan, dan Perikanan "
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan"
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi"
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan"
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estate"
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan "
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib"
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan"
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial "
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa Lainnya "
+    },
+    {
+      "val": 18,
+      "label": "PRODUK DOMESTIK REGIONAL BRUTO"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 121,
+      "label": "2021"
+    },
+    {
+      "val": 122,
+      "label": "2022"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "13901210": 11.87,
+    "13901220": 10.05,
+    "23901210": 71.07,
+    "23901220": 76.35,
+    "33901210": 5.29,
+    "33901220": 4.21,
+    "43901210": 0.02,
+    "43901220": 0.02,
+    "53901210": 0.02,
+    "53901220": 0.01,
+    "63901210": 2.58,
+    "63901220": 2.06,
+    "73901210": 3.74,
+    "73901220": 3.12,
+    "83901210": 0.45,
+    "83901220": 0.35,
+    "93901210": 0.28,
+    "93901220": 0.22,
+    "103901210": 0.68,
+    "103901220": 0.51,
+    "113901210": 0.37,
+    "113901220": 0.3,
+    "123901210": 0.28,
+    "123901220": 0.2,
+    "133901210": 0.05,
+    "133901220": 0.04,
+    "143901210": 1.05,
+    "143901220": 0.83,
+    "153901210": 1.44,
+    "153901220": 1.1,
+    "163901210": 0.6,
+    "163901220": 0.46,
+    "173901210": 0.21,
+    "173901220": 0.17,
+    "183901210": 100,
+    "183901220": 100
+  },
+  "related": null
+}

@@ -1,0 +1,158 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 09:00:27",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 221,
+      "label": "[Seri 2010] Tahunan - PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+      "unit": "Miliar Rupiah",
+      "subj": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "def": "",
+      "decimal": 2,
+      "note": "<p>Sumber : Diolah dari hasil Sensus, Survei, dan Berbagai Sumber Lainnya</p>\n<p>Catatan : Selengkapnya di publikasi PDRB menurut lapangan usaha. <a href=\"https://kutimkab.bps.go.id/id/publication?keyword=Produk+Domestik+Regional+Bruto+Kabupaten+Kutai+Timur+Menurut+Lapangan+Usaha&sort=latest\"><font color=\"#4295f5\"> Klik Di Sini </font></a></p>"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kategory/Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan, dan Perikanan"
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan"
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi"
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan dan Asuransi"
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estat"
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan"
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib"
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan"
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial"
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa lainnya"
+    },
+    {
+      "val": 18,
+      "label": "PRODUK DOMESTIK REGIONAL BRUTO "
+    }
+  ],
+  "tahun": [
+    {
+      "val": 123,
+      "label": "2023"
+    },
+    {
+      "val": 124,
+      "label": "2024"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "122101230": 6256.21,
+    "122101240": 6325.94,
+    "222101230": 86553.06,
+    "222101240": 95315.55,
+    "322101230": 2699.79,
+    "322101240": 3287.62,
+    "422101230": 17.23,
+    "422101240": 21.6,
+    "522101230": 15.68,
+    "522101240": 16.81,
+    "622101230": 2477.66,
+    "622101240": 2706.93,
+    "722101230": 2074.71,
+    "722101240": 2233.72,
+    "822101230": 1130.31,
+    "822101240": 1238.89,
+    "922101230": 259.09,
+    "922101240": 281.81,
+    "1022101230": 371.64,
+    "1022101240": 411.4,
+    "1122101230": 185.76,
+    "1122101240": 212.48,
+    "1222101230": 373.84,
+    "1222101240": 392.82,
+    "1322101230": 68.54,
+    "1322101240": 75.05,
+    "1422101230": 788.62,
+    "1422101240": 949.6,
+    "1522101230": 1025.21,
+    "1522101240": 1083.91,
+    "1622101230": 193.86,
+    "1622101240": 202.75,
+    "1722101230": 171.98,
+    "1722101240": 186.11,
+    "1822101230": 104663.19,
+    "1822101240": 114943
+  },
+  "related": null
+}

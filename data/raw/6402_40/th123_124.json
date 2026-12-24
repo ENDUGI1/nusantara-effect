@@ -1,0 +1,162 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 08:43:48",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 40,
+      "label": "[Seri 2010] PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+      "unit": "Milyar Rupiah",
+      "subj": "Produk Domestik Regional Bruto (Lapangan Usaha)",
+      "def": "",
+      "decimal": 2,
+      "note": ""
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Kategori/Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "A. Pertanian, Kehutanan dan Perikanan"
+    },
+    {
+      "val": 2,
+      "label": "B. Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "C. Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "D. Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "E. Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "F. Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "G. Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "H. Transportasi dan Pergudangan"
+    },
+    {
+      "val": 9,
+      "label": "I. Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "J. Informasi dan Komunikasi"
+    },
+    {
+      "val": 11,
+      "label": "K. Jasa Keuangan"
+    },
+    {
+      "val": 12,
+      "label": "L. Real Estate"
+    },
+    {
+      "val": 13,
+      "label": "M,N. Jasa Perusahaan"
+    },
+    {
+      "val": 14,
+      "label": "O. Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib"
+    },
+    {
+      "val": 15,
+      "label": "P. Jasa Pendidikan"
+    },
+    {
+      "val": 16,
+      "label": "Q. Jasa Kesehatan dan Kegiatan Sosial"
+    },
+    {
+      "val": 17,
+      "label": "R,S,T,U. Jasa Lainnya"
+    },
+    {
+      "val": 18,
+      "label": "Produk Domestik Regional Bruto"
+    },
+    {
+      "val": 19,
+      "label": "PRODUK DOMESTIK REGIONAL BRUTO TANPA MIGAS"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 123,
+      "label": "2023"
+    },
+    {
+      "val": 124,
+      "label": "2024"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "14001230": 2691.66,
+    "14001240": 2670.34,
+    "24001230": 13017.82,
+    "24001240": 14081.81,
+    "34001230": 1180.42,
+    "34001240": 1186.9,
+    "44001230": 7.28,
+    "44001240": 8.7,
+    "54001230": 8.97,
+    "54001240": 9.92,
+    "64001230": 2533.34,
+    "64001240": 2776.04,
+    "74001230": 1739.26,
+    "74001240": 1906.3,
+    "84001230": 412.9,
+    "84001240": 452.42,
+    "94001230": 72.67,
+    "94001240": 84.08,
+    "104001230": 383.22,
+    "104001240": 438.58,
+    "114001230": 31.74,
+    "114001240": 34.2,
+    "124001230": 124.62,
+    "124001240": 129.22,
+    "134001230": 12.76,
+    "134001240": 13.45,
+    "144001230": 956.97,
+    "144001240": 1136.03,
+    "154001230": 376.03,
+    "154001240": 404.84,
+    "164001230": 228.16,
+    "164001240": 241.81,
+    "174001230": 70.83,
+    "174001240": 77.53,
+    "184001230": 23848.65,
+    "184001240": 25652.15
+  },
+  "related": null
+}

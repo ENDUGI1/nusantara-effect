@@ -23,8 +23,9 @@ CATATAN yang JANGAN dihapus saat menulis narasi dashboard:
     dilebih-lebihkan). Sebut ini di dashboard.
   - Ini bukan uji kausal formal: uji ketahanan ada di uji_ikn.py, tapi tidak ada inferensi
     statistik, n wilayah kecil. Sajikan sebagai selisih deskriptif yang terstruktur.
-  - Komposisi sektor hanya tersedia untuk 4 wilayah fokus (Layer B), jadi bagian
-    itu deskriptif saja -- tidak ada DiD.
+  - Porsi konstruksi memakai harga BERLAKU. Di daerah batu bara porsinya bisa turun
+    hanya karena harga batu bara naik, bukan karena pembangunan berkurang. Karena
+    itu nilai riil konstruksi (harga konstan) selalu dihitung berdampingan.
 
 Pakai:
     python analyze_ikn.py
@@ -65,6 +66,8 @@ VAR_POVERTY = "111"     # Persentase penduduk miskin P0 (%)
 VAR_TPT = "59"          # TPT (%)
 VAR_POP = "943"         # Proyeksi penduduk SP2020 (Ribu Jiwa)
 IND_SHARE = "Distribusi PDRB ADHB menurut lapangan usaha"
+IND_RIIL = "PDRB ADHK menurut lapangan usaha"
+TAHUN_DASAR = 2021          # tahun terakhir sebelum pembangunan IKN
 
 # Penyebut per kapita memakai proyeksi penduduk SP2020. Untuk PPU proyeksi itu
 # melonjak 178 -> 523 ribu jiwa (2020->2026) karena SUDAH memuat asumsi migrasi
@@ -141,13 +144,19 @@ def did_table(rows: list[dict], var_id: str, label: str,
 
 
 def construction_share(rows: list[dict]) -> list[dict]:
-    """Pergeseran pangsa sektor Konstruksi (deskriptif; hanya 4 wilayah fokus)."""
+    """Porsi dan nilai riil sektor Konstruksi di 10 kabupaten/kota."""
+    def seri_konstruksi(wid: str, indikator: str) -> dict[int, float]:
+        return {r["tahun"]: r["nilai"] for r in rows
+                if r["layer"] == "B" and r["wilayah_id"] == wid
+                and r["periode"] == "Tahunan"
+                and r["indikator"].startswith(indikator)
+                and r["sektor"].startswith("F. Konstruksi")}
+
     out: list[dict] = []
-    for wid in TREATED_IDS:
-        s = {r["tahun"]: r["nilai"] for r in rows
-             if r["layer"] == "B" and r["wilayah_id"] == wid
-             and IND_SHARE in r["indikator"]
-             and r["sektor"].startswith("F. Konstruksi")}
+    for wid in TREATED_IDS + CONTROL_IDS:
+        s = seri_konstruksi(wid, IND_SHARE)
+        riil = seri_konstruksi(wid, IND_RIIL)
+        akhir = max(riil)
         pre, post = mean_of(s, PRE), mean_of(s, POST)
         if pre is None or post is None:
             continue
@@ -160,6 +169,11 @@ def construction_share(rows: list[dict]) -> list[dict]:
             "perubahan_poin_persen": round(post - pre, 2),
             "puncak_tahun": puncak[0],
             "puncak_pangsa": round(puncak[1], 2),
+            "grup": "inti" if wid == CORE_ID else "ring" if wid in RING_IDS else "kontrol",
+            "tahun_akhir": akhir,
+            "riil_2021_miliar": round(riil[TAHUN_DASAR], 2),
+            "riil_akhir_miliar": round(riil[akhir], 2),
+            "tumbuh_riil_persen": round((riil[akhir] / riil[TAHUN_DASAR] - 1) * 100, 1),
         })
     return sorted(out, key=lambda r: -r["perubahan_poin_persen"])
 
@@ -201,10 +215,10 @@ def main() -> None:
              [20, 16, 9, 9, 8, 8])
 
     sektor = construction_share(rows)
-    show("Pangsa sektor Konstruksi terhadap PDRB (%) -- deskriptif, tanpa kontrol", sektor,
+    show("Sektor Konstruksi: porsi terhadap PDRB (%) dan pertumbuhan riil", sektor,
          ["wilayah", "pangsa_konstruksi_pra", "pangsa_konstruksi_pasca",
-          "perubahan_poin_persen", "puncak_tahun", "puncak_pangsa"],
-         [20, 9, 9, 9, 6, 8])
+          "perubahan_poin_persen", "riil_2021_miliar", "riil_akhir_miliar", "tumbuh_riil_persen"],
+         [20, 9, 9, 9, 9, 9, 9])
 
     def dump(name: str, data: list[dict]) -> None:
         p = CURATED / name
@@ -227,7 +241,7 @@ def main() -> None:
     print("    kontrol, jadi angka DiD di atas cenderung MEREMEHKAN dampak IKN.")
     print("  - Selisih deskriptif; uji ketahanannya di uji_ikn.py")
     print("    terstruktur, bukan klaim kausal. Sebutkan apa adanya.")
-    print("  - Komposisi sektor hanya untuk 4 wilayah fokus, tidak ada pembandingnya.")
+    print("  - Porsi konstruksi memakai harga berlaku; baca berdampingan dengan nilai riilnya.")
     print(f"  - PENYEBUT PER KAPITA SIRKULAR: proyeksi penduduk PPU {pop.get(2020, 0):.0f}"
           f" -> {pop.get(2026, 0):.0f} ribu jiwa (x{pop.get(2026, 1) / pop.get(2020, 1):.1f}),")
     print("    sudah memuat asumsi migrasi IKN dari BPS. Angka per kapita PPU karena itu")

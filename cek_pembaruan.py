@@ -13,7 +13,7 @@ tarik ulang semuanya dengan `extract_ikn.py --quarterly --refresh`.
 
 Pakai:
     set BPS_API_KEY=token_anda            # PowerShell: $env:BPS_API_KEY="..."
-    python cek_pembaruan.py               # 23 tabel, sekitar 2 menit
+    python cek_pembaruan.py               # 35 tabel, sekitar 4 menit
     python cek_pembaruan.py --utama       # empat tabel penentu cerita, +-15 detik
 
 Kode keluar: 0 = tidak ada yang baru, 10 = ada data baru, 1 = galat.

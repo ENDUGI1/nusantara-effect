@@ -58,12 +58,19 @@ import requests
 BASE = "https://webapi.bps.go.id/v1/api"
 PROVINCE_DOMAIN = "6400"
 
-# Domain kabupaten/kota fokus (Layer B) + label untuk referensi transform.
+# Domain kabupaten/kota (Layer B) + label untuk referensi transform.
+# Empat pertama adalah wilayah fokus, sisanya kelompok pembanding.
 KAB_DOMAINS: dict[str, str] = {
     "6471": "Balikpapan",
     "6472": "Samarinda",
     "6409": "Penajam Paser Utara",
     "6403": "Kutai Kartanegara",
+    "6401": "Paser",
+    "6402": "Kutai Barat",
+    "6404": "Kutai Timur",
+    "6405": "Berau",
+    "6411": "Mahakam Ulu",
+    "6474": "Bontang",
 }
 
 # LAYER A -- domain provinsi 6400, semua "menurut kabupaten/kota" (satu call = semua wilayah)
@@ -115,6 +122,31 @@ SECTORAL_VARS_BY_DOMAIN: dict[str, dict[str, str]] = {
         "42":  "PDRB ADHK menurut lapangan usaha (Miliar Rp)",
         "49":  "Distribusi PDRB ADHB menurut lapangan usaha (persen)",
         "56":  "Laju pertumbuhan PDRB ADHK menurut lapangan usaha (persen)",
+    },
+    # Kelompok pembanding: cukup nilai dan distribusi, lajunya tidak dipakai.
+    "6401": {  # Paser
+        "47":  "PDRB ADHK menurut lapangan usaha (Miliar Rp)",
+        "39":  "Distribusi PDRB ADHB menurut lapangan usaha (persen)",
+    },
+    "6402": {  # Kutai Barat
+        "40":  "PDRB ADHK menurut lapangan usaha (Miliar Rp)",
+        "31":  "Distribusi PDRB ADHB menurut lapangan usaha (persen)",
+    },
+    "6404": {  # Kutai Timur
+        "221": "PDRB ADHK menurut lapangan usaha (Miliar Rp)",
+        "41":  "Distribusi PDRB ADHB menurut lapangan usaha (persen)",
+    },
+    "6405": {  # Berau
+        "106": "PDRB ADHK menurut lapangan usaha (Miliar Rp)",
+        "109": "Distribusi PDRB ADHB menurut lapangan usaha (persen)",
+    },
+    "6411": {  # Mahakam Ulu
+        "36":  "PDRB ADHK menurut lapangan usaha (Miliar Rp)",
+        "32":  "Distribusi PDRB ADHB menurut lapangan usaha (persen)",
+    },
+    "6474": {  # Bontang
+        "114": "PDRB ADHK menurut lapangan usaha (Miliar Rp)",
+        "115": "Distribusi PDRB ADHB menurut lapangan usaha (persen)",
     },
 }
 

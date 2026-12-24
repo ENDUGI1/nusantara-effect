@@ -13,8 +13,8 @@ Kutai Kartanegara. Non-komersial, portofolio. Sumber: BPS Web API.
 
 | tahap | status | keluaran |
 |---|---|---|
-| EXTRACT | selesai | `data/raw/` — 23 tabel, 129 respons mentah verbatim |
-| TRANSFORM | selesai | `data/staging/facts_long.csv` — 3.821 baris, 0 reject |
+| EXTRACT | selesai | `data/raw/` — 35 tabel, 201 respons mentah verbatim |
+| TRANSFORM | selesai | `data/staging/facts_long.csv` — 6.197 baris, 0 reject |
 | CURATED | selesai | `data/curated/*.csv` — 3 irisan siap pakai |
 | ANALISIS | selesai | `data/curated/analisis_*.csv` — DiD deskriptif |
 | SITUS | selesai | `site/` — Astro statis, 6 halaman × 2 bahasa |
@@ -28,7 +28,7 @@ wilayah penyangga itu sendiri).
 | indikator | PPU (inti) | selisih vs kontrol |
 |---|---|---|
 | Laju pertumbuhan PDRB | 0,28% → 20,27% | **+17,5 pp** |
-| Pangsa sektor Konstruksi | 11,3% → 42,2% (puncak 52,5% di 2024) | — |
+| Pangsa sektor Konstruksi | 11,3% → 42,2% (puncak 52,5% di 2024) | **+29,9 pp** |
 | TPT | 5,31% → 2,62% | −1,5 pp |
 | Penduduk miskin P0 | 7,51% → 6,67% | −0,6 pp |
 
@@ -38,6 +38,9 @@ Dua koreksi penting yang muncul saat verifikasi, dan keduanya membalik bacaan na
   tapi nilai riilnya naik 12%. Dengan harga konstan, tidak ada satu sektor besar pun yang
   menyusut 2021–2025 — konstruksi tumbuh 651% dan mendilusi sisanya. Konstruksi
   menambah 5.758 miliar; seluruh sektor lain digabung 1.140 miliar.
+- **Bukan ledakan konstruksi se-provinsi.** Nilai riil konstruksi 2021–2025 naik 651%
+  di PPU, 34–78% di enam pembanding (45% digabung). Penyangga tidak lebih baik:
+  Samarinda +39%, Kutai Kartanegara +41%, Balikpapan −5%.
 - **Lonjakannya sudah berakhir, ekonominya tidak.** Per triwulan, pertumbuhan PPU
   jatuh dari 24,0% (2025 Q1) ke 0,2% (2025 Q4) setelah memuncak 45,8% (2024 Q2).
   Levelnya mendatar sepanjang 2025, bukan runtuh, lalu tumbuh lagi: 3,3–4,1% di
@@ -62,7 +65,8 @@ temuan yang layak diangkat, bukan disembunyikan.
 3. Bukan bukti kausal. Uji ketahanan ada (`uji_ikn.py`, halaman `/uji`), tapi
    dengan 7 wilayah nilai p terkecil yang mungkin 1/7 = 0,14. Jangan pernah
    menulis "signifikan".
-4. Komposisi sektor hanya tersedia untuk 4 wilayah fokus — tanpa pembanding.
+4. Porsi sektor memakai harga berlaku, jadi ikut naik-turun dengan harga batu bara.
+   Perbandingan konstruksi antardaerah selalu disertai nilai riilnya.
 
 ## Uji ketahanan (`uji_ikn.py`)
 
@@ -174,7 +178,7 @@ menyentuh API. Pakai `--refresh` kalau memang mau tarik ulang.
 
 ## Kalau BPS merilis data baru
 
-`python cek_pembaruan.py` membandingkan 23 tabel di BPS dengan yang tersimpan,
+`python cek_pembaruan.py` membandingkan 35 tabel di BPS dengan yang tersimpan,
 tanpa mengubah apa pun. Kalau ada yang baru:
 
 1. `python extract_ikn.py --quarterly --refresh`, lalu jalankan ulang urutan di atas.

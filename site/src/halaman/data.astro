@@ -101,7 +101,7 @@ const skrip = [
   },
   {
     nama: "periksa_ikn.py",
-    apa: t("Mencocokkan laju terbitan BPS dengan nilai PDRB-nya, jumlah triwulan dengan setahun, dan ucapan video dengan data. Berjalan otomatis di GitHub setiap ada perubahan.", "Checks published BPS growth rates against GRDP values, quarters against full years, and the video narration against the data. Runs automatically on GitHub with every change."),
+    apa: t("Mencocokkan laju terbitan BPS dengan nilai PDRB-nya, jumlah triwulan dengan setahun, jumlah sektor dengan totalnya, dan ucapan video dengan data. Berjalan otomatis di GitHub setiap ada perubahan.", "Checks published BPS growth rates against GRDP values, quarters against full years, sectors against totals, and the video narration against the data. Runs automatically on GitHub with every change."),
   },
   {
     nama: "discover_vars.py",
@@ -112,7 +112,7 @@ const skrip = [
 const unduhan = [
   { f: "facts_long.csv", d: t(`seluruh data terdecode — ${bulat(stats.nFacts)} baris`, `all decoded data, ${bulat(stats.nFacts)} rows`) },
   { f: "perbandingan_wilayah.csv", d: t("indikator tahunan, wilayah fokus + agregat provinsi", "annual indicators, focus regions + provincial aggregate") },
-  { f: "komposisi_sektor.csv", d: t("17 lapangan usaha × 4 wilayah", "17 sectors × 4 regions") },
+  { f: "komposisi_sektor.csv", d: t("17 lapangan usaha × 10 kabupaten dan kota", "17 sectors × 10 regencies and cities") },
   { f: "triwulanan.csv", d: t("PDRB triwulanan, 10 kabupaten dan kota", "quarterly GRDP, 10 regencies and cities") },
   { f: "analisis_did_pertumbuhan.csv", d: t("hasil DiD: pertumbuhan & per kapita", "DiD results: growth & per capita") },
   { f: "analisis_kesejahteraan.csv", d: t("hasil DiD: kemiskinan & pengangguran", "DiD results: poverty & unemployment") },
@@ -435,8 +435,8 @@ const skema = {
               d: t("Proyeksi penduduk PPU melonjak dari 178 menjadi 523 ribu jiwa (2020→2026) karena sudah memuat asumsi migrasi IKN milik BPS. Memakainya sebagai penyebut membuat sebagian 'dampak IKN' berasal dari asumsi IKN. Jendela per kapita karena itu dipotong di 2024 dan tetap disajikan sebagai indikatif.", "The projected population of Penajam Paser Utara jumps from 178 to 523 thousand (2020→2026) because it already contains BPS’s own assumption about migration to the capital. Dividing by it means part of the ‘effect’ comes from assuming the effect. The per capita window is therefore cut off at 2024 and still presented as indicative only."),
             },
             {
-              j: t("Data sektor tanpa pembanding", "Sector data has no comparison"),
-              d: t("Komposisi lapangan usaha hanya tersedia untuk empat wilayah fokus. Bagian itu murni deskriptif — tidak ada kelompok kontrolnya.", "The sector breakdown is available only for the four focus regions. That part is purely descriptive, with no control group."),
+              j: t("Porsi sektor ikut naik-turun dengan harga", "Sector shares move with prices"),
+              d: t("Porsi sektor memakai harga berlaku. Di daerah batu bara, porsi konstruksi bisa mengecil hanya karena harga batu bara melonjak, bukan karena pembangunannya berkurang. Karena itu perbandingan konstruksi antardaerah di situs ini selalu disertai nilai riilnya.", "Sector shares use current prices. In coal regions, construction’s share can shrink simply because coal prices spiked, not because less was built. That is why every comparison of construction across regions on this site also shows real output."),
             },
           ].map((k, i) => (
             <li class="grid gap-2 border-t py-6 md:grid-cols-[2.5rem_1fr] md:gap-6" style="border-color:var(--rule)">

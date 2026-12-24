@@ -1,0 +1,194 @@
+{
+  "status": "OK",
+  "data-availability": "available",
+  "last_update": "2026-02-27 09:08:06",
+  "subject": [
+    {
+      "val": 531,
+      "label": "Neraca Ekonomi"
+    }
+  ],
+  "var": [
+    {
+      "val": 106,
+      "label": "[Seri 2010]PDRB Atas Dasar Harga Konstan Menurut Lapangan Usaha",
+      "unit": "Miliar Rupiah",
+      "subj": "Produk Domestik Regional Bruto ( Lapangan Usaha )",
+      "def": "[Seri 2010] PDRB Kabupaten Berau Atas Dasar Harga Konstan Menurut Lapangan Usaha (Juta Rupiah)",
+      "decimal": 2,
+      "note": "[Seri 2010] PDRB Kabupaten Berau Atas Dasar Harga Konstan Menurut Lapangan Usaha (Juta Rupiah)"
+    }
+  ],
+  "turvar": [
+    {
+      "val": "0",
+      "label": "Tidak ada"
+    }
+  ],
+  "labelvervar": "Lapangan Usaha",
+  "vervar": [
+    {
+      "val": 1,
+      "label": "(A) Pertanian, Kehutanan, dan Perikanan"
+    },
+    {
+      "val": 2,
+      "label": "(B) Pertambangan dan Penggalian"
+    },
+    {
+      "val": 3,
+      "label": "(C) Industri Pengolahan"
+    },
+    {
+      "val": 4,
+      "label": "(D) Pengadaan Listrik dan Gas"
+    },
+    {
+      "val": 5,
+      "label": "(E) Pengadaan Air, Pengelolaan Sampah, Limbah dan Daur Ulang"
+    },
+    {
+      "val": 6,
+      "label": "(F) Konstruksi"
+    },
+    {
+      "val": 7,
+      "label": "(G) Perdagangan Besar dan Eceran; Reparasi Mobil dan Sepeda Motor"
+    },
+    {
+      "val": 8,
+      "label": "(H) Transportasi dan Pergudangan"
+    },
+    {
+      "val": 9,
+      "label": "(I) Penyediaan Akomodasi dan Makan Minum"
+    },
+    {
+      "val": 10,
+      "label": "(J) Informasi dan Komunikasi"
+    },
+    {
+      "val": 11,
+      "label": "(K) Jasa Keuangan dan Asuransi"
+    },
+    {
+      "val": 12,
+      "label": "(L) Real Estat"
+    },
+    {
+      "val": 13,
+      "label": "(M,N) Jasa Perusahaan"
+    },
+    {
+      "val": 14,
+      "label": "(O) Administrasi Pemerintahan, Pertahanan dan Jaminan Sosial Wajib"
+    },
+    {
+      "val": 15,
+      "label": "(P) Jasa Pendidikan"
+    },
+    {
+      "val": 16,
+      "label": "(Q) Jasa Kesehatan dan Kegiatan Sosial"
+    },
+    {
+      "val": 17,
+      "label": "(R,S,T,U) Jasa lainnya"
+    },
+    {
+      "val": 18,
+      "label": "Total PDRB"
+    }
+  ],
+  "tahun": [
+    {
+      "val": 121,
+      "label": "2021"
+    },
+    {
+      "val": 122,
+      "label": "2022"
+    }
+  ],
+  "turtahun": [
+    {
+      "val": 0,
+      "label": "Tahun"
+    }
+  ],
+  "datacontent": {
+    "110601210": 2653.04,
+    "110601220": 2730.49,
+    "11061091210": 2653044.98,
+    "11061091220": 2730490.44,
+    "210601210": 18099.01,
+    "210601220": 18698.45,
+    "21061091210": 18099014.52,
+    "21061091220": 18698448.14,
+    "310601210": 1097.5,
+    "310601220": 1137.38,
+    "31061091210": 1097495.22,
+    "31061091220": 1137378.74,
+    "410601210": 12.46,
+    "410601220": 12.87,
+    "41061091210": 12458.93,
+    "41061091220": 12874.88,
+    "510601210": 12.87,
+    "510601220": 13.61,
+    "51061091210": 12866.49,
+    "51061091220": 13605.78,
+    "610601210": 1051.22,
+    "610601220": 1128.33,
+    "61061091210": 1051215.91,
+    "61061091220": 1128330.05,
+    "710601210": 1818.15,
+    "710601220": 1927.2,
+    "71061091210": 1818147.6,
+    "71061091220": 1927200.74,
+    "810601210": 1433.69,
+    "810601220": 1521.09,
+    "81061091210": 1433693.38,
+    "81061091220": 1521087.25,
+    "910601210": 267.92,
+    "910601220": 288.6,
+    "91061091210": 267916.43,
+    "91061091220": 288596.5,
+    "1010601210": 355.66,
+    "1010601220": 378.12,
+    "101061091210": 355660.54,
+    "101061091220": 378116.77,
+    "1110601210": 137.29,
+    "1110601220": 149,
+    "111061091210": 137288.17,
+    "111061091220": 148999.57,
+    "1210601210": 253.41,
+    "1210601220": 260.64,
+    "121061091210": 253413.11,
+    "121061091220": 260642.54,
+    "1310601210": 25.89,
+    "1310601220": 27.23,
+    "131061091210": 25889.01,
+    "131061091220": 27226.97,
+    "1410601210": 274.58,
+    "1410601220": 291.77,
+    "141061091210": 274579.62,
+    "141061091220": 291766.69,
+    "1510601210": 744.92,
+    "1510601220": 780.48,
+    "151061091210": 744916.94,
+    "151061091220": 780476.74,
+    "1610601210": 383.56,
+    "1610601220": 401.69,
+    "161061091210": 383561.92,
+    "161061091220": 401686.48,
+    "1710601210": 181.49,
+    "1710601220": 193.91,
+    "171061091210": 181486.94,
+    "171061091220": 193907.23,
+    "1810601210": 28802.65,
+    "1810601220": 29940.84,
+    "181061091210": 28802649.72,
+    "181061091220": 29940835.51
+  },
+  "related": null
+}

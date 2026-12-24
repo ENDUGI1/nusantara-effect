@@ -7,6 +7,7 @@ import { renderPlot } from "../lib/plot";
 import {
   komposisiSektor,
   sektorKonstruksi,
+  konstruksiPembanding,
   pertumbuhanSektorRiil,
   CORE_ID,
 } from "../lib/data";
@@ -190,26 +191,61 @@ const svgDilusi = renderPlot({
   ],
 });
 
-/* ---------- C. Empat wilayah ---------- */
+/* ---------- C. Sepuluh wilayah ---------- */
 const konstruksi = sektorKonstruksi().sort((a, b) => a.perubahan - b.perubahan);
 const dumbbell = konstruksi.flatMap((k) => [
-  { wilayah: k.wilayah, fase: "pra 2015–2021", nilai: k.pra },
-  { wilayah: k.wilayah, fase: "pasca 2022–2025", nilai: k.pasca },
+  { wilayah: k.wilayah, grup: k.grup, fase: "pra 2015–2021", nilai: k.pra },
+  { wilayah: k.wilayah, grup: k.grup, fase: "pasca 2022–2025", nilai: k.pasca },
 ]);
 
-const svgBanding = renderPlot({
-  height: 300,
-  width: 940,
-  marginLeft: 190,
-  marginRight: 70,
-  x: { label: t("pangsa konstruksi terhadap PDRB (%)", "construction’s share of GRDP (%)"), grid: true, domain: [0, 48] },
-  y: { label: null, domain: konstruksi.map((k) => k.wilayah) },
+const warnaGrup = (d: { grup: string }) => WARNA[d.grup as keyof typeof WARNA];
+const pembanding = konstruksiPembanding();
+const cari = (nama: string) => konstruksi.find((k) => k.wilayah === nama)!;
+const tetangga = konstruksi.filter((k) => k.grup === "ring");
+const porsiTetangga = tetangga.reduce((n, k) => n + k.perubahan, 0) / tetangga.length;
+
+/* Nilai riil: tidak terpengaruh naik-turunnya harga batu bara. */
+const urutRiil = [...konstruksi].sort((a, b) => a.tumbuhRiil - b.tumbuhRiil);
+const gambarRiil = (width: number, hp = false) => renderPlot({
+  height: 400,
+  width,
+  marginLeft: hp ? 122 : 190,
+  marginRight: hp ? 46 : 70,
+  ...(hp ? { style: { fontSize: "12px" } } : {}),
+  x: { ticks: hp ? 3 : undefined, label: hp ? null : t(`pertumbuhan nilai riil konstruksi 2021 → ${konstruksi[0].tahunAkhir} (%)`, `real growth in construction 2021 → ${konstruksi[0].tahunAkhir} (%)`), grid: true },
+  y: { label: null, domain: urutRiil.map((k) => k.wilayah).reverse() },
+  marks: [
+    Plot.barX(urutRiil, { y: "wilayah", x: "tumbuhRiil", fill: warnaGrup, insetTop: 6, insetBottom: 6 }),
+    Plot.ruleX([0], { stroke: "var(--muted)" }),
+    Plot.text(urutRiil, {
+      y: "wilayah",
+      x: (d: any) => Math.max(0, d.tumbuhRiil),
+      text: (d: any) => `${d.tumbuhRiil > 0 ? "+" : "−"}${angka(Math.abs(d.tumbuhRiil), 0)}%`,
+      dx: 7,
+      textAnchor: "start",
+      fontSize: 12,
+      fill: "var(--muted)",
+    }),
+  ],
+});
+
+const svgRiil = gambarRiil(940);
+const svgRiilHp = gambarRiil(380, true);
+
+const gambarBanding = (width: number, hp = false) => renderPlot({
+  height: 440,
+  width,
+  marginLeft: hp ? 122 : 190,
+  marginRight: hp ? 46 : 70,
+  ...(hp ? { style: { fontSize: "12px" } } : {}),
+  x: { ticks: hp ? 4 : undefined, label: hp ? null : t("pangsa konstruksi terhadap PDRB (%)", "construction’s share of GRDP (%)"), grid: true, domain: [0, hp ? 52 : 48] },
+  y: { label: null, domain: konstruksi.map((k) => k.wilayah).reverse() },
   marks: [
     Plot.link(konstruksi, {
       y: "wilayah",
       x1: "pra",
       x2: "pasca",
-      stroke: (d: any) => (d.wilayah_id === CORE_ID ? WARNA.inti : WARNA.kontrol),
+      stroke: warnaGrup,
       strokeWidth: 2,
       strokeOpacity: 0.4,
     }),
@@ -218,13 +254,8 @@ const svgBanding = renderPlot({
       x: "nilai",
       // pra = lingkaran kosong (isi warna kertas), pasca = terisi warna wilayah
       fill: (d: any) =>
-        d.fase.startsWith("pra")
-          ? "var(--paper)"
-          : d.wilayah === "Penajam Paser Utara"
-            ? WARNA.inti
-            : WARNA.kontrol,
-      stroke: (d: any) =>
-        d.wilayah === "Penajam Paser Utara" ? WARNA.inti : WARNA.kontrol,
+        d.fase.startsWith("pra") ? "var(--paper)" : warnaGrup(d),
+      stroke: warnaGrup,
       strokeWidth: 2,
       r: 5.5,
     }),
@@ -233,7 +264,7 @@ const svgBanding = renderPlot({
       // label selalu di sisi kanan pasangan titik, supaya tidak menimpa
       // lingkaran ketika pasca lebih kecil dari pra (kasus Balikpapan)
       x: (d: any) => Math.max(d.pra, d.pasca),
-      text: (d: any) => `${d.perubahan > 0 ? "+" : ""}${angka(d.perubahan, 1)} ${t("pp", "pts")}`,
+      text: (d: any) => `${d.perubahan > 0 ? "+" : "−"}${angka(Math.abs(d.perubahan), 1)} ${t("pp", "pts")}`,
       dx: 11,
       textAnchor: "start",
       fontSize: 12,
@@ -241,11 +272,13 @@ const svgBanding = renderPlot({
     }),
   ],
 });
+const svgBanding = gambarBanding(940);
+const svgBandingHp = gambarBanding(380, true);
 
 const ppuK = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
 const konstruksiAbs = pertumbuhanSektor.find((d) => d.sektor.startsWith("F. Konstruksi"))!;
 const { tambahKonstruksi, tambahLain } = riil;
-const ubah = (nama: string) => konstruksi.find((k) => k.wilayah === nama)!.perubahan;
+const ubah = (nama: string) => cari(nama).perubahan;
 const ubahSmd = ubah("Samarinda");
 const ubahKkr = ubah("Kutai Kartanegara");
 const ubahBpp = ubah("Balikpapan");
@@ -377,6 +410,35 @@ const ubahBpp = ubah("Balikpapan");
 
     <section class="pt-8">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        {en ? (<>Construction grew almost everywhere. It exploded in one place.</>) : (<>Konstruksi tumbuh hampir di mana-mana. Meledaknya di satu tempat.</>)}
+      </h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Perhaps the whole province was building more, new capital or not. It was, though on
+        a different scale. In the six comparison regions, construction output rose between
+        {angka(pembanding.tumbuhMin, 0)} and {angka(pembanding.tumbuhMaks, 0)} percent from 2021
+        to {ppuK.tahunAkhir}, or {angka(pembanding.tumbuhGabungan, 0)} percent combined. In Penajam
+        Paser Utara it rose <b style="color:var(--ink)">{angka(ppuK.tumbuhRiil, 0)} percent</b>.</>) : (<>Bisa saja seluruh provinsi memang sedang banyak membangun, ada IKN atau tidak.
+        Memang begitu, tapi skalanya jauh berbeda. Di enam daerah pembanding, nilai
+        konstruksi naik {angka(pembanding.tumbuhMin, 0)} sampai {angka(pembanding.tumbuhMaks, 0)} persen
+        dari 2021 ke {ppuK.tahunAkhir}, atau {angka(pembanding.tumbuhGabungan, 0)} persen kalau digabung.
+        Di Penajam Paser Utara naiknya <b style="color:var(--ink)">{angka(ppuK.tumbuhRiil, 0)} persen</b>.</>)}
+      </p>
+
+      <Figure
+        judul={t("Pertumbuhan nilai konstruksi di sepuluh kabupaten dan kota", "Growth in construction output, ten regencies and cities")}
+        sublabel={t(`Harga konstan 2010, perubahan 2021 → ${ppuK.tahunAkhir}`, `Constant 2010 prices, change 2021 → ${ppuK.tahunAkhir}`)}
+        svg={svgRiil}
+        svgMobile={svgRiilHp}
+        minLebar="0px"
+        ringkasan={t(`Nilai riil konstruksi di Penajam Paser Utara naik ${angka(ppuK.tumbuhRiil, 0)} persen, sementara enam daerah pembanding naik ${angka(pembanding.tumbuhMin, 0)} sampai ${angka(pembanding.tumbuhMaks, 0)} persen.`, `Construction output in Penajam Paser Utara rose ${angka(ppuK.tumbuhRiil, 0)} percent in real terms, while the six comparison regions rose between ${angka(pembanding.tumbuhMin, 0)} and ${angka(pembanding.tumbuhMaks, 0)} percent.`)}
+        catatan={t(`Jingga: Penajam Paser Utara. Hijau tua: tiga daerah penyangga. Abu-abu: enam pembanding. Persentase Penajam Paser Utara besar antara lain karena titik awalnya kecil, ${bulat(ppuK.riilAwal)} miliar rupiah pada 2021. Dalam rupiah pun tambahannya tetap yang terbesar: ${bulat(ppuK.riilAkhir - ppuK.riilAwal)} miliar.`, `Orange: Penajam Paser Utara. Teal: the three neighboring areas. Gray: the six comparison regions. The percentage for Penajam Paser Utara is large partly because it started small, at ${bulat(ppuK.riilAwal)} billion rupiah in 2021. Its increase is still the largest in rupiah: ${bulat(ppuK.riilAkhir - ppuK.riilAwal)} billion.`)}
+        kolom={t(["Wilayah", "2021 (Miliar Rp)", `${ppuK.tahunAkhir} (Miliar Rp)`, "Pertumbuhan (%)"], ["Region", "2021 (billion Rp)", `${ppuK.tahunAkhir} (billion Rp)`, "Growth (%)"])}
+        baris={[...urutRiil].reverse().map((k) => [k.wilayah, angka(k.riilAwal, 0), angka(k.riilAkhir, 0), angka(k.tumbuhRiil, 1)])}
+      />
+    </section>
+
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
         {en ? (<>Balikpapan, Samarinda, and Kutai Kartanegara got almost none of it</>) : (<>Balikpapan, Samarinda, dan Kutai Kartanegara nyaris tidak kebagian</>)}
       </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
@@ -385,22 +447,29 @@ const ubahBpp = ubah("Balikpapan");
         directly. If building the capital really brought its surroundings to life,
         construction’s share should have risen noticeably in all three. Instead, Samarinda
         rose {angka(ubahSmd, 1)} percentage points, Kutai Kartanegara {angka(ubahKkr, 1)}, and
-        Balikpapan fell {angka(-ubahBpp, 1)}.</>) : (<>Ketiga daerah tersebut disebut wilayah penyangga IKN: Balikpapan pintu masuk
+        Balikpapan fell {angka(-ubahBpp, 1)}. On average that is {angka(porsiTetangga, 1)} points,
+        no better than the {angka(pembanding.perubahanPorsi, 1)} points in the six comparison
+        regions. So far, being next to the new capital has not come with a construction boom.</>) : (<>Ketiga daerah tersebut disebut wilayah penyangga IKN: Balikpapan pintu masuk
         udara dan lautnya, Samarinda ibu kota provinsi, Kutai Kartanegara tetangga
         langsung kawasan IKN. Kalau pembangunan ibu kota benar-benar menghidupkan
         wilayah sekitarnya, porsi konstruksi di ketiganya semestinya ikut naik
         berarti. Yang terjadi: Samarinda naik {angka(ubahSmd, 1)} poin persen, Kutai Kartanegara
-        {angka(ubahKkr, 1)} poin, dan Balikpapan justru turun {angka(-ubahBpp, 1)} poin.</>)}
+        {angka(ubahKkr, 1)} poin, dan Balikpapan justru turun {angka(-ubahBpp, 1)} poin.
+        Rata-ratanya {angka(porsiTetangga, 1)} poin, tidak lebih baik dari {angka(pembanding.perubahanPorsi, 1)} poin
+        di enam daerah pembanding. Sejauh ini, bertetangga dengan IKN belum disertai
+        ledakan konstruksi.</>)}
       </p>
 
       <Figure
         judul={t("Pangsa sektor konstruksi, pra dibanding pasca", "Construction’s share of the economy, before and after")}
         sublabel={t("Rata-rata 2015–2021 (lingkaran kosong) dibanding 2022–2025 (lingkaran penuh)", "2015–2021 average (hollow circle) against 2022–2025 (filled circle)")}
         svg={svgBanding}
-        ringkasan={t(`Penajam Paser Utara naik ${angka(ppuK.perubahan, 1)} poin persen, sementara tiga wilayah penyangga lain bergerak antara turun ${angka(-ubahBpp, 1)} dan naik ${angka(ubahSmd, 1)} poin persen.`, `Penajam Paser Utara rose ${angka(ppuK.perubahan, 1)} percentage points, while the three neighboring areas moved between a fall of ${angka(-ubahBpp, 1)} and a rise of ${angka(ubahSmd, 1)} points.`)}
-        catatan={t("Perbedaan sebesar ini menyiratkan aktivitas konstruksi IKN sebagian besar tercatat di wilayah proyeknya sendiri, belum melebar sebagai kegiatan pembangunan di kota sekitarnya.", "A gap this wide suggests that construction work on the capital is mostly recorded in the area where it takes place, and has not yet spread as building activity in the cities nearby.")}
+        svgMobile={svgBandingHp}
+        minLebar="0px"
+        ringkasan={t(`Penajam Paser Utara naik ${angka(ppuK.perubahan, 1)} poin persen, sementara tiga wilayah penyangga bergerak antara turun ${angka(-ubahBpp, 1)} dan naik ${angka(ubahSmd, 1)} poin persen, dan enam pembanding naik rata-rata ${angka(pembanding.perubahanPorsi, 1)} poin.`, `Penajam Paser Utara rose ${angka(ppuK.perubahan, 1)} percentage points, while the three neighboring areas moved between a fall of ${angka(-ubahBpp, 1)} and a rise of ${angka(ubahSmd, 1)} points, and the six comparison regions rose ${angka(pembanding.perubahanPorsi, 1)} points on average.`)}
+        catatan={t("Perbedaan sebesar ini menyiratkan aktivitas konstruksi IKN sebagian besar tercatat di wilayah proyeknya sendiri, belum melebar sebagai kegiatan pembangunan di kota sekitarnya. Porsi memakai harga berlaku: di daerah batu bara, porsi konstruksi bisa turun hanya karena harga batu bara naik. Karena itu bacalah bersama grafik nilai riil di atas.", "A gap this wide suggests that construction work on the capital is mostly recorded in the area where it takes place, and has not yet spread as building activity in the cities nearby. Shares use current prices: in coal regions, construction’s share can fall simply because coal got more expensive, so read this together with the real growth chart above.")}
         kolom={t(["Wilayah", "Pra (%)", "Pasca (%)", "Perubahan (pp)"], ["Region", "Before (%)", "After (%)", "Change (points)"])}
-        baris={konstruksi.map((k) => [k.wilayah, k.pra, k.pasca, k.perubahan])}
+        baris={[...konstruksi].reverse().map((k) => [k.wilayah, angka(k.pra, 2), angka(k.pasca, 2), angka(k.perubahan, 2)])}
       />
     </section>
 
