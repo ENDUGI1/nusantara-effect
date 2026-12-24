@@ -50,6 +50,7 @@ import json
 import os
 import sys
 import time
+from datetime import date
 from pathlib import Path
 
 import requests
@@ -122,7 +123,9 @@ SLEEP_BETWEEN = 2.0   # jeda antar-request. Sistem API baru (Des 2026) membalas
                       # HTTP 429 pada jeda 1,2 dtk; 2 dtk + coba ulang di api_get.
 MAKS_COBA_429 = 6     # percobaan ulang saat kena 429, jeda berlipat dua tiap kali
 TH_ID_MIN = 115       # 2015 -- batas bawah yang relevan untuk baseline pra-IKN
-TH_ID_MAX = 126       # 2026 -- tolak tahun proyeksi ke depan (mis. var 943 s/d 2035)
+# Batas atas = tahun berjalan: menolak tahun proyeksi ke depan (var 943 s/d 2035)
+# tanpa harus diubah tangan tiap tahun. th_id = tahun - 1900.
+TH_ID_MAX = date.today().year - 1900
 TH_PER_REQUEST = 2    # batas keras dari API, jangan dinaikkan
 RAW_DIR = Path("data/raw")
 

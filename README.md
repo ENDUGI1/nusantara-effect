@@ -61,7 +61,7 @@ BPS Web API → extract → transform → analyze → stress tests → automated
 |---|---|
 | Data pipeline | Python standard library plus `requests`. 23 tables from BPS-Statistics Indonesia, raw responses kept as received, 3,821 tidy rows, nothing imputed |
 | Synthetic control | Solved exactly over all 63 subsets of comparison regions, no statistics package |
-| Checks | `periksa_ikn.py` reconciles growth rates with levels, quarters with full years, and the video narration with the data. [GitHub Actions](.github/workflows/periksa.yml) reruns the pipeline on every push and fails if any output changes |
+| Checks | `periksa_ikn.py` reconciles growth rates with levels, quarters with full years, and the video narration with the data. [GitHub Actions](.github/workflows/periksa.yml) reruns the pipeline on every push and fails if any output changes, then checks every page for broken links, missing figures, and untranslated text |
 | Website | Astro, with charts drawn as SVG at build time. Four of the six pages ship no JavaScript, and every chart has a table equivalent for screen readers |
 | Two languages | English and Indonesian text sit side by side over one set of calculations, so the numbers cannot drift apart |
 | Video | Two-minute narrated explainer built with Remotion from the same data files |

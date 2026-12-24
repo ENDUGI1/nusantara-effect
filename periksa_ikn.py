@@ -20,7 +20,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from analyze_ikn import CONTROL_IDS, CORE_ID, PROVINCE_AGG, RING_IDS
+from analyze_ikn import CONTROL_IDS, CORE_ID, POST, PROVINCE_AGG, RING_IDS
 
 ROOT = Path(__file__).resolve().parent
 CURATED = ROOT / "data/curated"
@@ -92,6 +92,11 @@ cek("pangsa sektor berjumlah 100% (selisih <= 0,2)",
     [f"{k}: {v:.2f}" for k, v in pangsa.items() if abs(v - 100) > 0.2])
 
 print("=== ANALISIS ===")
+# Jendela "sesudah" ditulis tangan (nama kolom dan teks situs menyebut tahunnya).
+# Begitu PDRB setahun yang baru masuk, memperpanjangnya adalah keputusan sadar.
+cek("jendela sesudah 2022 mencakup tahun data terakhir",
+    [f"data sampai {tahun[-1]}, jendela sampai {POST.stop - 1}: perpanjang POST di analyze_ikn.py "
+     f"dan sebutan 2022-{POST.stop - 1} di situs"] if tahun[-1] != POST.stop - 1 else [])
 tri = {r["wilayah_id"] for r in baca(CURATED / "triwulanan.csv")}
 cek("triwulanan.csv memuat 10 kabupaten/kota", [w for w in KAB if w not in tri])
 bobot = [float(r["bobot"]) for r in baca(CURATED / "uji_bobot.csv")]

@@ -172,6 +172,23 @@ python periksa_ikn.py                 # harus "SEMUA LOLOS" sebelum terbit
 `data/raw/` berfungsi sebagai cache — transform bisa dijalankan berulang tanpa
 menyentuh API. Pakai `--refresh` kalau memang mau tarik ulang.
 
+## Kalau BPS merilis data baru
+
+`python cek_pembaruan.py` membandingkan 23 tabel di BPS dengan yang tersimpan,
+tanpa mengubah apa pun. Kalau ada yang baru:
+
+1. `python extract_ikn.py --quarterly --refresh`, lalu jalankan ulang urutan di atas.
+2. `periksa_ikn.py` akan menunjuk hal yang tidak bisa diputuskan mesin: narasi video
+   yang angkanya sudah usang, dan jendela "sesudah 2022" yang perlu diperpanjang saat
+   PDRB setahun yang baru terbit (`POST` di `analyze_ikn.py` dan sebutan tahunnya di situs).
+3. Baca ulang teks halaman. Angkanya ikut data, tapi kalimatnya ditulis untuk keadaan
+   per akhir 2026.
+4. `npm run build --prefix site`, lalu `npm run periksa --prefix site`.
+
+GitHub Actions bisa mengeceknya tiap Senin (`.github/workflows/data-baru.yml`). Fitur
+ini mati sampai secret `BPS_API_KEY` diisi di pengaturan repo. Kalau ada data baru,
+pekerjaannya sengaja dibuat gagal supaya GitHub mengirim pemberitahuan.
+
 ## Yang wajib dibaca sebelum menyentuh extractor
 
 `CATATAN_API_BPS.md`. Ringkasnya, dua jebakan yang sudah pernah

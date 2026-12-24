@@ -1,0 +1,32 @@
+name: Data baru BPS
+
+# Membandingkan tabel BPS dengan yang tersimpan di repo. Tidak mengubah apa pun.
+# Mati sampai secret BPS_API_KEY diisi. Gagal = ada data baru (kode keluar 10),
+# supaya GitHub mengirim pemberitahuan ke pemilik repo.
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Senin 10.00 WITA
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
+    steps:
+      - if: env.BPS_API_KEY == ''
+        run: echo "::notice::Secret BPS_API_KEY belum diisi, pengecekan dilewati."
+      - if: env.BPS_API_KEY != ''
+        uses: actions/checkout@v4
+      - if: env.BPS_API_KEY != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: env.BPS_API_KEY != ''
+        run: |
+          pip install requests
+          python cek_pembaruan.py
