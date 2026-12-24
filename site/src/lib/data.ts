@@ -6,7 +6,7 @@
  * Sumbernya file hasil pipeline Python di root repo (satu level di atas site/).
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseCsv } from "./csv";
 
@@ -131,6 +131,10 @@ export function pipelineStats() {
   return {
     nTabel: cov.length,
     nFacts: facts.length,
+    nSalinan: read("data/staging/rejects.csv").filter((r) => r.alasan.startsWith("salinan")).length,
+    nMentah: readdirSync(resolve(REPO_ROOT, "data/raw"), { recursive: true }).filter((f) =>
+      String(f).endsWith(".json"),
+    ).length,
     // 6499 adalah agregat Provinsi Kaltim, bukan kabupaten/kota -- jangan ikut
     // dihitung. Kaltim punya 10 kabupaten/kota.
     nWilayah: new Set(
@@ -148,6 +152,123 @@ export function pipelineStats() {
       .filter(Boolean)
       .sort()
       .at(-1),
+  };
+}
+
+// ---- hasil uji_ikn.py ----
+export const ujiPratren = () =>
+  read("data/curated/uji_pratren.csv").map((r) => ({
+    tahun: Number(r.tahun),
+    ppu: Number(r.laju_ppu),
+    pembanding: Number(r.laju_pembanding),
+    selisih: Number(r.selisih),
+    pra: r.jendela === "pra",
+  }));
+
+export const ujiPlaseboWaktu = () =>
+  read("data/curated/uji_plasebo_waktu.csv").map((r) => ({
+    mulai: Number(r.mulai),
+    asli: r.jenis === "asli",
+    did: Number(r.did),
+  }));
+
+export const ujiSintetis = () =>
+  read("data/curated/uji_sintetis.csv").map((r) => ({
+    tahun: Number(r.tahun),
+    ppu: Number(r.ppu_miliar),
+    sintetis: Number(r.sintetis_miliar),
+    min: Number(r.sintetis_min_miliar),
+    maks: Number(r.sintetis_maks_miliar),
+    selisih: Number(r.selisih_miliar),
+    persen: Number(r.selisih_persen),
+  }));
+
+export const ujiBobot = () =>
+  read("data/curated/uji_bobot.csv").map((r) => ({ wilayah: r.wilayah, bobot: Number(r.bobot) }));
+
+export const ujiPlaseboWilayah = () =>
+  read("data/curated/uji_plasebo_wilayah.csv").map((r) => ({
+    wilayah_id: r.wilayah_id,
+    wilayah: r.wilayah,
+    grup: r.grup,
+    pra: Number(r.rmspe_pra),
+    pasca: Number(r.rmspe_pasca),
+    rasio: Number(r.rasio),
+    persen: Number(r.selisih_akhir_persen),
+  }));
+
+export const ujiPlaseboJalur = () =>
+  read("data/curated/uji_plasebo_jalur.csv").map((r) => ({
+    wilayah_id: r.wilayah_id,
+    wilayah: r.wilayah,
+    grup: r.grup,
+    tahun: Number(r.tahun),
+    persen: Number(r.selisih_persen),
+  }));
+
+// ---- data untuk halaman Jelajah ----
+const URUT_TRIWULAN: Record<string, number> = {
+  "Triwulan I": 1,
+  "Triwulan II": 2,
+  "Triwulan III": 3,
+  "Triwulan IV": 4,
+};
+
+/** `level: true` = besaran yang masuk akal dibaca sebagai indeks (awal = 100). */
+const DAFTAR_JELAJAH = [
+  { id: "95", nama: "Pertumbuhan ekonomi (tahunan)", satuan: "persen", desimal: 2, level: false },
+  { id: "1022", nama: "Pertumbuhan ekonomi (triwulanan)", satuan: "persen", desimal: 2, level: false },
+  { id: "93", nama: "Ukuran ekonomi, PDRB (tahunan)", satuan: "miliar rupiah", desimal: 0, level: true },
+  { id: "1018", nama: "Ukuran ekonomi, PDRB (triwulanan)", satuan: "miliar rupiah", desimal: 0, level: true },
+  { id: "158", nama: "Porsi terhadap ekonomi provinsi", satuan: "persen", desimal: 2, level: false },
+  { id: "526", nama: "PDRB per kapita", satuan: "juta rupiah", desimal: 1, level: true },
+  { id: "111", nama: "Penduduk miskin (persentase)", satuan: "persen", desimal: 2, level: false },
+  { id: "84", nama: "Penduduk miskin (jumlah)", satuan: "ribu jiwa", desimal: 1, level: true },
+  { id: "110", nama: "Garis kemiskinan", satuan: "rupiah per orang per bulan", desimal: 0, level: true },
+  { id: "59", nama: "Pengangguran terbuka", satuan: "persen", desimal: 2, level: false },
+  { id: "943", nama: "Proyeksi penduduk", satuan: "ribu jiwa", desimal: 1, level: true },
+];
+
+const HARGA_KONSTAN = "Atas dasar harga konstan 2010, jadi kenaikan harga sudah dikeluarkan.";
+const CATATAN_JELAJAH: Record<string, string> = {
+  "95": HARGA_KONSTAN,
+  "93": HARGA_KONSTAN,
+  "1022": "Dibanding triwulan yang sama tahun sebelumnya. " + HARGA_KONSTAN,
+  "1018":
+    HARGA_KONSTAN +
+    " Belum disesuaikan terhadap musim, jadi triwulan I biasanya lebih rendah dari triwulan IV sebelumnya.",
+  "526":
+    "Hati-hati membaca Penajam Paser Utara: pembaginya adalah proyeksi penduduk yang sudah memuat asumsi perpindahan ke IKN.",
+  "943":
+    "Ini proyeksi, bukan hasil hitungan lapangan. Lonjakan Penajam Paser Utara berasal dari asumsi perpindahan penduduk ke IKN.",
+  "110": "Dalam rupiah tahun berjalan, jadi sebagian besar kenaikannya adalah kenaikan harga.",
+};
+
+export function dataJelajah() {
+  const fakta = read("data/staging/facts_long.csv").filter((r) => r.layer === "A");
+  const nama = new Map(fakta.map((r) => [r.wilayah_id, r.wilayah]));
+  const urutan = [CORE_ID, ...RING_IDS, ...CONTROL_IDS, PROVINCE_AGG];
+  const indikator = DAFTAR_JELAJAH.map((i) => {
+    const triwulan = i.id === "1018" || i.id === "1022";
+    const baris = fakta
+      .filter((r) => r.var_id === i.id && (triwulan ? URUT_TRIWULAN[r.periode] : r.periode === "Tahunan"))
+      .map((r) => ({
+        w: r.wilayah_id,
+        p: triwulan ? `${r.tahun} Q${URUT_TRIWULAN[r.periode]}` : r.tahun,
+        v: Number(r.nilai),
+      }));
+    const periode = [...new Set(baris.map((b) => b.p))].sort();
+    const peta = new Map(baris.map((b) => [`${b.w}|${b.p}`, b.v]));
+    const nilai = Object.fromEntries(
+      urutan
+        .filter((w) => baris.some((b) => b.w === w))
+        .map((w) => [w, periode.map((p) => peta.get(`${w}|${p}`) ?? null)]),
+    );
+    return { ...i, catatan: CATATAN_JELAJAH[i.id] ?? "", periode, nilai };
+  });
+  return {
+    wilayah: urutan.map((id) => ({ id, nama: nama.get(id)!, grup: grupOf(id) })),
+    indikator,
   };
 }
 

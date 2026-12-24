@@ -40,7 +40,9 @@ Dua koreksi penting yang muncul saat verifikasi, dan keduanya membalik bacaan na
   awal 2026 dan 7,4% pada 2026 Q3, ke nilai triwulanan tertinggi (3.610 miliar).
   Itu jauh di bawah lonjakan 20–45%, tapi di atas laju PPU sebelum IKN (maks. 2,6%
   setahun pada 2017–2019). Baru satu triwulan; belum bisa disebut tren.
-  Balikpapan justru mempercepat saat PPU melambat, jadi perlambatan 2025 khas PPU.
+  Balikpapan justru mempercepat saat PPU melambat, dan enam pembanding tetap tumbuh
+  rata-rata 2,8–4,7%; Paser, Berau, dan Kutai Timur sempat negatif, masing-masing satu
+  triwulan. Jadi perlambatan 2025 bukan gejala seluruh provinsi.
 
 Ceritanya: lonjakan PPU nyata dan besar, tapi hampir seluruhnya konstruksi.
 Perbaikan kesejahteraan jauh lebih kecil daripada lonjakan output — itu justru
@@ -53,9 +55,23 @@ temuan yang layak diangkat, bukan disembunyikan.
 2. Penyebut per kapita **sirkular** — proyeksi penduduk PPU 178 → 523 ribu jiwa
    (2020→2026) sudah memuat asumsi migrasi IKN milik BPS. Jendela per kapita
    dipotong di 2024, dan tetap indikatif saja.
-3. Tidak ada uji tren paralel maupun inferensi statistik. Ini selisih deskriptif
-   terstruktur, bukan klaim kausal.
+3. Bukan bukti kausal. Uji ketahanan ada (`uji_ikn.py`, halaman `/uji`), tapi
+   dengan 7 wilayah nilai p terkecil yang mungkin 1/7 = 0,14. Jangan pernah
+   menulis "signifikan".
 4. Komposisi sektor hanya tersedia untuk 4 wilayah fokus — tanpa pembanding.
+
+## Uji ketahanan (`uji_ikn.py`)
+
+| Uji | Hasil |
+|---|---|
+| Tren sebelum IKN | laju PPU rata-rata 1,3 poin **di bawah** pembanding; tidak ada tren naik |
+| Tanggal mulai palsu (2018/2019/2020) | −1,3 / −1,4 / −1,3 poin, dibanding +17,5 pada tanggal asli |
+| Kontrol sintetis | meleset maks. 1,6% selama 2015–2021; pada 2025 PPU **73%** di atas kembarannya |
+| Buang satu pembanding | selisih 2025 tetap 67–81% |
+| Wilayah palsu | selisih terbesar kedua hanya 16%. Rasio RMSPE: PPU peringkat 1 dari 7, tapi **2 dari 10** kalau penyangga ikut (Samarinda di atasnya) |
+
+Hasil terakhir sengaja ditampilkan di situs. Bobot sintetis dihitung eksak
+(seluruh 63 himpunan bagian donor), tanpa SciPy.
 
 ## Struktur
 
@@ -63,6 +79,8 @@ temuan yang layak diangkat, bukan disembunyikan.
 extract_ikn.py      raw dari BPS Web API  -> data/raw/{domain}_{var}/th{a}_{b}.json
 transform_ikn.py    raw -> staging -> curated (decode datacontent jadi tidy long)
 analyze_ikn.py      curated -> DiD deskriptif (perlakuan vs kontrol, pra vs pasca)
+uji_ikn.py          uji ketahanan: kontrol sintetis, tanggal palsu, wilayah palsu
+periksa_ikn.py      pemeriksaan otomatis data, analisis, dan narasi video (juga di CI)
 discover_vars.py    cari & VERIFIKASI var_id per domain (dipakai saat tabel kosong)
 coverage_report.csv laporan cakupan tiap tabel — cek ini dulu kalau ada yang aneh
 
@@ -92,8 +110,11 @@ Keputusan teknis yang menentukan:
 
 - **Chart dirender jadi SVG saat build** lewat jsdom, bukan di browser. Grafik
   naratif tidak pernah berubah setelah build, jadi tidak ada alasan mengirim
-  Plot + d3 ke pengunjung. `/sektor`, `/momentum`, dan `/data` karena itu tidak memuat JS
-  sama sekali.
+  Plot + d3 ke pengunjung. `/sektor`, `/momentum`, `/uji`, dan `/data` karena itu
+  tidak memuat JS sama sekali.
+- **`/jelajah` satu-satunya halaman yang sepenuhnya interaktif**: grafiknya SVG yang
+  digambar komponen Preact kecil, tanpa Plot/d3. Pilihan pembaca disimpan di alamat
+  halaman supaya bisa dibagikan.
 - **CSV dibaca saat build** dari `data/curated/`. Browser tidak pernah
   menghubungi BPS; token tidak pernah menyentuh frontend.
 - **Warna sebagai makna**: satu aksen dikunci hanya untuk PPU (wilayah
@@ -114,13 +135,15 @@ Bobot yang dikirim ke pengunjung (gzip):
 
 | halaman | HTML | JS |
 |---|---|---|
-| `/sektor`, `/momentum`, `/data` | 5–7 KB | **0** |
-| `/` | 67 KB | ~1 KB skrip gulir tersisip + 5 KB island uji kontrol, dimuat saat ter-scroll |
+| `/sektor`, `/momentum`, `/uji`, `/data` | 6–11 KB | **0** |
+| `/jelajah` | 12 KB (termasuk seluruh datanya) | 14 KB |
+| `/` | 71 KB | ~1 KB skrip gulir tersisip + 5 KB island uji kontrol, dimuat saat ter-scroll |
 
-Font 95 KB (4 berkas subset latin). JavaScript hanya ada di halaman utama, dan
-keduanya melayani pembaca, bukan hiasan: skrip gulir mengungkap temuan langkah
+Font 95 KB (4 berkas subset latin). JavaScript hanya ada di halaman utama dan
+`/jelajah`, dan semuanya melayani pembaca, bukan hiasan: skrip gulir mengungkap temuan langkah
 demi langkah, dan penukar kelompok kontrol membiarkan pembaca mengeluarkan
-wilayah pembanding mana pun lalu melihat selisihnya dihitung ulang.
+wilayah pembanding mana pun lalu melihat selisihnya dihitung ulang, dan
+penjelajah membiarkan pembaca memilih wilayah dan indikatornya sendiri.
 
 ## Menjalankan
 
@@ -130,6 +153,9 @@ export BPS_API_KEY="token_anda"
 python extract_ikn.py --quarterly     # ~80 request, beberapa menit (normal)
 python transform_ikn.py
 python analyze_ikn.py
+python uji_ikn.py
+python video/siapkan.py
+python periksa_ikn.py                 # harus "SEMUA LOLOS" sebelum terbit
 ```
 
 `data/raw/` berfungsi sebagai cache — transform bisa dijalankan berulang tanpa

@@ -18,6 +18,7 @@ import {
   CORE_ID,
   pipelineStats,
   transkripVideo,
+  ujiSintetis,
 } from "../lib/data";
 import { angka, bulat, tanggalPanjang } from "../lib/format";
 import "../styles/cerita.css";
@@ -429,6 +430,7 @@ const levelTerakhir = triLevel.at(-1)!;
 const levelRekor = triLevel.every((f) => f.nilai <= levelTerakhir.nilai);
 
 /* ---------- 4. Kesejahteraan ---------- */
+const sintAkhir = ujiSintetis().at(-1)!;
 const kesejahteraan = didKesejahteraan().filter((d) => d.did !== null);
 const konstruksi = sektorKonstruksi();
 const ppuLaju = didLaju.find((d) => d.wilayah_id === CORE_ID)!;
@@ -764,6 +766,14 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
         min={didMin}
         max={didMax}
       />
+      <p class="mt-0 mb-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        Cara yang lebih ketat adalah membuat “kembaran” Penajam Paser Utara dari campuran
+        daerah lain yang bergerak sama sebelum 2022. Pada {sintAkhir.tahun}, ekonomi yang
+        sebenarnya <b style="color:var(--ink)">{angka(sintAkhir.persen, 0)} persen lebih
+        besar</b> daripada kembarannya. <a href="/uji" style="color:var(--c-inti)"
+          >Lihat keempat ujinya →</a
+        >
+      </p>
     </section>
 
     <!-- KESEJAHTERAAN -->
@@ -899,11 +909,12 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
     <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">Yang tidak bisa disimpulkan dari sini</h2>
       <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
-        Tulisan ini tidak membuktikan IKN menyebabkan pertumbuhan tersebut. Untuk
-        klaim sebab-akibat dibutuhkan uji tren paralel dan inferensi statistik, dan
-        keduanya tidak dilakukan di sini — jumlah kabupatennya terlalu sedikit. Yang
-        disajikan adalah selisih antar-daerah yang disusun serapi mungkin, beserta
-        hal-hal yang bisa membuatnya keliru.
+        Tulisan ini tidak membuktikan IKN menyebabkan pertumbuhan tersebut. Temuannya
+        sudah diuji dengan empat cara, dari tren sebelum IKN sampai membandingkannya
+        dengan <a href="/uji" style="color:var(--c-inti)">kembaran sintetis</a>, dan
+        bertahan. Tapi sepuluh kabupaten dan kota terlalu sedikit untuk bukti statistik
+        yang kuat, dan uji itu hanya menunjukkan seberapa tidak biasa lonjakannya, bukan
+        penyebabnya.
       </p>
       <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         Satu yang paling perlu diketahui pembaca: BPS memproyeksikan penduduk
@@ -917,6 +928,13 @@ const ppuKonstruksi = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
           href="/data"
           class="font-[family-name:var(--font-mono)] text-sm"
           style="color:var(--c-inti)">Lihat data mentah, metode, dan keterbatasannya →</a
+        >
+      </p>
+      <p class="mt-3 mb-0">
+        <a
+          href="/jelajah"
+          class="font-[family-name:var(--font-mono)] text-sm"
+          style="color:var(--c-inti)">Pilih sendiri wilayah dan indikatornya →</a
         >
       </p>
     </section>

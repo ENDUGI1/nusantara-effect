@@ -21,7 +21,7 @@ CATATAN yang JANGAN dihapus saat menulis narasi dashboard:
     Lonjakan harga batu bara 2021-2022 mengangkat kontrol, sehingga estimasi DiD
     di sini cenderung KONSERVATIF (dampak IKN kemungkinan diremehkan, bukan
     dilebih-lebihkan). Sebut ini di dashboard.
-  - Ini bukan uji kausal formal: tidak ada uji tren paralel, tidak ada inferensi
+  - Ini bukan uji kausal formal: uji ketahanan ada di uji_ikn.py, tapi tidak ada inferensi
     statistik, n wilayah kecil. Sajikan sebagai selisih deskriptif yang terstruktur.
   - Komposisi sektor hanya tersedia untuk 4 wilayah fokus (Layer B), jadi bagian
     itu deskriptif saja -- tidak ada DiD.
@@ -225,7 +225,7 @@ def main() -> None:
     print("\n=== PERINGATAN UNTUK NARASI DASHBOARD ===")
     print("  - Kontrol didominasi ekonomi batu bara; boom harga 2021-22 mengangkat")
     print("    kontrol, jadi angka DiD di atas cenderung MEREMEHKAN dampak IKN.")
-    print("  - Tanpa uji tren paralel & inferensi statistik: ini selisih deskriptif")
+    print("  - Selisih deskriptif; uji ketahanannya di uji_ikn.py")
     print("    terstruktur, bukan klaim kausal. Sebutkan apa adanya.")
     print("  - Komposisi sektor hanya untuk 4 wilayah fokus, tidak ada pembandingnya.")
     print(f"  - PENYEBUT PER KAPITA SIRKULAR: proyeksi penduduk PPU {pop.get(2020, 0):.0f}"

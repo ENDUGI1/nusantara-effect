@@ -14,13 +14,13 @@ const pipeline = [
     tahap: "1. Ambil",
     alat: "extract_ikn.py",
     hasil: "data/raw/",
-    detail: `${stats.nTabel} tabel, 128 respons mentah disimpan apa adanya`,
+    detail: `${stats.nTabel} tabel, ${stats.nMentah} respons mentah disimpan apa adanya`,
   },
   {
     tahap: "2. Ubah",
     alat: "transform_ikn.py",
     hasil: "data/staging/facts_long.csv",
-    detail: `${stats.nFacts.toLocaleString("id-ID")} baris tidy long, 0 gagal decode`,
+    detail: `${stats.nFacts.toLocaleString("id-ID")} baris tidy long, tidak ada nilai yang hilang${stats.nSalinan ? `; ${stats.nSalinan} salinan dobel dari BPS dibuang` : ""}`,
   },
   {
     tahap: "3. Kurasi",
@@ -33,6 +33,18 @@ const pipeline = [
     alat: "analyze_ikn.py",
     hasil: "data/curated/analisis_*.csv",
     detail: "difference-in-differences deskriptif",
+  },
+  {
+    tahap: "5. Uji",
+    alat: "uji_ikn.py",
+    hasil: "data/curated/uji_*.csv",
+    detail: "tren sebelum IKN, tanggal palsu, kontrol sintetis, wilayah palsu",
+  },
+  {
+    tahap: "6. Periksa",
+    alat: "periksa_ikn.py",
+    hasil: "lolos atau gagal",
+    detail: "data cocok dengan dirinya sendiri, dan narasi video cocok dengan data",
   },
 ];
 
@@ -50,6 +62,14 @@ const skrip = [
     apa: "Menghitung selisih pra/pasca tiap wilayah terhadap kelompok kontrol, plus pergeseran pangsa sektor konstruksi.",
   },
   {
+    nama: "uji_ikn.py",
+    apa: "Mencoba merobohkan temuan utama: kontrol sintetis, tanggal mulai palsu, dan wilayah palsu. Tanpa pustaka statistik; bobotnya dihitung eksak.",
+  },
+  {
+    nama: "periksa_ikn.py",
+    apa: "Mencocokkan laju terbitan BPS dengan nilai PDRB-nya, jumlah triwulan dengan setahun, dan ucapan video dengan data. Berjalan otomatis di GitHub setiap ada perubahan.",
+  },
+  {
     nama: "discover_vars.py",
     apa: "Mencari dan memverifikasi var_id per domain. Dipakai saat sebuah tabel kembali kosong.",
   },
@@ -59,10 +79,12 @@ const unduhan = [
   { f: "facts_long.csv", d: `seluruh data terdecode — ${stats.nFacts.toLocaleString("id-ID")} baris` },
   { f: "perbandingan_wilayah.csv", d: "indikator tahunan, wilayah fokus + agregat provinsi" },
   { f: "komposisi_sektor.csv", d: "17 lapangan usaha × 4 wilayah" },
-  { f: "triwulanan.csv", d: "PDRB triwulanan" },
+  { f: "triwulanan.csv", d: "PDRB triwulanan, 10 kabupaten dan kota" },
   { f: "analisis_did_pertumbuhan.csv", d: "hasil DiD: pertumbuhan & per kapita" },
   { f: "analisis_kesejahteraan.csv", d: "hasil DiD: kemiskinan & pengangguran" },
   { f: "analisis_sektor_konstruksi.csv", d: "pergeseran pangsa konstruksi" },
+  { f: "uji_sintetis.csv", d: "Penajam Paser Utara dan kembaran sintetisnya" },
+  { f: "uji_plasebo_wilayah.csv", d: "hasil uji wilayah palsu" },
 ];
 ---
 
@@ -328,7 +350,7 @@ const unduhan = [
           [
             {
               j: "Ini bukan klaim kausal",
-              d: "Tidak ada uji tren paralel dan tidak ada inferensi statistik. Jumlah wilayah terlalu sedikit. Yang disajikan adalah selisih deskriptif yang terstruktur — cara membaca angka, bukan bukti sebab-akibat.",
+              d: "Temuannya bertahan pada empat uji ketahanan (lihat halaman Uji), tapi sepuluh wilayah terlalu sedikit untuk bukti statistik yang kuat: nilai p terkecil yang mungkin di sini sekitar 0,14. Uji itu mengukur seberapa tidak biasa lonjakannya, bukan membuktikan penyebabnya.",
             },
             {
               j: "Kelompok kontrol bias batu bara",
@@ -390,7 +412,7 @@ const unduhan = [
       <div>
         <h2 class="mt-0 mb-2 text-2xl">Kodenya</h2>
         <p class="mt-0 mb-6 leading-relaxed" style="color:var(--muted)">
-          Empat skrip Python, tanpa kerangka kerja, bisa dijalankan berurutan.
+          Enam skrip Python, tanpa kerangka kerja, bisa dijalankan berurutan.
         </p>
         <ul class="m-0 list-none p-0">
           {

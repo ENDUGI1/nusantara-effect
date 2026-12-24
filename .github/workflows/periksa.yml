@@ -1,0 +1,42 @@
+name: Periksa
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # extract_ikn.py diimpor transform_ikn.py untuk konfigurasinya. Tidak ada
+      # permintaan ke BPS di sini dan tidak ada token.
+      - run: pip install requests
+      - name: Bangun ulang data dari respons mentah
+        run: |
+          python transform_ikn.py
+          python analyze_ikn.py
+          python uji_ikn.py
+          python video/siapkan.py
+      - name: Hasilnya harus sama dengan yang tersimpan di repo
+        run: git diff --ignore-cr-at-eol --exit-code -- data video/src/data.json
+      - run: python periksa_ikn.py
+
+  situs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --prefix site
+      - run: npm run build --prefix site

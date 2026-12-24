@@ -2,7 +2,7 @@
  *  ketinggalan saat halaman baru ditambahkan. */
 import type { APIRoute } from "astro";
 
-const HALAMAN = ["/", "/sektor", "/momentum", "/data"];
+const HALAMAN = ["/", "/sektor", "/momentum", "/uji", "/jelajah", "/data"];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = HALAMAN.map(

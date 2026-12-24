@@ -44,7 +44,7 @@ const {
     }
   </figcaption>
 
-  <div class="overflow-x-auto" style={`--chart-min:${minLebar}`}>
+  <div class="overflow-x-auto" style={`--chart-min:${minLebar}${minLebar === "0px" ? ";--chart-max:100%" : ""}`}>
     <p class="sr-table">{ringkasan}</p>
     {
       svgMobile ? (
@@ -61,9 +61,13 @@ const {
       )
     }
   </div>
-  <p class="geser mt-2 text-xs" style="color:var(--muted)" aria-hidden="true">
-    Geser mendatar untuk melihat seluruh grafik →
-  </p>
+  {
+    minLebar !== "0px" && (
+      <p class="geser mt-2 text-xs" style="color:var(--muted)" aria-hidden="true">
+        Geser mendatar untuk melihat seluruh grafik →
+      </p>
+    )
+  }
 
   {
     catatan && (

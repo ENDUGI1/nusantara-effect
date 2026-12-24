@@ -20,6 +20,12 @@ const files = [
   "data/curated/analisis_did_pertumbuhan.csv",
   "data/curated/analisis_kesejahteraan.csv",
   "data/curated/analisis_sektor_konstruksi.csv",
+  "data/curated/uji_pratren.csv",
+  "data/curated/uji_plasebo_waktu.csv",
+  "data/curated/uji_sintetis.csv",
+  "data/curated/uji_bobot.csv",
+  "data/curated/uji_plasebo_wilayah.csv",
+  "data/curated/uji_plasebo_jalur.csv",
 ];
 
 mkdirSync(OUT, { recursive: true });

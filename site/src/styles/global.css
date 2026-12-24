@@ -112,7 +112,8 @@ figure.chart svg {
 @media (max-width: 760px) {
   figure.chart svg {
     min-width: var(--chart-min, 580px);
-    max-width: none;
+    /* Varian yang memang digambar untuk layar sempit boleh mengecil sedikit. */
+    max-width: var(--chart-max, none);
   }
 }
 
@@ -158,6 +159,8 @@ figure.chart svg [aria-label="x-grid"] line {
 /* Fokus keyboard harus selalu terlihat. */
 a:focus-visible,
 button:focus-visible,
+select:focus-visible,
+input:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--c-inti);
   outline-offset: 3px;
@@ -167,7 +170,23 @@ summary:focus-visible {
 /* Checkbox di panel uji kontrol disembunyikan secara visual (labelnya yang
    terlihat), jadi outline fokusnya harus dipindahkan ke label -- tanpa ini
    pengguna keyboard tidak tahu chip mana yang sedang aktif. */
-label:has(input:focus-visible) {
+label:has(input.sr-table:focus-visible) {
   outline: 2px solid var(--c-inti);
   outline-offset: 2px;
+}
+
+/* Judul tujuan tautan jangan tertutup kepala halaman yang menempel di atas. */
+#penjelajah {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (max-width: 760px) {
+  #penjelajah {
+    scroll-margin-top: 7rem;
+  }
+}
+
+.jelajah-grafik svg text {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }

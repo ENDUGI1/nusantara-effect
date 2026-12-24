@@ -90,6 +90,31 @@ def decode_key(key: str, dims: list[dict[str, str]]) -> list[str] | None:
     return results[0] if len(results) == 1 else None
 
 
+def is_salinan(key: str, nilai, datacontent: dict, dims: list[dict[str, str]]) -> bool:
+    """Benar kalau key ini hanya salinan dobel dari key lain yang sah.
+
+    Sejak Desember 2026 BPS mengirim tabel 6472/175 dua kali dalam satu respons:
+    sekali dengan turvar 0, sekali dengan turvar 135 yang tidak ada di daftar
+    dimensinya. Salinan hanya diakui kalau nilainya sama dengan aslinya, atau
+    beda paling banyak satu angka terakhir (0,01): enam nilai memang dibulatkan
+    berbeda, dan versi turvar 0 yang berjumlah tepat 100%.
+    """
+    vervar, var, turvar, tahun, turtahun = dims
+    for v in vervar:
+        for t in tahun:
+            for tt in turtahun:
+                for x in var:
+                    if (key.startswith(v + x) and key.endswith(t + tt)
+                            and len(key) > len(v + x + t + tt)
+                            and any(abs(float(datacontent.get(v + x + tv + t + tt, "nan")) - float(nilai)) < 0.011
+                                    for tv in turvar)):
+                        return True
+    return False
+
+
+SALINAN = "salinan dobel dari BPS (beda <= 0,01)"
+
+
 def normalize_periode(label: str) -> str:
     """Samakan penamaan periode antar tabel tahunan dan triwulanan."""
     label = (label or "").strip()
@@ -128,8 +153,9 @@ def transform_table(table_dir: Path, rows: list[dict], rejects: list[dict]) -> N
             parts = decode_key(str(key), dims)
             if parts is None:
                 rejects.append({
-                    "file": str(raw_file), "key": key, "nilai": nilai,
-                    "alasan": "tidak cocok atau ambigu",
+                    "file": raw_file.as_posix(), "key": key, "nilai": nilai,
+                    "alasan": SALINAN if is_salinan(str(key), nilai, datacontent, dims)
+                    else "tidak cocok atau ambigu",
                 })
                 continue
             vervar_id, _v, _tv, tahun_id, turtahun_id = parts
@@ -198,9 +224,10 @@ def main() -> None:
                and (r["fokus"] == "ya" or r["wilayah_id"] == PROVINCE_AGG_ID)]
     write_csv(CURATED_DIR / "perbandingan_wilayah.csv", banding, FIELDS)
 
-    # 2. Deret triwulanan (sinyal paling cepat menangkap dampak IKN)
-    triwulan = [r for r in rows if r["layer"] == "A" and r["periode"].startswith("Triwulan")
-                and (r["fokus"] == "ya" or r["wilayah_id"] == PROVINCE_AGG_ID)]
+    # 2. Deret triwulanan (sinyal paling cepat menangkap dampak IKN), SEMUA
+    #    10 kab/kota. Dulu disaring ke wilayah fokus saja, dan situs keliru
+    #    menulis bahwa pembanding triwulanan "tidak tersedia".
+    triwulan = [r for r in rows if r["layer"] == "A" and r["periode"].startswith("Triwulan")]
     write_csv(CURATED_DIR / "triwulanan.csv", triwulan, FIELDS)
 
     # 3. Komposisi sektor per wilayah fokus
@@ -209,7 +236,10 @@ def main() -> None:
 
     print("\n=== RINGKASAN ===")
     if rejects:
-        print(f"!! {len(rejects)} key gagal di-decode -- periksa data/staging/rejects.csv")
+        salinan = sum(r["alasan"] == SALINAN for r in rejects)
+        print(f"{salinan} salinan dobel dari BPS dibuang (aman).")
+        if len(rejects) > salinan:
+            print(f"!! {len(rejects) - salinan} key gagal di-decode -- periksa data/staging/rejects.csv")
     else:
         print("Semua key ter-decode tanpa ambiguitas.")
 

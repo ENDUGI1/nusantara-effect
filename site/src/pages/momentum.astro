@@ -3,7 +3,7 @@ import * as Plot from "@observablehq/plot";
 import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
 import { renderPlot } from "../lib/plot";
-import { triwulanan, faktaLapisA, CORE_ID } from "../lib/data";
+import { triwulanan, faktaLapisA, CORE_ID, CONTROL_IDS } from "../lib/data";
 import { angka } from "../lib/format";
 
 const WARNA = { inti: "var(--c-inti)", ring: "var(--c-ring)", kontrol: "var(--c-kontrol)" };
@@ -49,21 +49,34 @@ const naikLagi = terakhirYoy.t > lembahYoy.t && terakhirYoy.nilai - lembahYoy.ni
 const lajuPraIkn = faktaLapisA("95").filter((d) => d.wilayah_id === CORE_ID && d.tahun >= 2017 && d.tahun <= 2019);
 const praMaks = Math.max(...lajuPraIkn.map((d) => d.nilai));
 
-/* Keempat garis berakhir di nilai yang berdekatan (2–8%), jadi melabeli
-   satu-satu pasti bertabrakan. Ketiga wilayah penyangga dijadikan satu label
-   kelompok — toh yang perlu dibedakan pembaca hanya PPU versus sisanya.
-   Label kelompok diletakkan di sisi yang berlawanan dengan ujung garis PPU,
-   dengan jarak minimum, supaya keduanya tidak pernah bertumpuk. */
-const ujungRing = NAMA_RING.map((w) => yoy.filter((f) => f.wilayah === w).at(-1)!);
-const rataRing = ujungRing.reduce((s, d) => s + d.nilai, 0) / ujungRing.length;
-const ppuDiAtas = terakhirYoy.nilai >= rataRing;
-const yRing = ppuDiAtas
-  ? Math.min(rataRing - 1.6, terakhirYoy.nilai - 4)
-  : Math.max(rataRing + 1.6, terakhirYoy.nilai + 4);
+/* Sembilan wilayah lain: tiga penyangga (teal) dan enam pembanding (abu).
+   Ujung garisnya berdekatan, jadi dilabeli sebagai satu kelompok dengan jarak
+   minimum dari label PPU supaya tidak bertumpuk. */
+const lainnya = yoy.filter((f) => f.wilayah_id !== CORE_ID);
+const ujungLain = lainnya.filter((f) => f.t === terakhirYoy.t);
+const rataLain = ujungLain.reduce((s, d) => s + d.nilai, 0) / ujungLain.length;
+const yLain =
+  terakhirYoy.nilai >= rataLain
+    ? Math.min(rataLain, terakhirYoy.nilai - 4)
+    : Math.max(rataLain, terakhirYoy.nilai + 4);
 const labelUjung = [
   { t: terakhirYoy.t, y: terakhirYoy.nilai, s: "Penajam Paser Utara" },
-  { t: Math.max(...ujungRing.map((d) => d.t)), y: yRing, s: "Tiga wilayah penyangga" },
+  { t: terakhirYoy.t, y: yLain, s: "Sembilan wilayah lain" },
 ];
+
+/* Rata-rata enam pembanding per triwulan 2025, dan peringkat PPU terbaru. */
+const pembanding2025 = jurang.map((q) => {
+  const v = yoy.filter((f) => f.t === q.t && CONTROL_IDS.includes(f.wilayah_id)).map((f) => f.nilai);
+  return v.reduce((s, x) => s + x, 0) / v.length;
+});
+const peringkatPpu = 1 + ujungLain.filter((d) => d.nilai > terakhirYoy.nilai).length;
+const minus2025 = [
+  ...new Set(
+    yoy.filter((f) => f.wilayah_id !== CORE_ID && f.tahun === 2025 && f.nilai < 0).map((f) => f.wilayah),
+  ),
+];
+const sempatMinus = minus2025.join(", ").replace(/, ([^,]*)$/, ", dan $1");
+const bpp2025 = yoy.filter((f) => f.wilayah === "Balikpapan" && f.tahun === 2025);
 
 const svgMomentum = renderPlot({
   height: 430,
@@ -74,6 +87,10 @@ const svgMomentum = renderPlot({
   y: { label: null, grid: true, tickFormat: (d: number) => `${d}%` },
   marks: [
     Plot.ruleY([0], { stroke: "var(--muted)" }),
+    Plot.lineY(
+      yoy.filter((f) => CONTROL_IDS.includes(f.wilayah_id)),
+      { x: "t", y: "nilai", z: "wilayah", stroke: WARNA.kontrol, strokeWidth: 1.2, strokeOpacity: 0.45 },
+    ),
     Plot.lineY(
       yoy.filter((f) => NAMA_RING.includes(f.wilayah)),
       { x: "t", y: "nilai", z: "wilayah", stroke: WARNA.ring, strokeWidth: 1.4, strokeOpacity: 0.5 },
@@ -221,18 +238,24 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25 && f.t < awalPulih).l
       </h2>
       <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         Perlambatan seperti ini bisa saja berarti seluruh Kalimantan Timur sedang
-        lesu. Untuk memeriksanya, grafik berikut memuat tiga wilayah penyangga
-        sebagai pembanding. Selama Penajam Paser Utara jatuh ke nol sepanjang 2025,
-        pertumbuhan Balikpapan naik dari 7,9 ke 11,7 persen. Ketiga garis pembanding
-        tidak mengikuti pola Penajam Paser Utara sama sekali.
+        lesu. Untuk memeriksanya, grafik berikut memuat kesembilan kabupaten dan kota
+        lain. Selama Penajam Paser Utara jatuh ke nol sepanjang 2025, pertumbuhan
+        Balikpapan naik dari {angka(bpp2025[0].nilai, 1)} ke {angka(bpp2025.at(-1)!.nilai, 1)}
+        persen, dan enam wilayah pembanding tetap tumbuh rata-rata
+        {angka(Math.min(...pembanding2025), 1)}–{angka(Math.max(...pembanding2025), 1)} persen.
+        {sempatMinus} memang sempat di bawah nol selama satu triwulan, tetapi tidak ada
+        yang kehilangan laju sebanyak Penajam Paser Utara.
+        {peringkatPpu === 1
+          ? ` Pada ${terakhirYoy.label} keadaannya berbalik: lajunya kembali yang tertinggi di antara sepuluh kabupaten dan kota.`
+          : ""}
       </p>
 
       <Figure
         judul="Laju pertumbuhan PDRB triwulanan (y-on-y)"
         sublabel="Persen terhadap triwulan yang sama tahun sebelumnya"
         svg={svgMomentum}
-        ringkasan={`Pertumbuhan triwulanan PPU memuncak ${angka(puncakYoy.nilai, 1)} persen pada ${puncakYoy.label}, jatuh ke ${angka(lembahYoy.nilai, 1)} persen pada ${lembahYoy.label}${naikLagi ? `, lalu naik lagi ke ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}` : `, dan ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}`}. Balikpapan, Samarinda, dan Kutai Kartanegara tidak mengikuti pola itu.`}
-        catatan="Jingga: Penajam Paser Utara. Teal: tiga wilayah penyangga lain. Data triwulanan hanya tersedia untuk empat wilayah fokus, jadi tidak ada kelompok kontrol di sini."
+        ringkasan={`Pertumbuhan triwulanan PPU memuncak ${angka(puncakYoy.nilai, 1)} persen pada ${puncakYoy.label}, jatuh ke ${angka(lembahYoy.nilai, 1)} persen pada ${lembahYoy.label}${naikLagi ? `, lalu naik lagi ke ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}` : `, dan ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}`}. Sembilan kabupaten dan kota lain tidak mengikuti pola itu.`}
+        catatan="Jingga: Penajam Paser Utara. Teal: tiga wilayah penyangga. Abu: enam kabupaten dan kota pembanding. Naik-turun triwulanan di daerah kecil memang lebih tajam, jadi satu triwulan jangan dibaca sebagai tren."
         kolom={["Wilayah", "Periode", "Laju y-on-y (%)"]}
         baris={yoy.map((d) => [d.wilayah, d.label, d.nilai])}
       />
