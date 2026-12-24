@@ -120,10 +120,38 @@ const unduhan = [
   { f: "uji_sintetis.csv", d: t("Penajam Paser Utara dan kembaran sintetisnya", "Penajam Paser Utara and its synthetic twin") },
   { f: "uji_plasebo_wilayah.csv", d: t("hasil uji wilayah palsu", "fake location test results") },
 ];
+
+/* Supaya kumpulan datanya bisa ditemukan lewat Google Dataset Search. */
+const skema = {
+  "@type": "Dataset",
+  name: t(
+    "Dampak ekonomi IKN: data BPS Kalimantan Timur 2015–2026",
+    "Economic impact of Indonesia’s new capital: BPS data for East Kalimantan, 2015–2026",
+  ),
+  description: t(
+    `${bulat(stats.nFacts)} baris data PDRB, pertumbuhan, kemiskinan, pengangguran, dan penduduk untuk 10 kabupaten dan kota di Kalimantan Timur, tahunan dan triwulanan, dari ${stats.nTabel} tabel BPS Web API.`,
+    `${bulat(stats.nFacts)} rows of GRDP, growth, poverty, unemployment, and population data for 10 regencies and cities in East Kalimantan, annual and quarterly, from ${stats.nTabel} BPS Web API tables.`,
+  ),
+  url: Astro.url.href,
+  inLanguage: "id",
+  isAccessibleForFree: true,
+  isBasedOn: "https://webapi.bps.go.id",
+  creator: { "@type": "Organization", name: "Badan Pusat Statistik (BPS)", url: "https://www.bps.go.id" },
+  temporalCoverage: "2015/2026",
+  spatialCoverage: { "@type": "Place", name: t("Kalimantan Timur, Indonesia", "East Kalimantan, Indonesia") },
+  distribution: unduhan.map((u) => ({
+    "@type": "DataDownload",
+    name: u.f,
+    description: u.d,
+    encodingFormat: "text/csv",
+    contentUrl: new URL(`/unduh/${u.f}`, Astro.site).href,
+  })),
+};
 ---
 
 <Base
   title={t("Data & Metode — Efek Nusantara", "Data & Methods — The Nusantara Effect")}
+  skema={skema}
   deskripsi={t("Dari mana setiap angka di situs ini berasal, bagaimana cara mengambilnya sendiri, dan apa saja yang tidak bisa disimpulkan darinya. Sumber: BPS Web API.", "Where every figure on this site comes from, how to fetch it yourself, and what cannot be concluded from it. Source: BPS Web API.")}
 >
   <article class="mx-auto max-w-5xl px-5">

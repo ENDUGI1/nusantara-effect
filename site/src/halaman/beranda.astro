@@ -62,29 +62,33 @@ const fiturGrup = (g: string) => fiturKaltim.filter((f) => f.properties.grup ===
 // Titik kota untuk orientasi; koordinat perkiraan pusat kota.
 // dx/dy diatur satu per satu karena ketiganya berdekatan di pesisir selatan.
 const kotaSepaku = [
-  { nama: t("Sepaku — kawasan inti IKN", "Sepaku — heart of the new capital"), lon: 116.72, lat: -0.98, dx: -12, dy: -12, anchor: "end" },
+  { nama: t("Sepaku — kawasan inti IKN", "Sepaku — new capital site"), lon: 116.72, lat: -0.98, dx: -12, dy: -12, anchor: "end" },
 ];
 const kotaLain = [
   { nama: "Balikpapan", lon: 116.85, lat: -1.24, dx: 12, dy: 14, anchor: "start" },
   { nama: "Samarinda", lon: 117.15, lat: -0.5, dx: 12, dy: -10, anchor: "start" },
 ];
+/* Satu mark per label: di Plot, dx/dy/textAnchor hanya menerima nilai tetap,
+   bukan nama kolom. */
 const labelKota = (data: typeof kotaLain, className: string, tebal: boolean) =>
-  Plot.text(data, {
-    className,
-    x: "lon",
-    y: "lat",
-    text: "nama",
-    textAnchor: "anchor",
-    dx: "dx",
-    dy: "dy",
-    fontSize: 12.5,
-    fontWeight: tebal ? 600 : 400,
-    fill: "var(--ink)",
-    // halo warna kertas: label tetap terbaca di atas isian wilayah apa pun
-    stroke: "var(--paper)",
-    strokeWidth: 3.5,
-    paintOrder: "stroke",
-  });
+  data.map((k) =>
+    Plot.text([k], {
+      className,
+      x: "lon",
+      y: "lat",
+      text: "nama",
+      textAnchor: k.anchor as "start" | "end",
+      dx: k.dx,
+      dy: k.dy,
+      fontSize: 12.5,
+      fontWeight: tebal ? 600 : 400,
+      fill: "var(--ink)",
+      // halo warna kertas: label tetap terbaca di atas isian wilayah apa pun
+      stroke: "var(--paper)",
+      strokeWidth: 3.5,
+      paintOrder: "stroke",
+    }),
+  );
 
 const svgPeta = renderPlot({
   width: 560,
@@ -137,7 +141,7 @@ const svgPeta = renderPlot({
       stroke: "var(--paper)",
       strokeWidth: 1.5,
     }),
-    labelKota(kotaSepaku as any, "w-label-sepaku", true),
+    ...labelKota(kotaSepaku, "w-label-sepaku", true),
     Plot.dot(kotaLain, {
       className: "w-titik-kota",
       x: "lon",
@@ -147,7 +151,7 @@ const svgPeta = renderPlot({
       stroke: "var(--paper)",
       strokeWidth: 1.5,
     }),
-    labelKota(kotaLain, "w-label-kota", false),
+    ...labelKota(kotaLain, "w-label-kota", false),
   ],
 });
 

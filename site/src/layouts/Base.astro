@@ -5,8 +5,10 @@ import { RUTE, pakaiBahasa } from "../lib/bahasa";
 interface Props {
   title: string;
   deskripsi: string;
+  /** Data terstruktur tambahan (schema.org), mis. Dataset di halaman data. */
+  skema?: Record<string, unknown>;
 }
-const { title, deskripsi } = Astro.props;
+const { title, deskripsi, skema } = Astro.props;
 const REPO = "https://github.com/ENDUGI1/nusantara-effect";
 const { en, t, rute, halaman } = pakaiBahasa(Astro.url);
 const nav = [
@@ -24,6 +26,23 @@ const nama = t("Efek Nusantara", "The Nusantara Effect");
 const [ruteId, ruteEn] = RUTE[halaman ?? "beranda"];
 const kanonik = new URL(halaman ? rute(halaman) : Astro.url.pathname, Astro.site);
 const og = new URL(t("/og.png", "/og-en.png"), Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": halaman === "beranda" ? "Article" : "WebPage",
+      [halaman === "beranda" ? "headline" : "name"]: title,
+      description: deskripsi,
+      url: kanonik.href,
+      inLanguage: t("id", "en"),
+      image: og.href,
+      isPartOf: { "@type": "WebSite", name: nama, url: new URL(rute("beranda"), Astro.site).href },
+      author: { "@type": "Person", name: "ENDUGI1", url: "https://github.com/ENDUGI1" },
+    },
+    ...(skema ? [skema] : []),
+  ],
+};
 ---
 
 <!doctype html>
@@ -54,6 +73,15 @@ const og = new URL(t("/og.png", "/og-en.png"), Astro.site);
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={og} />
+    {
+      halaman && (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+        />
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>

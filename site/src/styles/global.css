@@ -1,11 +1,21 @@
 @import "tailwindcss";
 
-@import "@fontsource-variable/fraunces";
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/ibm-plex-sans/600.css";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+/* Hanya subset latin: situs ini tidak memakai huruf Kiril/Vietnam, dan deklarasi
+   semua subset menambah belasan KB pada CSS yang menahan tampilnya halaman. */
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
 
 /*
   Sistem desain.
@@ -131,13 +141,13 @@ figure.chart svg text {
   fill: var(--muted);
 }
 
-figure.chart svg [aria-label="y-axis tick"] line,
-figure.chart svg [aria-label="x-axis tick"] line {
+figure.chart svg [data-bagian="y-axis tick"] line,
+figure.chart svg [data-bagian="x-axis tick"] line {
   stroke: var(--rule);
 }
 
-figure.chart svg [aria-label="y-grid"] line,
-figure.chart svg [aria-label="x-grid"] line {
+figure.chart svg [data-bagian="y-grid"] line,
+figure.chart svg [data-bagian="x-grid"] line {
   stroke: var(--rule);
   stroke-opacity: 0.7;
 }
@@ -189,4 +199,14 @@ label:has(input.sr-table:focus-visible) {
 .jelajah-grafik svg text {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+}
+
+/* Tautan di tengah kalimat digarisbawahi: warna saja tidak cukup dikenali
+   pembaca buta warna (kontras aksen terhadap teks sekitarnya hanya 1,1:1). */
+main p a,
+main li p a,
+footer p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }

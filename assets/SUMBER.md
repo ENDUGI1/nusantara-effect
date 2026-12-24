@@ -1,6 +1,6 @@
 # Asal dan hak pakai berkas gambar
 
-Setiap berkas di folder ini dipakai oleh `site/scripts/optimasi-gambar.mjs`.
+Foto dan logo di folder ini dipakai oleh `site/scripts/optimasi-gambar.mjs`.
 Jangan menambahkan berkas tanpa mengisi barisnya di sini.
 
 | berkas | asal | hak pakai |
@@ -8,6 +8,7 @@ Jangan menambahkan berkas tanpa mengisi barisnya di sini.
 | `ikn1.webp` | Otorita Ibu Kota Nusantara, via [detik.com](https://travel.detik.com/travel-news/d-8188864/disebut-media-asing-terancam-jadi-kota-hantu-ini-fakta-fakta-ikn) (kredit di artikel: OIKN) | Foto pers OIKN. Bukan lisensi terbuka. Dipakai untuk kajian non-komersial dengan kredit "Foto: Otorita Ibu Kota Nusantara". |
 | `ikn2.jpeg` | [ikn.go.id](https://ikn.go.id/) | Sama seperti di atas. ikn.go.id tidak mencantumkan ketentuan penggunaan ulang. |
 | `Logo_Nusantara.png` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Logo_Nusantara.png) | **Domain publik.** Commons mencatat `Copyrighted: False`. Pencipta Aulia Akbar, diterbitkan Pemerintah Indonesia. |
+| `readme-beranda.webp`, `readme-kembaran.webp` | Tangkapan layar situs ini, untuk README | Memuat foto OIKN beserta kreditnya; ketentuannya sama dengan `ikn1.webp`. |
 | `logobps.webp` | Badan Pusat Statistik | Dipakai kecil sebagai penanda sumber data di halaman Data & Metode, bukan sebagai identitas situs. |
 
 ## Catatan hukum
