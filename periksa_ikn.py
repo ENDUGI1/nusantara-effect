@@ -105,13 +105,14 @@ cek("analyze_ikn.py dan uji_ikn.py sepakat soal selisih utama",
 
 print("=== VIDEO ===")
 # Bandingkan kata yang DIUCAPKAN (stempel waktu) dengan naskah dari data.
-bersih = lambda s: re.findall(r"[\w,]*\w", re.sub(r"\[[^\]]*\]", " ", s.lower()))
-ucapan = {s["id"]: bersih(" ".join(k[0] for k in s["kata"]))
-          for s in json.loads((ROOT / "video/src/narasi.json").read_text(encoding="utf-8"))}
-naskah = {s["id"]: bersih(s["teks"])
-          for s in json.loads((ROOT / "video/src/data.json").read_text(encoding="utf-8"))["naskah"]}
-cek("narasi yang diucapkan sama dengan naskah dari data",
-    [f"segmen '{k}' perlu direkam ulang" for k in naskah if ucapan.get(k) != naskah[k]])
+bersih = lambda s: re.findall(r"[\w.,]*\w", re.sub(r"\[[^\]]*\]", " ", s.lower()))
+data_video = json.loads((ROOT / "video/src/data.json").read_text(encoding="utf-8"))
+for bahasa, kunci, rekaman in [("Indonesia", "naskah", "narasi.json"), ("Inggris", "naskahEn", "narasi-en.json")]:
+    ucapan = {s["id"]: bersih(" ".join(k[0] for k in s["kata"]))
+              for s in json.loads((ROOT / "video/src" / rekaman).read_text(encoding="utf-8"))}
+    naskah = {s["id"]: bersih(s["teks"]) for s in data_video[kunci]}
+    cek(f"narasi {bahasa} yang diucapkan sama dengan naskah dari data",
+        [f"segmen '{k}' perlu direkam ulang" for k in naskah if ucapan.get(k) != naskah[k]])
 
 print("=== KERAHASIAAN ===")
 berkas = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")

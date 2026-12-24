@@ -214,37 +214,55 @@ const URUT_TRIWULAN: Record<string, number> = {
   "Triwulan IV": 4,
 };
 
-/** `level: true` = besaran yang masuk akal dibaca sebagai indeks (awal = 100). */
+/** `level: true` = besaran yang masuk akal dibaca sebagai indeks (awal = 100).
+ *  `nama` dan `satuan`: [Indonesia, Inggris]. */
 const DAFTAR_JELAJAH = [
-  { id: "95", nama: "Pertumbuhan ekonomi (tahunan)", satuan: "persen", desimal: 2, level: false },
-  { id: "1022", nama: "Pertumbuhan ekonomi (triwulanan)", satuan: "persen", desimal: 2, level: false },
-  { id: "93", nama: "Ukuran ekonomi, PDRB (tahunan)", satuan: "miliar rupiah", desimal: 0, level: true },
-  { id: "1018", nama: "Ukuran ekonomi, PDRB (triwulanan)", satuan: "miliar rupiah", desimal: 0, level: true },
-  { id: "158", nama: "Porsi terhadap ekonomi provinsi", satuan: "persen", desimal: 2, level: false },
-  { id: "526", nama: "PDRB per kapita", satuan: "juta rupiah", desimal: 1, level: true },
-  { id: "111", nama: "Penduduk miskin (persentase)", satuan: "persen", desimal: 2, level: false },
-  { id: "84", nama: "Penduduk miskin (jumlah)", satuan: "ribu jiwa", desimal: 1, level: true },
-  { id: "110", nama: "Garis kemiskinan", satuan: "rupiah per orang per bulan", desimal: 0, level: true },
-  { id: "59", nama: "Pengangguran terbuka", satuan: "persen", desimal: 2, level: false },
-  { id: "943", nama: "Proyeksi penduduk", satuan: "ribu jiwa", desimal: 1, level: true },
+  { id: "95", nama: ["Pertumbuhan ekonomi (tahunan)", "Economic growth (annual)"], satuan: ["persen", "percent"], desimal: 2, level: false },
+  { id: "1022", nama: ["Pertumbuhan ekonomi (triwulanan)", "Economic growth (quarterly)"], satuan: ["persen", "percent"], desimal: 2, level: false },
+  { id: "93", nama: ["Ukuran ekonomi, PDRB (tahunan)", "Size of the economy, GRDP (annual)"], satuan: ["miliar rupiah", "billion rupiah"], desimal: 0, level: true },
+  { id: "1018", nama: ["Ukuran ekonomi, PDRB (triwulanan)", "Size of the economy, GRDP (quarterly)"], satuan: ["miliar rupiah", "billion rupiah"], desimal: 0, level: true },
+  { id: "158", nama: ["Porsi terhadap ekonomi provinsi", "Share of the provincial economy"], satuan: ["persen", "percent"], desimal: 2, level: false },
+  { id: "526", nama: ["PDRB per kapita", "GRDP per capita"], satuan: ["juta rupiah", "million rupiah"], desimal: 1, level: true },
+  { id: "111", nama: ["Penduduk miskin (persentase)", "People in poverty (percentage)"], satuan: ["persen", "percent"], desimal: 2, level: false },
+  { id: "84", nama: ["Penduduk miskin (jumlah)", "People in poverty (number)"], satuan: ["ribu jiwa", "thousand people"], desimal: 1, level: true },
+  { id: "110", nama: ["Garis kemiskinan", "Poverty line"], satuan: ["rupiah per orang per bulan", "rupiah per person per month"], desimal: 0, level: true },
+  { id: "59", nama: ["Pengangguran terbuka", "Unemployment rate"], satuan: ["persen", "percent"], desimal: 2, level: false },
+  { id: "943", nama: ["Proyeksi penduduk", "Projected population"], satuan: ["ribu jiwa", "thousand people"], desimal: 1, level: true },
 ];
 
-const HARGA_KONSTAN = "Atas dasar harga konstan 2010, jadi kenaikan harga sudah dikeluarkan.";
-const CATATAN_JELAJAH: Record<string, string> = {
+const HARGA_KONSTAN = [
+  "Atas dasar harga konstan 2010, jadi kenaikan harga sudah dikeluarkan.",
+  "At constant 2010 prices, so inflation has been taken out.",
+];
+const CATATAN_JELAJAH: Record<string, string[]> = {
   "95": HARGA_KONSTAN,
   "93": HARGA_KONSTAN,
-  "1022": "Dibanding triwulan yang sama tahun sebelumnya. " + HARGA_KONSTAN,
-  "1018":
-    HARGA_KONSTAN +
-    " Belum disesuaikan terhadap musim, jadi triwulan I biasanya lebih rendah dari triwulan IV sebelumnya.",
-  "526":
+  "1022": [
+    "Dibanding triwulan yang sama tahun sebelumnya. " + HARGA_KONSTAN[0],
+    "Compared with the same quarter a year earlier. " + HARGA_KONSTAN[1],
+  ],
+  "1018": [
+    HARGA_KONSTAN[0] +
+      " Belum disesuaikan terhadap musim, jadi triwulan I biasanya lebih rendah dari triwulan IV sebelumnya.",
+    HARGA_KONSTAN[1] +
+      " Not seasonally adjusted, so the first quarter is usually lower than the fourth quarter before it.",
+  ],
+  "526": [
     "Hati-hati membaca Penajam Paser Utara: pembaginya adalah proyeksi penduduk yang sudah memuat asumsi perpindahan ke IKN.",
-  "943":
+    "Read Penajam Paser Utara with care: the divisor is a population projection that already assumes people moving to the new capital.",
+  ],
+  "943": [
     "Ini proyeksi, bukan hasil hitungan lapangan. Lonjakan Penajam Paser Utara berasal dari asumsi perpindahan penduduk ke IKN.",
-  "110": "Dalam rupiah tahun berjalan, jadi sebagian besar kenaikannya adalah kenaikan harga.",
+    "This is a projection, not a count. The jump in Penajam Paser Utara comes from assumed migration to the new capital.",
+  ],
+  "110": [
+    "Dalam rupiah tahun berjalan, jadi sebagian besar kenaikannya adalah kenaikan harga.",
+    "In current rupiah, so most of the increase is inflation.",
+  ],
 };
 
-export function dataJelajah() {
+export function dataJelajah(en = false) {
+  const b = en ? 1 : 0;
   const fakta = read("data/staging/facts_long.csv").filter((r) => r.layer === "A");
   const nama = new Map(fakta.map((r) => [r.wilayah_id, r.wilayah]));
   const urutan = [CORE_ID, ...RING_IDS, ...CONTROL_IDS, PROVINCE_AGG];
@@ -264,10 +282,21 @@ export function dataJelajah() {
         .filter((w) => baris.some((b) => b.w === w))
         .map((w) => [w, periode.map((p) => peta.get(`${w}|${p}`) ?? null)]),
     );
-    return { ...i, catatan: CATATAN_JELAJAH[i.id] ?? "", periode, nilai };
+    return {
+      ...i,
+      nama: i.nama[b],
+      satuan: i.satuan[b],
+      catatan: CATATAN_JELAJAH[i.id]?.[b] ?? "",
+      periode,
+      nilai,
+    };
   });
   return {
-    wilayah: urutan.map((id) => ({ id, nama: nama.get(id)!, grup: grupOf(id) })),
+    wilayah: urutan.map((id) => ({
+      id,
+      nama: en && id === PROVINCE_AGG ? "East Kalimantan" : nama.get(id)!,
+      grup: grupOf(id),
+    })),
     indikator,
   };
 }
@@ -337,16 +366,28 @@ export function pertumbuhanSektorRiil(wilayahId: string, tahunAwal = 2021) {
   };
 }
 
+/** Proyeksi penduduk Penajam Paser Utara (ribu jiwa) untuk satu tahun. */
+export const pendudukPPU = (tahun: number): number =>
+  faktaLapisA("943").find((f) => f.wilayah_id === CORE_ID && f.tahun === tahun)!.nilai;
+
 /**
- * Transkrip video, disusun dari kata-kata yang BENAR-BENAR diucapkan narator
- * (stempel waktu ElevenLabs di video/src/narasi.json) -- bukan dari naskah.
- * Kalau naskah diubah tapi suaranya belum dibuat ulang, transkrip ini tetap
- * cocok dengan apa yang terdengar.
+ * Transkrip dan durasi video, disusun dari kata-kata yang BENAR-BENAR diucapkan
+ * narator (stempel waktu ElevenLabs di video/src/narasi.json dan narasi-en.json)
+ * -- bukan dari naskah. Kalau naskah diubah tapi suaranya belum dibuat ulang,
+ * transkrip ini tetap cocok dengan apa yang terdengar.
  */
-export function transkripVideo(): string[] {
-  const p = resolve(REPO_ROOT, "video/src/narasi.json");
-  const segmen = JSON.parse(readFileSync(p, "utf-8")) as { kata: [string, number, number][] }[];
-  return segmen.map((s) =>
-    s.kata.map((k) => k[0]).join(" "),
-  );
+export function transkripVideo(en = false): { paragraf: string[]; menit: number; detik: number } {
+  const p = resolve(REPO_ROOT, `video/src/narasi${en ? "-en" : ""}.json`);
+  const segmen = JSON.parse(readFileSync(p, "utf-8")) as {
+    durasi: number;
+    kata: [string, number, number][];
+  }[];
+  // Jadwal yang sama dengan video/src/tema.ts: jeda 0,5 dan 0,9 detik di tiap
+  // adegan, ditambah kartu penutup 6 detik.
+  const total = Math.round(segmen.reduce((n, s) => n + s.durasi + 1.4, 6));
+  return {
+    paragraf: segmen.map((s) => s.kata.map((k) => k[0]).join(" ")),
+    menit: Math.floor(total / 60),
+    detik: total % 60,
+  };
 }

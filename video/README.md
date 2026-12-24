@@ -2,7 +2,8 @@
 
 Video ±1 menit 57 detik yang merangkum temuan situs, dibangun dengan
 [Remotion](https://www.remotion.dev) dari **data yang sama** dengan situs.
-Narasi berbahasa Indonesia dibuat dengan suara sintetis ElevenLabs.
+Ada dua versi, Indonesia dan Inggris (±1 menit 56 detik), dari komposisi yang
+sama. Narasinya dibuat dengan suara sintetis ElevenLabs.
 
 ## Prinsip
 
@@ -13,6 +14,10 @@ Narasi berbahasa Indonesia dibuat dengan suara sintetis ElevenLabs.
   per kata (`src/narasi.json`). Fungsi `saatKata()` di `src/tema.ts` membuat
   angka muncul tepat saat narator menyebutnya. Kalau suara dibuat ulang dengan
   tempo berbeda, animasi ikut bergeser sendiri.
+- **Dua bahasa, satu animasi.** `--props=./en.json` memilih narasi, jadwal
+  adegan, tulisan (`tr("…", "…")` di `src/adegan/semua.tsx`), dan format angka
+  Inggris. Naskah Inggris juga dihitung `siapkan.py`; `periksa_ikn.py` gagal
+  kalau rekaman salah satu bahasa tidak lagi cocok dengan data.
 - **Teks terjemahan kata demi kata** di setiap adegan, karena video di media
   sosial kebanyakan diputar tanpa suara. Situs memakai versi WebVTT-nya
   (`buat_vtt.py`) untuk pemutar video.
@@ -26,8 +31,9 @@ src/tema.ts       warna, huruf, jadwal adegan dari durasi narasi, saatKata()
 src/Adegan.tsx    pembungkus adegan: transisi, suara, teks terjemahan
 src/adegan/       tujuh adegan + kartu penutup
 src/narasi.json   durasi + stempel waktu kata per segmen (dari ElevenLabs)
+src/narasi-en.json  sama, untuk versi Inggris
 src/kaltim.json   batas wilayah (salinan site/src/data/kaltim.geojson)
-public/narasi/    tujuh berkas MP3 narasi
+public/narasi/    tujuh berkas MP3 narasi; versi Inggris di public/narasi/en/
 public/foto/      foto pembuka (Otorita Ibu Kota Nusantara)
 ```
 
@@ -37,6 +43,7 @@ public/foto/      foto pembuka (Otorita Ibu Kota Nusantara)
 npm install
 npm run studio                      # pratinjau di browser
 npm run render                      # -> out/efek-nusantara.mp4
+npm run render:en                   # -> out/efek-nusantara-en.mp4
 python buat_vtt.py out/efek-nusantara.vtt
 ```
 
@@ -49,10 +56,10 @@ python buat_vtt.py out/efek-nusantara.vtt
 3. Buat ulang suara untuk segmen yang angkanya berubah saja (biaya ElevenLabs
    ±1 kredit per karakter; seluruh naskah ±1.100 kredit), unduh MP3-nya ke
    `public/narasi/<id>.mp3`, dan perbarui stempel waktu kata segmen itu di
-   `src/narasi.json`.
+   `src/narasi.json`. Lakukan untuk kedua bahasa.
 4. Render ulang.
 
-Suara: "Vivan" (ElevenLabs, model eleven_v4). Narasi diumumkan sebagai suara
+Suara: "Vivan" (Indonesia) dan "Emily" (Inggris), ElevenLabs, model eleven_v4. Narasi diumumkan sebagai suara
 sintetis di kartu penutup.
 
 Lisensi Remotion: gratis untuk perorangan dan perusahaan kecil; lihat

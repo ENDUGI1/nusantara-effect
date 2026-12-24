@@ -1,4 +1,6 @@
 ---
+import { pakaiBahasa } from "../lib/bahasa";
+
 /**
  * Pembungkus chart: SVG hasil build + judul + catatan + padanan tabel.
  *
@@ -30,6 +32,7 @@ const {
   kolom,
   baris,
 } = Astro.props;
+const { t } = pakaiBahasa(Astro.url);
 ---
 
 <figure class="chart my-12" role="group" aria-label={judul}>
@@ -64,7 +67,7 @@ const {
   {
     minLebar !== "0px" && (
       <p class="geser mt-2 text-xs" style="color:var(--muted)" aria-hidden="true">
-        Geser mendatar untuk melihat seluruh grafik →
+        {t("Geser mendatar untuk melihat seluruh grafik →", "Scroll sideways to see the whole chart →")}
       </p>
     )
   }
@@ -83,7 +86,7 @@ const {
       mendatar di ponsel, walaupun tak terlihat. */}
   <div class="sr-table">
     <table>
-      <caption>{judul} — data tabel</caption>
+      <caption>{judul} — {t("data tabel", "table data")}</caption>
       <thead>
         <tr>{kolom.map((k) => <th scope="col">{k}</th>)}</tr>
       </thead>

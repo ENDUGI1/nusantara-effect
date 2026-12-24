@@ -1,0 +1,525 @@
+---
+import * as Plot from "@observablehq/plot";
+import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import { renderPlot } from "../lib/plot";
+import {
+  ujiPratren,
+  ujiPlaseboWaktu,
+  ujiSintetis,
+  ujiBobot,
+  ujiPlaseboWilayah,
+  ujiPlaseboJalur,
+  CORE_ID,
+} from "../lib/data";
+import { pakaiBahasa } from "../lib/bahasa";
+
+const { en, t, rute, daftar, angka, angkaBertanda, bulat } = pakaiBahasa(Astro.url);
+
+/* Seluruh angka di halaman ini berasal dari uji_ikn.py. Tidak ada yang diketik. */
+const INTI = "var(--c-inti)";
+const RING = "var(--c-ring)";
+const KONTROL = "var(--c-kontrol)";
+
+/* ---------- 1. Tren sebelum IKN ---------- */
+const pratren = ujiPratren();
+const pra = pratren.filter((d) => d.pra);
+const praMin = Math.min(...pra.map((d) => d.selisih));
+const praMaks = Math.max(...pra.map((d) => d.selisih));
+const praRata = pra.reduce((s, d) => s + d.selisih, 0) / pra.length;
+const pascaMaks = pratren.reduce((a, b) => (b.selisih > a.selisih ? b : a));
+const akhirPra = pra.at(-1)!;
+
+const gambarPratren = (width: number, height: number, font: number) =>
+  renderPlot({
+    width,
+    height,
+    marginLeft: width < 500 ? 32 : 52,
+    marginRight: width < 500 ? 4 : 16,
+    marginTop: 30,
+    x: {
+      label: null,
+      tickFormat: (d: number) => (width < 500 ? `’${String(d).slice(2)}` : String(d)),
+      padding: width < 500 ? 0.18 : 0.3,
+    },
+    y: {
+      label: null,
+      grid: true,
+      domain: [Math.floor(praMin) - 3, Math.ceil(pascaMaks.selisih) + 1],
+      ticks: [0, 10, 20],
+      tickFormat: (d: number) => (d > 0 ? `+${d}` : `${d}`),
+    },
+    style: { fontSize: `${font}px` },
+    marks: [
+      Plot.barY(pratren, {
+        x: "tahun",
+        y: "selisih",
+        fill: (d: any) => (d.pra ? KONTROL : INTI),
+      }),
+      Plot.ruleY([0], { stroke: "var(--muted)" }),
+      Plot.text(pratren, {
+        x: "tahun",
+        y: "selisih",
+        text: (d: any) => angkaBertanda(d.selisih, 1),
+        lineAnchor: "bottom",
+        dy: -5,
+        filter: (d: any) => d.selisih >= 0,
+        fontSize: font,
+      }),
+      Plot.text(pratren, {
+        x: "tahun",
+        y: "selisih",
+        text: (d: any) => angkaBertanda(d.selisih, 1),
+        lineAnchor: "top",
+        dy: 5,
+        filter: (d: any) => d.selisih < 0,
+        fontSize: font,
+      }),
+    ],
+  });
+const svgPratren = gambarPratren(940, 360, 12.5);
+const svgPratrenMobile = gambarPratren(360, 300, 10);
+
+const plaseboWaktu = ujiPlaseboWaktu();
+const palsu = plaseboWaktu.filter((d) => !d.asli);
+const asli = plaseboWaktu.find((d) => d.asli)!;
+
+/* ---------- 2. Pembanding sintetis ---------- */
+const sint = ujiSintetis();
+const akhir = sint.at(-1)!;
+const awalPasca = pratren.find((d) => !d.pra)!.tahun;
+const sintPra = sint.filter((d) => d.tahun < awalPasca);
+const melesetMaks = Math.max(...sintPra.map((d) => Math.abs(d.persen)));
+const kumulatif = sint.filter((d) => d.tahun >= awalPasca).reduce((s, d) => s + d.selisih, 0);
+const bobot = ujiBobot().filter((b) => b.bobot > 0.005);
+const kalimatBobot = daftar(
+  bobot.map((b) =>
+    t(`${b.wilayah} ${angka(b.bobot * 100, 0)} persen`, `${angka(b.bobot * 100, 0)} percent ${b.wilayah}`),
+  ),
+);
+/* Rentang selisih akhir kalau salah satu pembanding dibuang. */
+const persenMin = (akhir.ppu / akhir.maks - 1) * 100;
+const persenMaks = (akhir.ppu / akhir.min - 1) * 100;
+
+const gambarSintetis = (hp: boolean) => renderPlot({
+  width: hp ? 360 : 940,
+  height: hp ? 320 : 420,
+  marginLeft: hp ? t(40, 48) : 58,
+  marginRight: hp ? 82 : 190,
+  x: { label: null, ticks: hp ? [2015, 2018, 2021, 2025] : sint.map((d) => d.tahun), tickFormat: (d: number) => String(d) },
+  y: {
+    label: null,
+    grid: true,
+    domain: [0, 14000],
+    ticks: [0, 4000, 8000, 12000],
+    tickFormat: (d: number) => (d === 0 ? "0" : t(`${d / 1000} rb`, bulat(d))),
+  },
+  marks: [
+    Plot.areaY(sint, { x: "tahun", y1: "min", y2: "maks", fill: KONTROL, fillOpacity: 0.22 }),
+    Plot.ruleX([awalPasca - 0.5], { stroke: "var(--muted)", strokeDasharray: "3,4" }),
+    Plot.text([{ x: awalPasca - 0.5, y: 13400 }], {
+      x: "x",
+      y: "y",
+      text: () => t("pembangunan dimulai", "construction begins"),
+      textAnchor: "end",
+      dx: -8,
+      fontSize: 12,
+    }),
+    Plot.lineY(sint, { x: "tahun", y: "sintetis", stroke: KONTROL, strokeWidth: 2, strokeDasharray: "6,4" }),
+    Plot.lineY(sint, { x: "tahun", y: "ppu", stroke: INTI, strokeWidth: 2.6 }),
+    Plot.dot([akhir], { x: "tahun", y: "ppu", fill: INTI, r: 4.5 }),
+    Plot.dot([akhir], { x: "tahun", y: "sintetis", fill: KONTROL, r: 4.5 }),
+    Plot.text(
+      [
+        { y: akhir.ppu, s: `${t("Kenyataan", "Actual")}${hp ? "\n" : ": "}${bulat(akhir.ppu)}`, f: 600 },
+        { y: akhir.sintetis, s: `${t("Kembaran", "Twin")}${hp ? "\n" : ": "}${bulat(akhir.sintetis)}`, f: 400 },
+      ],
+      {
+        x: () => akhir.tahun,
+        y: "y",
+        text: "s",
+        textAnchor: "start",
+        dx: hp ? 9 : 12,
+        fontSize: hp ? 12 : 13,
+        fontWeight: (d: any) => d.f,
+      },
+    ),
+  ],
+});
+const svgSintetis = gambarSintetis(false);
+const svgSintetisMobile = gambarSintetis(true);
+
+/* ---------- 3. Plasebo wilayah ---------- */
+const plasebo = ujiPlaseboWilayah();
+const jalur = ujiPlaseboJalur();
+const ppu = plasebo.find((d) => d.wilayah_id === CORE_ID)!;
+const lain = plasebo.filter((d) => d.wilayah_id !== CORE_ID);
+const runnerUp = lain.reduce((a, b) => (Math.abs(b.persen) > Math.abs(a.persen) ? b : a));
+const inti7 = plasebo.filter((d) => d.grup !== "ring");
+const peringkat7 = inti7.filter((d) => d.rasio >= ppu.rasio).length;
+const peringkat10 = plasebo.filter((d) => d.rasio >= ppu.rasio).length;
+const diAtasPpu = plasebo.filter((d) => d.rasio > ppu.rasio);
+
+const gambarPlasebo = (hp: boolean) => renderPlot({
+  width: hp ? 360 : 940,
+  height: hp ? 320 : 420,
+  marginLeft: hp ? 42 : 52,
+  marginRight: hp ? 82 : 170,
+  x: { label: null, ticks: hp ? [2015, 2018, 2021, 2025] : sint.map((d) => d.tahun), tickFormat: (d: number) => String(d) },
+  y: { label: null, grid: true, tickFormat: (d: number) => (d > 0 ? `+${d}%` : `${d}%`) },
+  marks: [
+    Plot.ruleY([0], { stroke: "var(--muted)" }),
+    Plot.ruleX([awalPasca - 0.5], { stroke: "var(--muted)", strokeDasharray: "3,4" }),
+    Plot.lineY(
+      jalur.filter((d) => d.wilayah_id !== CORE_ID),
+      {
+        x: "tahun",
+        y: "persen",
+        z: "wilayah",
+        stroke: (d: any) => (d.grup === "ring" ? RING : KONTROL),
+        strokeWidth: 1.5,
+        strokeOpacity: 0.7,
+      },
+    ),
+    Plot.lineY(
+      jalur.filter((d) => d.wilayah_id === CORE_ID),
+      { x: "tahun", y: "persen", stroke: INTI, strokeWidth: 2.8 },
+    ),
+    Plot.dot([ppu], { x: () => akhir.tahun, y: "persen", fill: INTI, r: 4.5 }),
+    Plot.text([ppu], {
+      x: () => akhir.tahun,
+      y: "persen",
+      text: (d: any) => `${angkaBertanda(d.persen, 0)}%${hp ? "\nPenajam\nPaser Utara" : " Penajam P. Utara"}`,
+      textAnchor: "start",
+      lineAnchor: hp ? "top" : "middle",
+      dy: hp ? -5 : 0,
+      dx: hp ? 9 : 12,
+      fontSize: 13,
+      fontWeight: 600,
+    }),
+    Plot.text([{ y: 0 }], {
+      x: () => akhir.tahun,
+      y: "y",
+      text: () => (hp ? t("sembilan\nwilayah lain", "nine other\nregions") : t("sembilan wilayah lain", "nine other regions")),
+      textAnchor: "start",
+      dx: hp ? 9 : 12,
+      fontSize: hp ? 12 : 12.5,
+    }),
+  ],
+});
+const svgPlasebo = gambarPlasebo(false);
+const svgPlaseboMobile = gambarPlasebo(true);
+
+const ringkasan = [
+  {
+    t: t("Tren sebelum IKN", "Trend before the project"),
+    h: t("Lolos", "Passed"),
+    d: t("Penajam Paser Utara tidak sedang melaju lebih cepat sebelum 2022.", "Penajam Paser Utara was not already growing faster before 2022."),
+  },
+  {
+    t: t("Tanggal mulai palsu", "Fake start date"),
+    h: t("Lolos", "Passed"),
+    d: t("Lonjakannya hilang begitu tanggalnya digeser ke tahun-tahun sebelum IKN.", "The surge vanishes once the date is moved to years before the project."),
+  },
+  {
+    t: t("Kembaran sintetis", "Synthetic twin"),
+    h: t("Lolos", "Passed"),
+    d: t(`Ekonominya ${angka(akhir.persen, 0)} persen lebih besar dari kembarannya pada ${akhir.tahun}.`, `Its economy was ${angka(akhir.persen, 0)} percent larger than its twin’s in ${akhir.tahun}.`),
+  },
+  {
+    t: t("Wilayah palsu", "Fake location"),
+    h: diAtasPpu.length > 0 ? t("Lolos, dengan catatan", "Passed, with a caveat") : t("Lolos", "Passed"),
+    d: t("Selisihnya terbesar, tapi jumlah wilayah terlalu sedikit untuk bukti statistik yang kuat.", "Its gap is the largest, but there are too few regions for strong statistical evidence."),
+  },
+];
+---
+
+<Base
+  title={t("Uji ketahanan — Efek Nusantara", "Stress test — The Nusantara Effect")}
+  deskripsi={t(`Empat uji untuk merobohkan temuan sendiri: tren sebelum IKN, tanggal palsu, kembaran sintetis, dan wilayah palsu. Ekonomi Penajam Paser Utara ${angka(akhir.persen, 0)} persen lebih besar dari kembaran tanpa IKN-nya.`, `Four tests meant to bring down the main finding: trends before the project, fake dates, a synthetic twin, and fake locations. The economy of Penajam Paser Utara is ${angka(akhir.persen, 0)} percent larger than its twin without the new capital.`)}
+>
+  <article class="mx-auto max-w-5xl px-5">
+    <header class="pt-20 pb-8">
+      <p
+        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+        style="color:var(--c-inti)"
+      >
+        {t("Uji ketahanan", "Stress test")}
+      </p>
+      <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
+        {en ? (<>Four attempts to bring this finding down</>) : (<>Empat upaya merobohkan temuan ini</>)}
+      </h1>
+      <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The surge in Penajam Paser Utara is plain to see in the charts. But a convincing
+        chart can still mislead: maybe the region was already taking off, or maybe the
+        comparison was badly chosen. This page tests the finding in four ways, and shows the
+        unflattering results too.</>) : (<>Lonjakan ekonomi Penajam Paser Utara terlihat jelas di grafik. Tapi grafik
+        yang meyakinkan bisa saja menipu: mungkin daerah itu memang sudah melaju
+        sebelumnya, atau pembandingnya yang salah pilih. Halaman ini mengujinya dengan
+        empat cara, dan menampilkan juga hasil yang tidak menguntungkan.</>)}
+      </p>
+    </header>
+
+    <dl class="m-0 border-t" style="border-color:var(--rule)">
+      {
+        ringkasan.map((r) => (
+          <div
+            class="grid gap-x-6 gap-y-1 border-b py-4 md:grid-cols-[13rem_11rem_1fr] md:items-baseline"
+            style="border-color:var(--rule)"
+          >
+            <dt class="font-[family-name:var(--font-display)] text-lg">{r.t}</dt>
+            <dd class="m-0 font-semibold">{r.h}</dd>
+            <dd class="m-0 leading-relaxed" style="color:var(--muted)">
+              {r.d}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <section class="pt-16">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>Was it already growing differently?</>) : (<>Apakah lajunya sudah berbeda sejak dulu</>)}</h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>If Penajam Paser Utara had already been growing faster than other regions before the
+        project, the surge would be nothing new. It had not. Over {pra[0].tahun}–{akhirPra.tahun}
+        its growth averaged {angka(Math.abs(praRata), 1)} points
+        {praRata < 0 ? "below" : "above"} the six comparison regions. Once construction
+        began, the gap reached {angkaBertanda(pascaMaks.selisih, 1)} points in
+        {pascaMaks.tahun}.</>) : (<>Kalau Penajam Paser Utara sudah tumbuh lebih cepat dari daerah lain sebelum
+        IKN, lonjakannya bukan hal baru. Ternyata tidak. Sepanjang {pra[0].tahun}–{akhirPra.tahun},
+        lajunya rata-rata {angka(Math.abs(praRata), 1)} poin
+        {praRata < 0 ? "di bawah" : "di atas"} enam wilayah pembanding. Setelah
+        pembangunan dimulai, selisihnya mencapai {angkaBertanda(pascaMaks.selisih, 1)} poin
+        pada {pascaMaks.tahun}.</>)}
+      </p>
+
+      <Figure
+        judul={t("Selisih laju pertumbuhan Penajam Paser Utara dari rata-rata pembanding", "Growth in Penajam Paser Utara minus the comparison average")}
+        sublabel={t("Poin persen, per tahun · nol berarti tumbuh sama cepat", "Percentage points, per year · zero means growing at the same pace")}
+        svg={svgPratren}
+        svgMobile={svgPratrenMobile}
+        minLebar="0px"
+        ringkasan={t(`Sebelum 2022 selisihnya antara ${angka(praMin, 1)} dan ${angkaBertanda(praMaks, 1)} poin. Setelahnya melonjak sampai ${angkaBertanda(pascaMaks.selisih, 1)} poin pada ${pascaMaks.tahun}.`, `Before 2022 the gap was between ${angka(praMin, 1)} and ${angkaBertanda(praMaks, 1)} points. After that it jumped to as much as ${angkaBertanda(pascaMaks.selisih, 1)} points in ${pascaMaks.tahun}.`)}
+        catatan={t(`Abu: sebelum pembangunan IKN. Jingga: sesudahnya. Perlu diperhatikan: pada ${akhirPra.tahun} Penajam Paser Utara tertinggal ${angka(Math.abs(akhirPra.selisih), 1)} poin, jadi sebagian kenaikan ${awalPasca} bisa jadi pemulihan dari tahun yang lemah.`, `Gray: before construction of the capital. Orange: after. Worth noting: in ${akhirPra.tahun} Penajam Paser Utara trailed by ${angka(Math.abs(akhirPra.selisih), 1)} points, so part of the ${awalPasca} rise may be a rebound from a weak year.`)}
+        kolom={t(["Tahun", "Laju PPU (%)", "Laju pembanding (%)", "Selisih (poin)"], ["Year", "Penajam Paser Utara growth (%)", "Comparison growth (%)", "Gap (points)"])}
+        baris={pratren.map((d) => [d.tahun, angka(d.ppu, 2), angka(d.pembanding, 2), angka(d.selisih, 2)])}
+      />
+
+      <h3 class="mt-0 mb-3 text-xl">{t("Tanggal mulai palsu", "Fake start dates")}</h3>
+      <p class="mt-0 mb-5 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The next test pretends the project started earlier, then calculates the same
+        difference using only data from before 2022. If the method were flawed, a fake date
+        would produce a surge too.</>) : (<>Uji berikutnya pura-pura IKN dimulai lebih awal, lalu menghitung selisih yang
+        sama hanya dari data sebelum 2022. Kalau metodenya cacat, tanggal palsu pun
+        akan memunculkan lonjakan.</>)}
+      </p>
+      <div class="grid gap-px border-y sm:grid-cols-4" style="border-color:var(--rule)">
+        {
+          [...palsu, asli].map((d) => (
+            <div class="py-6">
+              <div
+                class="tabular font-[family-name:var(--font-display)] text-2xl md:text-3xl"
+                style={`color:${d.asli ? "var(--c-inti)" : "var(--ink)"}`}
+              >
+                {angkaBertanda(d.did, 1)}
+              </div>
+              <div class="mt-1 text-sm" style="color:var(--muted)">
+                {d.asli
+                  ? t(`poin, tanggal asli (${d.mulai})`, `points, real date (${d.mulai})`)
+                  : t(`poin, seandainya ${d.mulai}`, `points, had it been ${d.mulai}`)}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="pt-16">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>Penajam Paser Utara without the new capital</>) : (<>Seperti apa Penajam Paser Utara tanpa IKN</>)}</h2>
+      <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Nobody can observe that directly, but it can be approximated. Find the mix of other
+        regions whose economy moved as closely as possible to Penajam Paser Utara before 2022,
+        then see where that mix goes afterward. The method is called synthetic control.</>) : (<>Tidak ada yang bisa melihatnya langsung, tapi bisa didekati. Caranya: cari
+        campuran daerah lain yang ekonominya bergerak semirip mungkin dengan Penajam Paser
+        Utara sebelum 2022, lalu lihat ke mana campuran itu pergi sesudahnya. Metode
+        ini disebut kontrol sintetis.</>)}
+      </p>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The best mix is roughly {kalimatBobot}. Over the seven years before the project, this
+        twin was never off by more than {angka(melesetMaks, 1)} percent. After that the two
+        part ways: in {akhir.tahun}, the economy of Penajam Paser Utara was <b
+          style="color:var(--ink)">{angka(akhir.persen, 0)} percent larger</b
+        > than its twin.</>) : (<>Campuran terbaiknya kira-kira {kalimatBobot}. Selama tujuh tahun sebelum IKN,
+        kembaran ini tidak pernah meleset lebih dari {angka(melesetMaks, 1)} persen.
+        Setelah itu keduanya berpisah: pada {akhir.tahun}, ekonomi Penajam Paser Utara <b
+          style="color:var(--ink)">{angka(akhir.persen, 0)} persen lebih besar</b
+        > daripada kembarannya.</>)}
+      </p>
+
+      <Figure
+        judul={t("Ekonomi Penajam Paser Utara dan kembaran sintetisnya", "The economy of Penajam Paser Utara and its synthetic twin")}
+        sublabel={t("PDRB setahun atas dasar harga konstan 2010, miliar rupiah", "Annual gross regional domestic product (GRDP) at constant 2010 prices, billion rupiah")}
+        svg={svgSintetis}
+        svgMobile={svgSintetisMobile}
+        minLebar="0px"
+        ringkasan={t(`Keduanya berimpit sampai ${akhirPra.tahun}. Pada ${akhir.tahun}, PDRB Penajam Paser Utara ${bulat(akhir.ppu)} miliar rupiah, sedangkan kembarannya ${bulat(akhir.sintetis)} miliar.`, `The two overlap until ${akhirPra.tahun}. In ${akhir.tahun}, the GRDP of Penajam Paser Utara was ${bulat(akhir.ppu)} billion rupiah, against ${bulat(akhir.sintetis)} billion for its twin.`)}
+        catatan={t(`Pita abu menunjukkan hasil kalau salah satu dari enam pembanding dibuang. Mana pun yang dibuang, selisih ${akhir.tahun} tetap antara ${angka(persenMin, 0)} dan ${angka(persenMaks, 0)} persen. Bobotnya hasil hitungan kecocokan angka, bukan pernyataan bahwa daerah-daerah itu mirip.`, `The gray band shows the result when any one of the six comparison regions is dropped. Whichever is dropped, the ${akhir.tahun} gap stays between ${angka(persenMin, 0)} and ${angka(persenMaks, 0)} percent. The weights come from fitting numbers; they are not a claim that these regions are alike.`)}
+        kolom={t(["Tahun", "PPU (miliar Rp)", "Kembaran (miliar Rp)", "Selisih (%)"], ["Year", "Penajam Paser Utara (billion Rp)", "Twin (billion Rp)", "Gap (%)"])}
+        baris={sint.map((d) => [d.tahun, bulat(d.ppu), bulat(d.sintetis), angka(d.persen, 1)])}
+      />
+
+      <p class="mt-0 mb-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Adding up the gap for every year since {awalPasca} gives about <b
+          style="color:var(--ink)">{angka(kumulatif / 1000, 1)} trillion rupiah</b
+        > at 2010 prices. That is the value of economic activity recorded in Penajam Paser
+        Utara, not a net gain for its people or for the state. Most of it is
+        <a href={rute("sektor")} style="color:var(--c-inti)">construction work</a>.</>) : (<>Kalau selisih tiap tahun sejak {awalPasca} dijumlahkan, hasilnya sekitar <b
+          style="color:var(--ink)">{angka(kumulatif / 1000, 1)} triliun rupiah</b
+        > pada harga 2010. Itu nilai kegiatan ekonomi yang tercatat di Penajam Paser Utara,
+        bukan keuntungan bersih bagi warganya maupun bagi negara. Sebagian besar adalah
+        <a href={rute("sektor")} style="color:var(--c-inti)">pekerjaan konstruksi</a>.</>)}
+      </p>
+    </section>
+
+    <section class="pt-16">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>What if the capital had been built elsewhere?</>) : (<>Bagaimana kalau IKN dibangun di tempat lain</>)}</h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The last test repeats the exercise for the nine other regions, as if the capital had
+        been built there. If many of them produced a gap as large as Penajam Paser Utara’s, the
+        method would be seeing surges everywhere. The next largest gap is only
+        {angka(Math.abs(runnerUp.persen), 0)} percent, in {runnerUp.wilayah}.</>) : (<>Uji terakhir mengulang cara tadi untuk sembilan wilayah lain, seolah-olah IKN
+        dibangun di sana. Kalau banyak yang menghasilkan selisih sebesar Penajam Paser
+        Utara, berarti metodenya gampang melihat lonjakan di mana saja. Selisih terbesar
+        berikutnya hanya {angka(Math.abs(runnerUp.persen), 0)} persen, di {runnerUp.wilayah}.</>)}
+      </p>
+
+      <Figure
+        judul={t("Selisih tiap wilayah dari kembaran sintetisnya", "Each region’s gap from its own synthetic twin")}
+        sublabel={t("Persen terhadap kembaran masing-masing · nol berarti sama besar", "Percent relative to each region’s twin · zero means the same size")}
+        svg={svgPlasebo}
+        svgMobile={svgPlaseboMobile}
+        minLebar="0px"
+        ringkasan={t(`Pada ${akhir.tahun} Penajam Paser Utara ${angka(ppu.persen, 0)} persen di atas kembarannya; sembilan wilayah lain paling jauh ${angka(Math.abs(runnerUp.persen), 0)} persen.`, `In ${akhir.tahun} Penajam Paser Utara was ${angka(ppu.persen, 0)} percent above its twin; the nine other regions were at most ${angka(Math.abs(runnerUp.persen), 0)} percent away from theirs.`)}
+        catatan={t("Jingga: Penajam Paser Utara. Teal: tiga wilayah penyangga. Abu: enam wilayah pembanding.", "Orange: Penajam Paser Utara. Teal: the three neighboring areas. Gray: the six comparison regions.")}
+        kolom={t(["Wilayah", `Selisih ${akhir.tahun} (%)`], ["Region", `Gap in ${akhir.tahun} (%)`])}
+        baris={plasebo.map((d) => [d.wilayah, angka(d.persen, 1)])}
+      />
+
+      <h3 class="mt-0 mb-3 text-xl">{t("Bagian yang tidak menguntungkan", "The unflattering part")}</h3>
+      <p class="mt-0 mb-4 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The standard measure for this test is not the size of the gap but how badly the twin
+        misses after 2022 compared with before. Among Penajam Paser Utara and the six
+        comparison regions, Penajam Paser Utara ranks {peringkat7} of {inti7.length}.
+        {
+          diAtasPpu.length > 0 && (
+            <>
+              {" "}But when the three neighboring areas are included, it drops to{" "}
+              {peringkat10} of {plasebo.length}, below {daftar(diAtasPpu.map((d) => d.wilayah))}.
+              The reason is that the twin of {diAtasPpu[0].wilayah} happened to be almost perfect
+              before 2022 (off by {angka(diAtasPpu[0].pra, 2)} points), so a gap of just{" "}
+              {angka(diAtasPpu[0].persen, 0)} percent already counts as enormous. The neighboring
+              areas may also have been affected by the new capital themselves.
+            </>
+          )
+        }</>) : (<>Ukuran baku uji ini bukan besar selisihnya, melainkan perbandingan antara
+        melesetnya kembaran sesudah dan sebelum 2022. Di antara Penajam Paser Utara dan
+        enam pembanding, Penajam Paser Utara berada di peringkat {peringkat7} dari {inti7.length}.
+        {
+          diAtasPpu.length > 0 && (
+            <>
+              {" "}Tapi kalau tiga wilayah penyangga ikut dihitung, peringkatnya turun ke{" "}
+              {peringkat10} dari {plasebo.length}, di bawah{" "}
+              {daftar(diAtasPpu.map((d) => d.wilayah))}. Sebabnya, kembaran{" "}
+              {diAtasPpu[0].wilayah} kebetulan nyaris sempurna sebelum 2022 (meleset{" "}
+              {angka(diAtasPpu[0].pra, 2)} poin), sehingga selisih{" "}
+              {angka(diAtasPpu[0].persen, 0)} persen saja sudah terhitung raksasa.
+              Wilayah penyangga juga mungkin ikut terdampak IKN.
+            </>
+          )
+        }</>)}
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-sm" style="min-width:34rem">
+          <caption class="sr-table">{t("Hasil uji wilayah palsu, diurutkan dari rasio terbesar", "Fake location test results, sorted by largest ratio")}</caption>
+          <thead>
+            <tr style="border-bottom:1px solid var(--rule);color:var(--muted)">
+              <th scope="col" class="py-2 pr-4 text-left font-medium">{t("Wilayah", "Region")}</th>
+              <th scope="col" class="py-2 pr-4 text-right font-medium">{t("Meleset sebelum", "Miss before")}</th>
+              <th scope="col" class="py-2 pr-4 text-right font-medium">{t("Meleset sesudah", "Miss after")}</th>
+              <th scope="col" class="py-2 pr-4 text-right font-medium">{t("Rasio", "Ratio")}</th>
+              <th scope="col" class="py-2 text-right font-medium">{t("Selisih", "Gap")} {akhir.tahun}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              plasebo.map((d) => (
+                <tr
+                  style={`border-bottom:1px solid var(--rule);${d.wilayah_id === CORE_ID ? "font-weight:600" : ""}`}
+                >
+                  <th scope="row" class="py-2 pr-4 text-left" style="font-weight:inherit">
+                    <span
+                      aria-hidden="true"
+                      class="mr-2 inline-block h-2.5 w-2.5 rounded-full"
+                      style={`background:${d.grup === "inti" ? INTI : d.grup === "ring" ? RING : KONTROL}`}
+                    />
+                    {d.wilayah}
+                  </th>
+                  <td class="py-2 pr-4 text-right">{angka(d.pra, 2)}</td>
+                  <td class="py-2 pr-4 text-right">{angka(d.pasca, 2)}</td>
+                  <td class="py-2 pr-4 text-right">{angka(d.rasio, 1)}</td>
+                  <td class="py-2 text-right">{angkaBertanda(d.persen, 1)}%</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 mb-0 max-w-2xl text-sm leading-relaxed" style="color:var(--muted)">
+        {en ? (<>“Miss” is the root mean squared prediction error (RMSPE) on a GRDP index where 2015 = 100.</>) : (<>“Meleset” adalah akar rata-rata kuadrat selisih (RMSPE) pada indeks PDRB 2015 = 100.</>)}
+      </p>
+    </section>
+
+    <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>What still cannot be proved</>) : (<>Yang tetap tidak bisa dibuktikan</>)}</h2>
+      <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<><b style="color:var(--ink)">There are too few regions.</b> With {inti7.length} regions, the
+        odds of ranking first by chance are 1 in {inti7.length}, or
+        {angka(100 / inti7.length, 0)} percent. However big the surge, this test cannot reach the
+        customary 5 percent threshold. That is why this site never calls the result
+        “statistically significant”.</>) : (<><b style="color:var(--ink)">Wilayahnya terlalu sedikit.</b> Dengan {inti7.length} wilayah,
+        peluang menduduki peringkat pertama karena kebetulan adalah 1 banding {inti7.length},
+        atau {angka(100 / inti7.length, 0)} persen. Sebesar apa pun lonjakannya, uji ini tidak
+        bisa mencapai batas 5 persen yang lazim dipakai. Karena itu situs ini tidak memakai
+        kata “signifikan”.</>)}
+      </p>
+      <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<><b style="color:var(--ink)">The comparison regions are neighbors.</b> All six are in the
+        same province. If the new capital draws workers or money away from them, the twin is
+        dragged down and the gap looks larger than it really is. If it lifts them instead, the
+        opposite happens.</>) : (<><b style="color:var(--ink)">Pembandingnya bertetangga.</b> Enam wilayah itu berada di
+        provinsi yang sama. Kalau IKN menarik pekerja atau modal dari sana, kembarannya ikut
+        tertekan dan selisihnya tampak lebih besar dari yang sebenarnya. Kalau IKN justru
+        mengangkat mereka, terjadi sebaliknya.</>)}
+      </p>
+      <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<><b style="color:var(--ink)">These tests only measure how unusual the surge is.</b> Its
+        cause is inferred from a timing, a place, and a sector that all fit the construction of
+        the capital, not from the calculations on this page.</>) : (<><b style="color:var(--ink)">Uji ini hanya mengukur seberapa tidak biasa lonjakannya.</b>
+        Penyebabnya disimpulkan dari waktu, tempat, dan sektornya yang cocok dengan pembangunan
+        IKN, bukan dari hitungan di halaman ini.</>)}
+      </p>
+      <p class="mt-8 mb-0 flex flex-wrap gap-x-8 gap-y-3">
+        <a href={rute("jelajah")} class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
+          >{t("Periksa sendiri datanya →", "Check the data yourself →")}</a
+        >
+        <a
+          href="https://github.com/ENDUGI1/nusantara-effect/blob/main/uji_ikn.py"
+          rel="noopener"
+          class="font-[family-name:var(--font-mono)] text-sm"
+          style="color:var(--c-inti)">{t("Kode ujinya", "The code for these tests")}: uji_ikn.py →</a
+        >
+      </p>
+    </section>
+  </article>
+</Base>

@@ -7,6 +7,7 @@
  * bukan di seluruh grafik.
  */
 import { useMemo, useState } from "preact/hooks";
+import { buatFormat } from "../lib/format";
 
 export type Wilayah = {
   id: string;
@@ -22,11 +23,12 @@ type Props = {
   /** rentang DiD dari SELURUH kombinasi kontrol, dihitung saat build */
   min: number;
   max: number;
+  en: boolean;
 };
 
-const fmt = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(1)}`;
-
-export default function UjiKontrol({ kontrol, perlakuan, min, max }: Props) {
+export default function UjiKontrol({ kontrol, perlakuan, min, max, en }: Props) {
+  const fmt = buatFormat(en).angkaBertanda;
+  const t = (id: string, inggris: string) => (en ? inggris : id);
   const [dipilih, setDipilih] = useState<string[]>(kontrol.map((k) => k.id));
 
   const { did, rata } = useMemo(() => {
@@ -44,14 +46,14 @@ export default function UjiKontrol({ kontrol, perlakuan, min, max }: Props) {
       class="my-12 rounded-sm p-6 md:p-8"
       style="background:var(--paper-raised);border:1px solid var(--rule)"
     >
-      <h3 class="m-0 mb-1 text-xl">Uji sendiri pilihan pembandingnya</h3>
+      <h3 class="m-0 mb-1 text-xl">{t("Uji sendiri pilihan pembandingnya", "Test the choice of comparison yourself")}</h3>
       <p class="mt-0 mb-6 max-w-xl text-sm leading-relaxed" style="color:var(--muted)">
-        Hasil di atas memakai enam kabupaten/kota non-penyangga sebagai pembanding.
-        Coba keluarkan mana pun — angkanya dihitung ulang seketika.
+        {en ? (<>The result above compares against six regencies and cities outside the capital’s neighborhood. Take any of them out and the figure is recalculated on the spot.</>) : (<>Hasil di atas memakai enam kabupaten/kota non-penyangga sebagai pembanding.
+        Coba keluarkan mana pun — angkanya dihitung ulang seketika.</>)}
       </p>
 
       <fieldset class="m-0 mb-6 border-0 p-0">
-        <legend class="sr-table">Pilih wilayah pembanding</legend>
+        <legend class="sr-table">{t("Pilih wilayah pembanding", "Choose comparison regions")}</legend>
         <div class="flex flex-wrap gap-2">
           {kontrol.map((k) => {
             const aktif = dipilih.includes(k.id);
@@ -93,7 +95,7 @@ export default function UjiKontrol({ kontrol, perlakuan, min, max }: Props) {
             {rata === null ? "—" : fmt(rata)}
           </div>
           <div class="mt-1 text-sm" style="color:var(--muted)">
-            rata-rata pembanding ({dipilih.length} wilayah)
+            {en ? (<>comparison average ({dipilih.length} {dipilih.length === 1 ? "region" : "regions"})</>) : (<>rata-rata pembanding ({dipilih.length} wilayah)</>)}
           </div>
         </div>
         <div>
@@ -102,17 +104,24 @@ export default function UjiKontrol({ kontrol, perlakuan, min, max }: Props) {
             style="color:var(--c-inti)"
             aria-live="polite"
           >
-            {did === null ? "—" : `${fmt(did)} pp`}
+            {did === null ? "—" : `${fmt(did)} ${t("pp", "pts")}`}
           </div>
           <div class="mt-1 text-sm" style="color:var(--muted)">
-            selisih setelah dikurangi pembanding
+            {t("selisih setelah dikurangi pembanding", "difference after subtracting the comparison")}
           </div>
         </div>
       </div>
 
       <p class="mt-6 mb-0 text-sm leading-relaxed" style="color:var(--muted)">
         {did === null ? (
-          <>Pilih setidaknya satu wilayah pembanding.</>
+          t("Pilih setidaknya satu wilayah pembanding.", "Choose at least one comparison region.")
+        ) : en ? (
+          <>
+            Across all {2 ** kontrol.length - 1} possible combinations of comparison regions,
+            the difference ranges from <b style="color:var(--ink)">{fmt(min)}</b> to{" "}
+            <b style="color:var(--ink)">{fmt(max)}</b> percentage points. The finding does not
+            hinge on any particular choice of comparison.
+          </>
         ) : (
           <>
             Dari seluruh {2 ** kontrol.length - 1} kombinasi pembanding yang mungkin,

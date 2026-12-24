@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import Jelajah from "../components/Jelajah.tsx";
+import { dataJelajah } from "../lib/data";
+import { pakaiBahasa } from "../lib/bahasa";
+
+const { en, t, rute } = pakaiBahasa(Astro.url);
+const data = dataJelajah(en);
+const jumlahKab = data.wilayah.filter((w) => w.grup !== "provinsi").length;
+
+/* Pintu masuk: pertanyaan yang jawabannya terlihat dalam satu tampilan. */
+const pertanyaan = [
+  { t: t("Siapa yang tumbuh paling cepat triwulan ini?", "Who is growing fastest this quarter?"), h: "#i=1022&w=6409,6471,6472,6403,6401,6402,6404,6405,6411,6474" },
+  { t: t("Seberapa jauh ekonomi Penajam Paser Utara membesar?", "How much has the economy of Penajam Paser Utara grown?"), h: "#i=93&w=6409,6471,6472,6403,6499&m=indeks" },
+  { t: t("Apakah kemiskinannya ikut turun?", "Did poverty fall too?"), h: "#i=111&w=6409,6401,6402,6404,6499" },
+  { t: t("Siapa penyumbang ekonomi provinsi terbesar?", "Who contributes most to the provincial economy?"), h: "#i=158&w=6409,6471,6472,6403,6404" },
+];
+---
+
+<Base
+  title={t("Jelajah data — Efek Nusantara", "Explore the data — The Nusantara Effect")}
+  deskripsi={t(`Pilih sendiri wilayah dan indikatornya: ${data.indikator.length} indikator BPS untuk ${jumlahKab} kabupaten dan kota di Kalimantan Timur, tahunan dan triwulanan.`, `Pick your own regions and indicators: ${data.indikator.length} BPS indicators for ${jumlahKab} regencies and cities in East Kalimantan, Indonesia, annual and quarterly.`)}
+>
+  <article class="mx-auto max-w-5xl px-5">
+    <header class="pt-20 pb-10">
+      <p
+        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+        style="color:var(--c-inti)"
+      >
+        {t("Jelajah data", "Explore the data")}
+      </p>
+      <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
+        {en ? (<>Find the answer yourself</>) : (<>Cari jawabannya sendiri</>)}
+      </h1>
+      <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The other pages on this site choose the charts for you. Here you do the choosing:
+        {data.indikator.length} indicators for {jumlahKab} regencies and cities in East
+        Kalimantan.</>) : (<>Halaman lain di situs ini memilihkan grafiknya untuk Anda. Di sini Anda yang
+        memilih: {data.indikator.length} indikator untuk {jumlahKab} kabupaten dan kota di
+        Kalimantan Timur.</>)}
+      </p>
+      <ul class="mt-8 mb-0 grid list-none gap-x-8 gap-y-2 p-0 sm:grid-cols-2">
+        {
+          pertanyaan.map((p) => (
+            <li>
+              <a href={p.h} class="pertanyaan inline-block py-1" style="color:var(--c-inti)">
+                {p.t}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <section class="border-t pt-8" style="border-color:var(--rule)" id="penjelajah">
+      <h2 class="sr-table">{t("Penjelajah data", "Data explorer")}</h2>
+      <Jelajah client:load {...data} en={en} />
+      <noscript>
+        <p class="mt-6">
+          {en ? (<>This section needs JavaScript. The data can still be <a href={rute("data")}>downloaded as CSV</a>.</>) : (<>Bagian ini memerlukan JavaScript. Datanya tetap bisa <a href={rute("data")}>diunduh sebagai CSV</a>.</>)}
+        </p>
+      </noscript>
+    </section>
+  </article>
+</Base>

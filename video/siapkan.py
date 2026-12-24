@@ -42,6 +42,10 @@ def angka(n: float, desimal: int = 1) -> str:
     return s.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
+def angka_en(n: float, desimal: int = 1) -> str:
+    return f"{n:,.{desimal}f}"
+
+
 SEBUTAN = {
     1: "satu", 2: "dua", 3: "tiga", 4: "empat", 5: "lima", 6: "enam", 7: "tujuh",
     8: "delapan", 9: "sembilan", 10: "sepuluh", 11: "sebelas", 12: "dua belas",
@@ -226,6 +230,81 @@ naskah = [
     },
 ]
 
+# ---------- naskah bahasa Inggris ----------
+# Angkanya dari variabel yang sama dengan naskah Indonesia di atas.
+SEBUTAN_EN = {
+    10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen",
+    15: "fifteen", 16: "sixteen", 17: "seventeen",
+}
+URUTAN_EN = {1: "first", 2: "second", 3: "third", 4: "fourth"}
+
+naskah_en = [
+    {
+        "id": "pembuka",
+        "teks": (
+            "In 2022, Indonesia began building its new capital, Nusantara, in the district of Sepaku, "
+            "in Penajam Paser Utara, East Kalimantan. [pause] "
+            "What happened to the economy around it?"
+        ),
+    },
+    {
+        "id": "peta",
+        "teks": (
+            "East Kalimantan is made up of ten regencies and cities. "
+            "Before construction began, the economy of Penajam Paser Utara was barely moving: "
+            f"it grew by an average of just {angka_en(laju_pra, 2)} percent a year."
+        ),
+    },
+    {
+        "id": "lonjakan",
+        "teks": (
+            f"Since construction began, that figure has jumped to {angka_en(laju_pasca, 1)} percent a year. "
+            "And the nine other regencies and cities? "
+            f"Not one of them grew more than {angka_en(lain_maks, 1)} percent in a single year."
+        ),
+    },
+    {
+        "id": "konstruksi",
+        "teks": (
+            "Almost all of that surge came from one sector. "
+            "Construction's share of the Penajam Paser Utara economy rose from about "
+            f"{angka_en(konstruksi_awal['nilai'], 0)} percent… "
+            f"to {angka_en(puncak['nilai'], 1)} percent in {puncak['tahun']}."
+        ),
+    },
+    {
+        "id": "rupiah",
+        "teks": (
+            f"In rupiah, between 2021 and {tahun_akhir}, construction added almost "
+            f"{angka_en(round(triliun_k, 1), 1)} trillion. "
+            f"The {SEBUTAN_EN.get(len(lain), str(len(lain)))} other sectors, combined, added only about "
+            f"{angka_en(triliun_l, 1)} trillion."
+        ),
+    },
+    {
+        "id": "momentum",
+        "teks": (
+            "But that surge has stopped. "
+            f"In early {awal25['tahun']}, the economy was still growing at {angka_en(awal25['nilai'], 0)} percent. "
+            f"By the end of the same year, just {angka_en(akhir25['nilai'], 1)} percent."
+        ),
+    },
+    {
+        "id": "penutup",
+        "teks": (
+            (
+                "The economy did not shrink. It leveled off. [pause] "
+                f"Then, in the {URUTAN_EN[terakhir['q']]} quarter of {terakhir['tahun']}, "
+                f"it grew again, by {angka_en(terakhir['nilai'], 1)} percent. "
+                + ("Its output is now the highest on record. [pause] " if level_rekor else "[pause] ")
+                if naik_lagi
+                else "The economy did not shrink. It leveled off. [pause] "
+            )
+            + "The question now is whether its new size will last, once the building is done."
+        ),
+    },
+]
+
 data = {
     "lajuPra": laju_pra,
     "lajuPasca": laju_pasca,
@@ -246,6 +325,7 @@ data = {
     "naikLagi": naik_lagi,
     "levelRekor": level_rekor,
     "naskah": naskah,
+    "naskahEn": naskah_en,
 }
 
 KELUAR.parent.mkdir(parents=True, exist_ok=True)
@@ -254,5 +334,5 @@ KELUAR.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-
 total = sum(len(re.sub(r"\[[^\]]+\]", "", s["teks"])) for s in naskah)
 print(f"data.json ditulis -> {KELUAR}")
 print(f"naskah: {len(naskah)} segmen, ~{total} karakter")
-for s in naskah:
+for s in naskah + naskah_en:
     print(f"  [{s['id']}] {s['teks']}")

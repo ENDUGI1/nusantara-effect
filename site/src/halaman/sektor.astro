@@ -1,0 +1,432 @@
+---
+import * as Plot from "@observablehq/plot";
+import Base from "../layouts/Base.astro";
+import Figure from "../components/Figure.astro";
+import Gambar from "../components/Gambar.astro";
+import { renderPlot } from "../lib/plot";
+import {
+  komposisiSektor,
+  sektorKonstruksi,
+  pertumbuhanSektorRiil,
+  CORE_ID,
+} from "../lib/data";
+import { pakaiBahasa } from "../lib/bahasa";
+
+const { en, t, rute, sek, angka, bulat } = pakaiBahasa(Astro.url);
+
+const WARNA = { inti: "var(--c-inti)", ring: "var(--c-ring)", kontrol: "var(--c-kontrol)" };
+const tahunAxis = { label: null, tickFormat: (d: number) => String(d) };
+
+/** Baris total ("PRODUK DOMESTIK REGIONAL BRUTO") bukan sektor — harus dibuang,
+ *  kalau ikut terhitung pangsanya jadi 200%. */
+const BARIS_TOTAL = /^produk domestik|^pdrb/i;
+const semua = komposisiSektor().filter((f) => !BARIS_TOTAL.test(f.sektor));
+
+/* ---------- A. Pangsa sektor PPU sepanjang waktu ---------- */
+const KELOMPOK: Record<string, string> = {
+  "F. Konstruksi": "Konstruksi",
+  "B. Pertambangan dan Penggalian": "Pertambangan",
+  "A. Pertanian, Kehutanan, dan Perikanan": "Pertanian",
+  "C. Industri Pengolahan": "Industri pengolahan",
+};
+const kelompokDari = (s: string) =>
+  Object.entries(KELOMPOK).find(([k]) => s.startsWith(k.slice(0, 18)))?.[1] ??
+  "Sektor lainnya";
+
+const NAMA_KELOMPOK: Record<string, string> = {
+  Konstruksi: "Construction",
+  Pertambangan: "Mining",
+  Pertanian: "Agriculture",
+  "Industri pengolahan": "Manufacturing",
+  "Sektor lainnya": "Other sectors",
+};
+const namaKelompok = (k: string) => (en ? NAMA_KELOMPOK[k] : k);
+
+const distPPU = semua.filter(
+  (f) => f.wilayah_id === CORE_ID && f.indikator.startsWith("Distribusi"),
+);
+const agregat = new Map<string, number>();
+for (const f of distPPU) {
+  const k = `${f.tahun}|${kelompokDari(f.sektor)}`;
+  agregat.set(k, (agregat.get(k) ?? 0) + f.nilai);
+}
+const urutKelompok = [
+  "Konstruksi",
+  "Pertambangan",
+  "Pertanian",
+  "Industri pengolahan",
+  "Sektor lainnya",
+];
+const areaData = [...agregat].map(([k, nilai]) => {
+  const [tahun, kelompok] = k.split("|");
+  return { tahun: Number(tahun), kelompok, nilai };
+});
+
+/* Posisi label dihitung manual: Plot menumpuk pita mengikuti `order`, jadi label
+   ditaruh di tengah masing-masing pita pada tahun terakhir. Tanpa ini keempat
+   label sektor kecil menumpuk di dasar grafik. */
+const tahunAkhirPita = Math.max(...areaData.map((d) => d.tahun));
+let kumulatif = 0;
+const labelPita = urutKelompok
+  .map((kelompok) => {
+    const nilai =
+      areaData.find((d) => d.tahun === tahunAkhirPita && d.kelompok === kelompok)?.nilai ?? 0;
+    const tengah = kumulatif + nilai / 2;
+    kumulatif += nilai;
+    return { kelompok, tahun: tahunAkhirPita, y: tengah, nilai };
+  })
+  .filter((d) => d.nilai >= 4);
+
+const svgArea = renderPlot({
+  height: 440,
+  width: 940,
+  marginLeft: 46,
+  marginRight: 128,
+  x: { ...tahunAxis, ticks: 6 },
+  y: { label: null, grid: true, domain: [0, 100], tickFormat: (d: number) => `${d}%` },
+  /* Palet pita disusun sebagai ramp berjarak rata di ruang Lab, bukan dipilih
+     satu per satu. Palet sebelumnya punya dua pita dengan selisih warna dE=1,5
+     -- praktis warna yang sama, mustahil dibedakan mata. Sekarang selisih
+     terkecil antar pasangan mana pun 17,4.
+
+     Jingga tetap dikunci untuk Konstruksi sebagai pita utama; sisanya ramp
+     teal -> sage -> batu yang meredup makin ke atas, sehingga sektor yang
+     bukan pokok bahasan otomatis mundur ke latar. */
+  color: {
+    domain: urutKelompok,
+    range: [WARNA.inti, "#306163", "#69887a", "#a1af9b", "#dbd8c0"],
+    legend: false,
+  },
+  marks: [
+    Plot.areaY(areaData, {
+      x: "tahun",
+      y: "nilai",
+      fill: "kelompok",
+      order: urutKelompok,
+      // garis pemisah sewarna kertas: memperjelas batas antar-pita tanpa
+      // menambah warna baru, sekaligus menutup celah anti-alias
+      stroke: "var(--paper)",
+      strokeWidth: 1,
+    }),
+    // Kotak warna kecil di margin kanan, sejajar tengah pitanya masing-masing.
+    Plot.dot(labelPita, {
+      x: "tahun",
+      y: "y",
+      dx: 18,
+      r: 4.5,
+      symbol: "square",
+      fill: "kelompok",
+      stroke: "var(--paper)",
+      strokeWidth: 1,
+    }),
+    /* Teksnya TIDAK diwarnai sesuai pita: dua pita teratas begitu terang
+       sehingga tulisannya di atas kertas tak terbaca (kontras 1,3). Warna
+       dipindahkan ke kotak kecil di sebelahnya, teks tetap warna tinta. */
+    Plot.text(labelPita, {
+      x: "tahun",
+      y: "y",
+      text: (d: any) => `${namaKelompok(d.kelompok)} ${angka(d.nilai, 0)}%`,
+      textAnchor: "start",
+      dx: 30,
+      fontSize: 12,
+      fontWeight: (d: any) => (d.kelompok === "Konstruksi" ? 600 : 400),
+      fill: (d: any) => (d.kelompok === "Konstruksi" ? "var(--c-inti)" : "var(--ink)"),
+    }),
+  ],
+});
+
+/* Rata-rata porsi satu sektor (kode huruf BPS) sebelum dan sesudah 2022. */
+const rataPorsi = (kode: string) => {
+  const v = distPPU.filter((d) => d.sektor.startsWith(`${kode}. `));
+  const rata = (x: typeof v) => x.reduce((s, d) => s + d.nilai, 0) / x.length;
+  return { pra: rata(v.filter((d) => d.tahun <= 2021)), pasca: rata(v.filter((d) => d.tahun >= 2022)) };
+};
+const tambang = rataPorsi("B");
+const tani = rataPorsi("A");
+const pabrik = rataPorsi("C");
+const bangunan = rataPorsi("F");
+
+/* ---------- B. Dilusi, bukan penyusutan ---------- */
+// Satu sumber dengan halaman utama -- lihat lib/data.ts.
+const riil = pertumbuhanSektorRiil(CORE_ID);
+const pertumbuhanSektor = riil.sektor;
+const { tahunAwal, tahunAkhir } = riil;
+const lainnya = pertumbuhanSektor.filter((d) => !d.sektor.startsWith("F. Konstruksi"));
+const tambangRiil = lainnya.find((d) => d.sektor.startsWith("B. "))!.tumbuh;
+const tumbuhLainMin = Math.min(...lainnya.map((d) => d.tumbuh));
+const tumbuhLainMax = Math.max(...lainnya.map((d) => d.tumbuh));
+
+const pendek = (s: string) =>
+  en
+    ? sek(s).replace(/^[A-Z,]+\.\s*/, "").replace(/;.*$/, "").replace(/ Activities$/, "")
+    : s.replace(/^[A-Z,]+\.\s*/, "").replace(/;.*$/, "").slice(0, 30);
+
+const svgDilusi = renderPlot({
+  height: 420,
+  width: 940,
+  marginLeft: t(190, 220),
+  marginRight: 60,
+  x: { label: t(`pertumbuhan nilai riil ${tahunAwal} → ${tahunAkhir} (%)`, `real growth ${tahunAwal} → ${tahunAkhir} (%)`), grid: true },
+  y: { label: null, domain: pertumbuhanSektor.map((d) => pendek(d.sektor)) },
+  marks: [
+    Plot.ruleX([0], { stroke: "var(--muted)" }),
+    Plot.barX(pertumbuhanSektor, {
+      y: (d: any) => pendek(d.sektor),
+      x: "tumbuh",
+      fill: (d: any) => (d.sektor.startsWith("F. Konstruksi") ? WARNA.inti : WARNA.kontrol),
+      fillOpacity: (d: any) => (d.sektor.startsWith("F. Konstruksi") ? 1 : 0.55),
+      insetTop: 5,
+      insetBottom: 5,
+    }),
+    Plot.text(pertumbuhanSektor, {
+      y: (d: any) => pendek(d.sektor),
+      x: "tumbuh",
+      text: (d: any) => `+${angka(d.tumbuh, 0)}%`,
+      dx: 6,
+      textAnchor: "start",
+      fontSize: 12,
+      fill: "var(--muted)",
+    }),
+  ],
+});
+
+/* ---------- C. Empat wilayah ---------- */
+const konstruksi = sektorKonstruksi().sort((a, b) => a.perubahan - b.perubahan);
+const dumbbell = konstruksi.flatMap((k) => [
+  { wilayah: k.wilayah, fase: "pra 2015–2021", nilai: k.pra },
+  { wilayah: k.wilayah, fase: "pasca 2022–2025", nilai: k.pasca },
+]);
+
+const svgBanding = renderPlot({
+  height: 300,
+  width: 940,
+  marginLeft: 190,
+  marginRight: 70,
+  x: { label: t("pangsa konstruksi terhadap PDRB (%)", "construction’s share of GRDP (%)"), grid: true, domain: [0, 48] },
+  y: { label: null, domain: konstruksi.map((k) => k.wilayah) },
+  marks: [
+    Plot.link(konstruksi, {
+      y: "wilayah",
+      x1: "pra",
+      x2: "pasca",
+      stroke: (d: any) => (d.wilayah_id === CORE_ID ? WARNA.inti : WARNA.kontrol),
+      strokeWidth: 2,
+      strokeOpacity: 0.4,
+    }),
+    Plot.dot(dumbbell, {
+      y: "wilayah",
+      x: "nilai",
+      // pra = lingkaran kosong (isi warna kertas), pasca = terisi warna wilayah
+      fill: (d: any) =>
+        d.fase.startsWith("pra")
+          ? "var(--paper)"
+          : d.wilayah === "Penajam Paser Utara"
+            ? WARNA.inti
+            : WARNA.kontrol,
+      stroke: (d: any) =>
+        d.wilayah === "Penajam Paser Utara" ? WARNA.inti : WARNA.kontrol,
+      strokeWidth: 2,
+      r: 5.5,
+    }),
+    Plot.text(konstruksi, {
+      y: "wilayah",
+      // label selalu di sisi kanan pasangan titik, supaya tidak menimpa
+      // lingkaran ketika pasca lebih kecil dari pra (kasus Balikpapan)
+      x: (d: any) => Math.max(d.pra, d.pasca),
+      text: (d: any) => `${d.perubahan > 0 ? "+" : ""}${angka(d.perubahan, 1)} ${t("pp", "pts")}`,
+      dx: 11,
+      textAnchor: "start",
+      fontSize: 12,
+      fill: "var(--muted)",
+    }),
+  ],
+});
+
+const ppuK = konstruksi.find((k) => k.wilayah_id === CORE_ID)!;
+const konstruksiAbs = pertumbuhanSektor.find((d) => d.sektor.startsWith("F. Konstruksi"))!;
+const { tambahKonstruksi, tambahLain } = riil;
+const ubah = (nama: string) => konstruksi.find((k) => k.wilayah === nama)!.perubahan;
+const ubahSmd = ubah("Samarinda");
+const ubahKkr = ubah("Kutai Kartanegara");
+const ubahBpp = ubah("Balikpapan");
+---
+
+<Base
+  title={t("Komposisi sektor — Efek Nusantara", "Sectors — The Nusantara Effect")}
+  deskripsi={t(
+    `Konstruksi menempati ${angka(ppuK.pasca, 0)} persen ekonomi Penajam Paser Utara setelah IKN dibangun. Tapi tidak ada satu sektor besar pun yang benar-benar menyusut — porsinya saja yang terdilusi.`,
+    `Construction has made up ${angka(ppuK.pasca, 0)} percent of the Penajam Paser Utara economy since work on Indonesia’s new capital began. Yet no major sector actually shrank. Only their shares were diluted.`,
+  )}
+>
+  <article class="mx-auto max-w-5xl px-5">
+    <header class="pt-20 pb-8">
+      <p
+        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+        style="color:var(--c-inti)"
+      >
+        {t("Komposisi sektor · 17 lapangan usaha", "Sector breakdown · 17 sectors")}
+      </p>
+      <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
+        {en ? (<>Mining in Penajam Paser Utara did not collapse. Construction ballooned.</>) : (<>Pertambangan Penajam Paser Utara tidak runtuh. Konstruksinya yang
+        membengkak.</>)}
+      </h1>
+      <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Mining’s share of the Penajam Paser Utara economy fell from
+        {angka(tambang.pra, 1)} percent to {angka(tambang.pasca, 1)} percent after 2022.
+        That is easy to read as a mining collapse, and the reading is wrong. In real terms
+        the regency’s mining output rose {angka(tambangRiil, 0)} percent. What happened is
+        dilution: construction grew so fast that other shares got smaller without any
+        major sector actually shrinking.</>) : (<>Porsi pertambangan dalam ekonomi Penajam Paser Utara jatuh dari {angka(tambang.pra, 1)} persen
+        ke {angka(tambang.pasca, 1)} persen setelah 2022. Angka tersebut mudah dibaca sebagai keruntuhan
+        sektor tambang, dan pembacaan itu keliru. Nilai riil pertambangan di
+        kabupaten tersebut justru naik {angka(tambangRiil, 0)} persen. Yang terjadi adalah dilusi: sektor
+        konstruksi tumbuh begitu cepat sampai porsi sektor lain mengecil
+        tanpa ada satu pun sektor besar yang benar-benar menyusut.</>)}
+      </p>
+    </header>
+
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        {en ? (<>Four balanced pillars, then one swallowed the rest</>) : (<>Empat penopang yang seimbang, lalu satu menelan sisanya</>)}
+      </h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Before 2022 the economy of Penajam Paser Utara rested on four sectors of fairly
+        even size: mining at {angka(tambang.pra, 1)} percent, agriculture at
+        {angka(tani.pra, 1)}, manufacturing at {angka(pabrik.pra, 1)}, and construction at
+        {angka(bangunan.pra, 1)}. Since work on the new capital began, construction alone
+        has averaged {angka(bangunan.pasca, 1)} percent.</>) : (<>Sebelum 2022, ekonomi Penajam Paser Utara bertumpu pada empat sektor dengan
+        porsi yang cukup berimbang: pertambangan {angka(tambang.pra, 1)} persen,
+        pertanian {angka(tani.pra, 1)} persen, industri pengolahan {angka(pabrik.pra, 1)} persen,
+        konstruksi {angka(bangunan.pra, 1)} persen. Sejak pembangunan IKN dimulai,
+        konstruksi sendirian menempati rata-rata {angka(bangunan.pasca, 1)} persen.</>)}
+      </p>
+
+      <Figure
+        judul={t("Komposisi PDRB Penajam Paser Utara menurut lapangan usaha", "The Penajam Paser Utara economy by sector")}
+        sublabel={t("Distribusi atas dasar harga berlaku, persen dari total", "Percent of gross regional domestic product (GRDP), current prices")}
+        svg={svgArea}
+        ringkasan={t(`Pangsa konstruksi PPU naik dari sekitar ${angka(ppuK.pra, 0)} persen menjadi ${angka(ppuK.pasca, 0)} persen rata-rata pasca 2022, menekan pangsa relatif seluruh sektor lain.`, `Construction’s share in Penajam Paser Utara rose from around ${angka(ppuK.pra, 0)} percent to an average of ${angka(ppuK.pasca, 0)} percent since 2022, squeezing the relative share of other sectors.`)}
+        catatan={t("Empat sektor terbesar ditampilkan terpisah; sisanya digabung. Pangsa selalu berjumlah 100%, jadi naiknya satu sektor otomatis menurunkan pangsa yang lain — itulah sebabnya grafik ini saja tidak cukup untuk menyimpulkan ada sektor yang menyusut.", "The four largest sectors are shown separately; the rest are combined. Shares always add up to 100%, so a rise in one sector automatically lowers the others. That is why this chart alone cannot tell you whether any sector shrank.")}
+        kolom={t(["Tahun", "Kelompok sektor", "Pangsa (%)"], ["Year", "Sector group", "Share (%)"])}
+        baris={areaData
+          .sort((a, b) => a.tahun - b.tahun)
+          .map((d) => [d.tahun, namaKelompok(d.kelompok), angka(d.nilai, 2)])}
+      />
+    </section>
+
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>Smaller shares, rising output</>) : (<>Porsi mengecil, nilainya tetap naik</>)}</h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The chart above uses shares, and shares always add up to 100 percent: when one
+        sector rises, arithmetic pushes the others down. To know whether any sector really
+        shrank, you have to look at rupiah, not percentages. The next chart uses constant
+        prices, so inflation is not counted. The result: every major sector in Penajam Paser
+        Utara grew between {tahunAwal} and {tahunAkhir}. Not one was negative.</>) : (<>Grafik di atas memakai porsi, dan porsi selalu berjumlah 100 persen — kalau
+        satu sektor naik, sisanya pasti turun secara aritmetika. Untuk tahu apakah
+        ada sektor yang benar-benar menyusut, nilainya harus dilihat dalam rupiah,
+        bukan persentase. Grafik berikut memakai harga konstan, sehingga kenaikan
+        harga tidak ikut terhitung. Hasilnya: seluruh sektor besar di Penajam Paser
+        Utara tumbuh positif antara {tahunAwal} dan {tahunAkhir}. Tidak ada satu pun yang negatif.</>)}
+      </p>
+
+      <Figure
+        judul={t("Pertumbuhan nilai riil per sektor, Penajam Paser Utara", "Real growth by sector, Penajam Paser Utara")}
+        sublabel={t(`PDRB atas dasar harga konstan, perubahan ${tahunAwal} → ${tahunAkhir}`, `GRDP at constant prices, change ${tahunAwal} → ${tahunAkhir}`)}
+        svg={svgDilusi}
+        ringkasan={t(`Seluruh sektor besar tumbuh positif antara ${tahunAwal} dan ${tahunAkhir}. Konstruksi tumbuh sekitar ${angka(konstruksiAbs.tumbuh, 0)} persen, jauh melampaui sektor lain yang tumbuh ${angka(tumbuhLainMin, 0)} sampai ${angka(tumbuhLainMax, 0)} persen.`, `Every major sector grew between ${tahunAwal} and ${tahunAkhir}. Construction grew by around ${angka(konstruksiAbs.tumbuh, 0)} percent, far more than the others, which grew by ${angka(tumbuhLainMin, 0)} to ${angka(tumbuhLainMax, 0)} percent.`)}
+        catatan={t("Hanya sektor dengan nilai dasar di atas 40 miliar rupiah yang ditampilkan, supaya persentase tidak menyesatkan karena basis terlalu kecil.", "Only sectors worth more than 40 billion rupiah at the start are shown, so that percentages are not distorted by a tiny base.")}
+        kolom={t(["Sektor", `${tahunAwal} (Miliar Rp)`, `${tahunAkhir} (Miliar Rp)`, "Pertumbuhan (%)"], ["Sector", `${tahunAwal} (billion Rp)`, `${tahunAkhir} (billion Rp)`, "Growth (%)"])}
+        baris={pertumbuhanSektor.map((d) => [
+          sek(d.sektor),
+          angka(d.awal, 0),
+          angka(d.akhir, 0),
+          angka(d.tumbuh, 1),
+        ])}
+      />
+
+      <Gambar
+        nama="ikn-istana-garuda"
+        lebar={[800, 1400]}
+        rasio={1200 / 675}
+        kelas="my-10"
+        alt={t("Istana Garuda dan Istana Negara IKN dilihat dari sela patung sayap garuda.", "The Garuda Palace and the State Palace in Indonesia’s new capital, seen between garuda wing sculptures.")}
+        keterangan={t("Istana Garuda, bagian dari belanja konstruksi yang menopang pertumbuhan Penajam Paser Utara.", "The Garuda Palace, part of the construction spending behind growth in Penajam Paser Utara.")}
+        kredit={t("Otorita Ibu Kota Nusantara", "Nusantara Capital City Authority")}
+      />
+
+      <div
+        class="my-10 border-l-2 py-2 pl-6"
+        style="border-color:var(--c-inti)"
+      >
+        <p class="m-0 text-lg leading-relaxed">
+          {en ? (<>Between {tahunAwal} and {tahunAkhir}, construction added <b
+            >{angka(tambahKonstruksi / 1000, 2)} trillion rupiah</b
+          > to the economy of Penajam Paser Utara. All the other sectors <em>combined</em>
+          added <b>{angka(tambahLain / 1000, 2)} trillion</b>.</>) : (<>Antara {tahunAwal} dan {tahunAkhir}, konstruksi menambah <b
+            >{bulat(tambahKonstruksi)} miliar rupiah</b
+          > ke ekonomi Penajam Paser Utara. Seluruh sektor lain <em>digabung</em>
+          menambah <b>{bulat(tambahLain)} miliar</b>.</>)}
+        </p>
+        <p class="mt-3 mb-0 leading-relaxed" style="color:var(--muted)">
+          {en ? (<>That is roughly {angka(tambahKonstruksi / tambahLain, 1)} to one. Growth here is, in
+          practice, a single project.</>) : (<>Perbandingannya sekitar {angka((tambahKonstruksi / tambahLain), 1)} banding
+          satu. Pertumbuhan daerah ini praktis adalah satu proyek.</>)}
+        </p>
+      </div>
+    </section>
+
+    <section class="pt-8">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
+        {en ? (<>Balikpapan, Samarinda, and Kutai Kartanegara got almost none of it</>) : (<>Balikpapan, Samarinda, dan Kutai Kartanegara nyaris tidak kebagian</>)}
+      </h2>
+      <p class="mt-0 mb-2 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>These three are the new capital’s neighbors: Balikpapan is its gateway by air and
+        sea, Samarinda is the provincial capital, and Kutai Kartanegara borders the site
+        directly. If building the capital really brought its surroundings to life,
+        construction’s share should have risen noticeably in all three. Instead, Samarinda
+        rose {angka(ubahSmd, 1)} percentage points, Kutai Kartanegara {angka(ubahKkr, 1)}, and
+        Balikpapan fell {angka(-ubahBpp, 1)}.</>) : (<>Ketiga daerah tersebut disebut wilayah penyangga IKN: Balikpapan pintu masuk
+        udara dan lautnya, Samarinda ibu kota provinsi, Kutai Kartanegara tetangga
+        langsung kawasan IKN. Kalau pembangunan ibu kota benar-benar menghidupkan
+        wilayah sekitarnya, porsi konstruksi di ketiganya semestinya ikut naik
+        berarti. Yang terjadi: Samarinda naik {angka(ubahSmd, 1)} poin persen, Kutai Kartanegara
+        {angka(ubahKkr, 1)} poin, dan Balikpapan justru turun {angka(-ubahBpp, 1)} poin.</>)}
+      </p>
+
+      <Figure
+        judul={t("Pangsa sektor konstruksi, pra dibanding pasca", "Construction’s share of the economy, before and after")}
+        sublabel={t("Rata-rata 2015–2021 (lingkaran kosong) dibanding 2022–2025 (lingkaran penuh)", "2015–2021 average (hollow circle) against 2022–2025 (filled circle)")}
+        svg={svgBanding}
+        ringkasan={t(`Penajam Paser Utara naik ${angka(ppuK.perubahan, 1)} poin persen, sementara tiga wilayah penyangga lain bergerak antara turun ${angka(-ubahBpp, 1)} dan naik ${angka(ubahSmd, 1)} poin persen.`, `Penajam Paser Utara rose ${angka(ppuK.perubahan, 1)} percentage points, while the three neighboring areas moved between a fall of ${angka(-ubahBpp, 1)} and a rise of ${angka(ubahSmd, 1)} points.`)}
+        catatan={t("Perbedaan sebesar ini menyiratkan aktivitas konstruksi IKN sebagian besar tercatat di wilayah proyeknya sendiri, belum melebar sebagai kegiatan pembangunan di kota sekitarnya.", "A gap this wide suggests that construction work on the capital is mostly recorded in the area where it takes place, and has not yet spread as building activity in the cities nearby.")}
+        kolom={t(["Wilayah", "Pra (%)", "Pasca (%)", "Perubahan (pp)"], ["Region", "Before (%)", "After (%)", "Change (points)"])}
+        baris={konstruksi.map((k) => [k.wilayah, k.pra, k.pasca, k.perubahan])}
+      />
+    </section>
+
+    <section class="mt-12 border-t pt-12" style="border-color:var(--rule)">
+      <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>The question that remains</>) : (<>Pertanyaan yang tersisa</>)}</h2>
+      <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Construction ends by nature. Buildings get finished. When {angka(ppuK.pasca, 0)}% of
+        a regency’s economy is the act of building, the question is not how high the number
+        is now, but what is left afterward.</>) : (<>Konstruksi menurut sifatnya berhenti. Bangunan selesai dibangun. Kalau
+        {angka(ppuK.pasca, 0)}% ekonomi sebuah kabupaten adalah kegiatan membangun,
+        pertanyaannya bukan seberapa tinggi angkanya sekarang, melainkan apa yang
+        tersisa sesudahnya.</>)}
+      </p>
+      <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The data cannot answer that yet. Construction’s share only began to ease in
+        {ppuK.puncakTahun + 1}, and one point does not make a trend. What can be said is that
+        everything other than construction has grown far more slowly than the project.</>) : (<>Data ini belum bisa menjawab itu — pangsa konstruksi baru mulai melandai
+        di {ppuK.puncakTahun + 1}, dan
+        satu titik belum membentuk tren. Yang bisa dikatakan: basis non-konstruksi
+        tumbuh jauh lebih pelan daripada proyeknya.</>)}
+      </p>
+      <p class="mt-8 mb-0">
+        <a href={rute("data")} class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
+          >{t("Lihat data mentah, metode, dan keterbatasannya →", "See the raw data, methods, and limitations →")}</a
+        >
+      </p>
+    </section>
+  </article>
+</Base>

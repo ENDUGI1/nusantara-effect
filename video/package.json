@@ -8,6 +8,7 @@
     "vtt": "python buat_vtt.py out/efek-nusantara.vtt",
     "studio": "remotion studio",
     "render": "remotion render EfekNusantara out/efek-nusantara.mp4",
+    "render:en": "remotion render EfekNusantara out/efek-nusantara-en.mp4 --props=./en.json",
     "still": "remotion still EfekNusantara out/cuplikan.png"
   },
   "dependencies": {

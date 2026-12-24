@@ -11,7 +11,7 @@ import { geoMercator, geoPath } from "d3-geo";
 import data from "../data.json";
 import kaltim from "../kaltim.json";
 import { Adegan, Label, progres } from "../Adegan";
-import { F, FPS, W, angka, saatKata, segmen } from "../tema";
+import { F, FPS, W, angka, saatKata, segmen, t as tr } from "../tema";
 
 const LEBAR = 1920;
 const TINGGI = 1080;
@@ -23,7 +23,7 @@ export const Pembuka: React.FC = () => {
   const s = segmen("pembuka");
   const zum = interpolate(f, [0, s.panjang], [1.08, 1]);
   const judul = progres(f, 8, 40);
-  const tanya = progres(f, saatKata("pembuka", "Apa"), saatKata("pembuka", "Apa") + 20);
+  const tanya = progres(f, saatKata("pembuka", tr("Apa", "What")), saatKata("pembuka", tr("Apa", "What")) + 20);
   return (
     <Adegan id="pembuka" gelap>
       <AbsoluteFill style={{ overflow: "hidden" }}>
@@ -46,7 +46,7 @@ export const Pembuka: React.FC = () => {
       </AbsoluteFill>
       <div style={{ position: "absolute", left: 140, right: 140, bottom: 250 }}>
         <Label warna="#f0956a" style={{ opacity: judul }}>
-          Analisis data · Kalimantan Timur
+          {tr("Analisis data · Kalimantan Timur", "Data analysis · East Kalimantan")}
         </Label>
         <div
           style={{
@@ -60,7 +60,7 @@ export const Pembuka: React.FC = () => {
             transform: `translateY(${(1 - judul) * 30}px)`,
           }}
         >
-          Efek Nusantara
+          {tr("Efek Nusantara", "The Nusantara Effect")}
         </div>
         <div
           style={{
@@ -72,7 +72,7 @@ export const Pembuka: React.FC = () => {
             transform: `translateY(${(1 - tanya) * 20}px)`,
           }}
         >
-          Dampak pembangunan IKN pada ekonomi Kalimantan Timur
+          {tr("Dampak pembangunan IKN pada ekonomi Kalimantan Timur", "Indonesia’s new capital and the economy around it")}
         </div>
       </div>
       <div
@@ -85,7 +85,7 @@ export const Pembuka: React.FC = () => {
           color: "rgba(239,230,214,.7)",
         }}
       >
-        Foto: Otorita Ibu Kota Nusantara
+        {tr("Foto", "Photo")}: Otorita Ibu Kota Nusantara
       </div>
     </Adegan>
   );
@@ -102,7 +102,7 @@ export const Peta: React.FC = () => {
   const proyeksi = geoMercator().fitSize([820, 860], kaltim as never);
   const jalur = geoPath(proyeksi);
   const nyala = progres(f, saatKata("peta", "Penajam"), saatKata("peta", "Penajam") + 18);
-  const angkaMuncul = progres(f, saatKata("peta", "0,28"), saatKata("peta", "0,28") + 15);
+  const angkaMuncul = progres(f, saatKata("peta", tr("0,28", "0.28")), saatKata("peta", tr("0,28", "0.28")) + 15);
   const peta = progres(f, 0, 30);
 
   const campur = (a: string, b: string, t: number) => {
@@ -141,7 +141,7 @@ export const Peta: React.FC = () => {
             opacity: angkaMuncul,
           }}
         >
-          pertumbuhan ekonomi per tahun, 2015–2021
+          {tr("pertumbuhan ekonomi per tahun, 2015–2021", "average economic growth per year, 2015–2021")}
         </div>
         <div
           style={{
@@ -172,9 +172,9 @@ export const Lonjakan: React.FC = () => {
   const sx = (v: number) => x0 + (Math.max(-2, Math.min(maks, v)) / maks) * (x1 - x0);
   const y = 520;
 
-  const tPPU = progres(f, saatKata("lonjakan", "melonjak"), saatKata("lonjakan", "persen") + 6);
-  const tLain = progres(f, saatKata("lonjakan", "Sembilan"), saatKata("lonjakan", "lainnya") + 6);
-  const tGaris = progres(f, saatKata("lonjakan", "10,2"), saatKata("lonjakan", "10,2") + 15);
+  const tPPU = progres(f, saatKata("lonjakan", tr("melonjak", "jumped")), saatKata("lonjakan", tr("persen", "percent")) + 6);
+  const tLain = progres(f, saatKata("lonjakan", tr("Sembilan", "nine")), saatKata("lonjakan", tr("lainnya", "cities")) + 6);
+  const tGaris = progres(f, saatKata("lonjakan", tr("10,2", "10.2")), saatKata("lonjakan", tr("10,2", "10.2")) + 15);
   const muncul = progres(f, 0, 25);
 
   const ppu = data.wilayahPasca.find((w) => w.id === PPU)!;
@@ -183,9 +183,9 @@ export const Lonjakan: React.FC = () => {
   return (
     <Adegan id="lonjakan">
       <div style={{ position: "absolute", left: x0, top: 150 }}>
-        <Label>Rata-rata pertumbuhan per tahun, sesudah 2022</Label>
+        <Label>{tr("Rata-rata pertumbuhan per tahun, sesudah 2022", "Average growth per year since 2022")}</Label>
         <div style={{ fontFamily: F.teks, fontSize: 30, color: W.redup, marginTop: 14 }}>
-          tiap titik satu kabupaten/kota · bergerak dari rata-rata 2015–2021
+          {tr("tiap titik satu kabupaten/kota · bergerak dari rata-rata 2015–2021", "each dot is one regency or city · moving from its 2015–2021 average")}
         </div>
       </div>
       <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0, opacity: muncul }}>
@@ -211,7 +211,7 @@ export const Lonjakan: React.FC = () => {
             strokeWidth={2}
           />
           <text x={sx(data.lajuLainMaks) + 12} y={y - 150} fontFamily={F.teks} fontSize={24} fill={W.redup}>
-            {`tahun terbaik daerah lain: ${angka(data.lajuLainMaks, 1)}%`}
+            {`${tr("tahun terbaik daerah lain", "best single year elsewhere")}: ${angka(data.lajuLainMaks, 1)}%`}
           </text>
         </g>
         {data.wilayahPasca
@@ -281,8 +281,8 @@ export const Konstruksi: React.FC = () => {
   const pra = data.konstruksi.filter((d) => d.tahun <= 2021).map((d) => ({ x: sx(d.tahun), y: sy(d.nilai) }));
   const pasca = data.konstruksi.filter((d) => d.tahun >= 2021).map((d) => ({ x: sx(d.tahun), y: sy(d.nilai) }));
 
-  const gPra = progres(f, saatKata("konstruksi", "Porsi"), saatKata("konstruksi", "dari", 1));
-  const gPasca = progres(f, saatKata("konstruksi", "menjadi"), saatKata("konstruksi", "pada") + 8);
+  const gPra = progres(f, saatKata("konstruksi", tr("Porsi", "Construction's")), saatKata("konstruksi", tr("dari", "from"), 1));
+  const gPasca = progres(f, saatKata("konstruksi", tr("menjadi", "to")), saatKata("konstruksi", tr("pada", "in")) + 8);
   const sumbu = progres(f, 0, 25);
   const puncak = data.puncak;
   const nilaiPuncak = 15 + (puncak.nilai - 15) * gPasca;
@@ -290,7 +290,7 @@ export const Konstruksi: React.FC = () => {
   return (
     <Adegan id="konstruksi">
       <div style={{ position: "absolute", left: x0, top: 110 }}>
-        <Label>Porsi konstruksi dalam ekonomi Penajam Paser Utara</Label>
+        <Label>{tr("Porsi konstruksi dalam ekonomi Penajam Paser Utara", "Construction’s share of the Penajam Paser Utara economy")}</Label>
       </div>
       <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0 }}>
         <g opacity={sumbu}>
@@ -312,7 +312,7 @@ export const Konstruksi: React.FC = () => {
           <line x1={sx(2022)} x2={sx(2022)} y1={yt - 10} y2={yb} stroke={W.redup} strokeDasharray="6 8" strokeWidth={2} />
           {/* label di KIRI garis: sisi kanan atas dipakai angka puncak 52,5% */}
           <text x={sx(2022) - 14} y={yt + 14} textAnchor="end" fontFamily={F.teks} fontSize={24} fill={W.redup}>
-            UU IKN disahkan
+            {tr("UU IKN disahkan", "Capital city law passed")}
           </text>
         </g>
         <path d={jalurGaris(pra)} fill="none" stroke={W.inti} strokeWidth={6} pathLength={1}
@@ -337,25 +337,25 @@ export const Rupiah: React.FC = () => {
   const f = useCurrentFrame();
   const maks = Math.max(data.tambahKonstruksi, data.tambahLain);
   const lebar = 1300;
-  const tK = progres(f, saatKata("rupiah", "konstruksi"), saatKata("rupiah", "triliun") + 10);
-  const tL = progres(f, saatKata("rupiah", "Enam"), saatKata("rupiah", "triliun", 1) + 10);
+  const tK = progres(f, saatKata("rupiah", tr("konstruksi", "construction")), saatKata("rupiah", tr("triliun", "trillion")) + 10);
+  const tL = progres(f, saatKata("rupiah", tr("Enam", "sixteen")), saatKata("rupiah", tr("triliun", "trillion"), 1) + 10);
   const baris = [
-    { label: "Konstruksi", nilai: data.tambahKonstruksi, warna: W.inti, t: tK },
-    { label: `${data.jumlahSektorLain} lapangan usaha lain, digabung`, nilai: data.tambahLain, warna: W.ring, t: tL },
+    { label: tr("Konstruksi", "Construction"), nilai: data.tambahKonstruksi, warna: W.inti, t: tK },
+    { label: `${data.jumlahSektorLain} ${tr("lapangan usaha lain, digabung", "other sectors, combined")}`, nilai: data.tambahLain, warna: W.ring, t: tL },
   ];
   return (
     <Adegan id="rupiah">
       <div style={{ position: "absolute", left: 260, top: 200, width: lebar }}>
-        <Label>{`Tambahan nilai ekonomi Penajam Paser Utara, 2021–${data.tahunAkhirRiil}`}</Label>
+        <Label>{`${tr("Tambahan nilai ekonomi Penajam Paser Utara", "Output added in Penajam Paser Utara")}, 2021–${data.tahunAkhirRiil}`}</Label>
         <div style={{ fontFamily: F.teks, fontSize: 28, color: W.redup, marginTop: 12 }}>
-          harga konstan, sehingga kenaikan harga tidak ikut terhitung
+          {tr("harga konstan, sehingga kenaikan harga tidak ikut terhitung", "constant prices, so inflation is not counted")}
         </div>
         {baris.map((b) => (
           <div key={b.label} style={{ marginTop: 80, opacity: Math.min(1, b.t * 3) }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
               <span style={{ fontFamily: F.teks, fontSize: 34, color: W.tinta }}>{b.label}</span>
               <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 64, color: b.warna }}>
-                +Rp{angka((b.nilai / 1000) * b.t, 2)} triliun
+                +Rp{angka((b.nilai / 1000) * b.t, 2)} {tr("triliun", "trillion")}
               </span>
             </div>
             <div style={{ height: 70, background: "rgba(221,212,198,.55)", marginTop: 14 }}>
@@ -387,9 +387,9 @@ export const Momentum: React.FC = () => {
   const sy = (v: number) => yb - (v / 50) * (yb - yt);
   const titik = yoy.map((d) => ({ x: sx(d.t), y: sy(d.nilai) }));
 
-  const gambar = progres(f, 10, saatKata("momentum", "berhenti") + 20);
-  const tAwal = progres(f, saatKata("momentum", "awal"), saatKata("momentum", "awal") + 15);
-  const tAkhir = progres(f, saatKata("momentum", "0,2"), saatKata("momentum", "0,2") + 15);
+  const gambar = progres(f, 10, saatKata("momentum", tr("berhenti", "stopped")) + 20);
+  const tAwal = progres(f, saatKata("momentum", tr("awal", "early")), saatKata("momentum", tr("awal", "early")) + 15);
+  const tAkhir = progres(f, saatKata("momentum", tr("0,2", "0.2")), saatKata("momentum", tr("0,2", "0.2")) + 15);
   const a = data.awal2025;
   const z = data.akhir2025;
   const tahun = [...new Set(yoy.map((d) => d.tahun))];
@@ -397,9 +397,9 @@ export const Momentum: React.FC = () => {
   return (
     <Adegan id="momentum">
       <div style={{ position: "absolute", left: x0, top: 110 }}>
-        <Label>Pertumbuhan ekonomi PPU per triwulan</Label>
+        <Label>{tr("Pertumbuhan ekonomi PPU per triwulan", "Quarterly growth, Penajam Paser Utara")}</Label>
         <div style={{ fontFamily: F.teks, fontSize: 28, color: W.redup, marginTop: 12 }}>
-          dibanding triwulan yang sama tahun sebelumnya
+          {tr("dibanding triwulan yang sama tahun sebelumnya", "compared with the same quarter a year earlier")}
         </div>
       </div>
       <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0 }}>
@@ -457,25 +457,25 @@ export const Penutup: React.FC = () => {
 
   /* Narasi baru (data 2026 Q3): "mendatar ... tumbuh lagi ... tertinggi".
      Narasi lama, kalau data belum pulih: "... berhenti bertambah". */
-  const akhirGambar = data.naikLagi ? saatKata("penutup", "persen") : saatKata("penutup", "bertambah");
+  const akhirGambar = data.naikLagi ? saatKata("penutup", tr("persen", "percent")) : saatKata("penutup", tr("bertambah", "leveled"));
   const gambar = progres(f, 10, akhirGambar + 10);
   const rekor = data.naikLagi && data.levelRekor
-    ? progres(f, saatKata("penutup", "Nilainya"), saatKata("penutup", "Nilainya") + 15)
+    ? progres(f, saatKata("penutup", tr("Nilainya", "output")), saatKata("penutup", tr("Nilainya", "output")) + 15)
     : 0;
   const ujung = lv[lv.length - 1];
   const redup = interpolate(
     f,
-    [saatKata("penutup", "Pertanyaannya") - 10, saatKata("penutup", "Pertanyaannya") + 10],
+    [saatKata("penutup", tr("Pertanyaannya", "question")) - 10, saatKata("penutup", tr("Pertanyaannya", "question")) + 10],
     [1, 0.18],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
-  const tanya = progres(f, saatKata("penutup", "Pertanyaannya"), saatKata("penutup", "Pertanyaannya") + 20);
+  const tanya = progres(f, saatKata("penutup", tr("Pertanyaannya", "question")), saatKata("penutup", tr("Pertanyaannya", "question")) + 20);
 
   return (
     <Adegan id="penutup">
       <div style={{ opacity: redup }}>
         <div style={{ position: "absolute", left: x0, top: 170 }}>
-          <Label>Nilai ekonomi PPU per triwulan (harga konstan)</Label>
+          <Label>{tr("Nilai ekonomi PPU per triwulan (harga konstan)", "Quarterly output, Penajam Paser Utara (constant prices)")}</Label>
         </div>
         <svg width={LEBAR} height={TINGGI} style={{ position: "absolute", inset: 0 }}>
           <path d={area} fill={W.inti} fillOpacity={0.12 * gambar} />
@@ -486,7 +486,7 @@ export const Penutup: React.FC = () => {
           <g opacity={rekor}>
             <circle cx={sx(ujung.t)} cy={sy(ujung.nilai)} r={12} fill={W.inti} />
             <text x={sx(ujung.t) - 26} y={sy(ujung.nilai) - 30} textAnchor="end" fontFamily={F.display}
-              fontWeight={600} fontSize={52} fill={W.inti}>tertinggi</text>
+              fontWeight={600} fontSize={52} fill={W.inti}>{tr("tertinggi", "record high")}</text>
             <text x={sx(ujung.t) - 26} y={sy(ujung.nilai) - 90} textAnchor="end" fontFamily={F.teks}
               fontSize={24} fill={W.redup}>{ujung.label}</text>
           </g>
@@ -513,7 +513,7 @@ export const Penutup: React.FC = () => {
           transform: `translateY(${(1 - tanya) * 24}px)`,
         }}
       >
-        Apakah ukuran barunya bertahan setelah proyeknya selesai?
+        {tr("Apakah ukuran barunya bertahan setelah proyeknya selesai?", "Will its new size last once the building is done?")}
       </div>
     </Adegan>
   );
@@ -530,12 +530,12 @@ export const Kredit: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: W.kertas, justifyContent: "center", alignItems: "center", opacity: muncul }}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontFamily: F.display, fontWeight: 600, fontSize: 110, color: W.tinta }}>Efek Nusantara</div>
-        {baris("Analisis deskriptif, bukan bukti sebab-akibat. Metode dan keterbatasannya ada di situs.", 32, W.tinta)}
+        <div style={{ fontFamily: F.display, fontWeight: 600, fontSize: 110, color: W.tinta }}>{tr("Efek Nusantara", "The Nusantara Effect")}</div>
+        {baris(tr("Analisis deskriptif, bukan bukti sebab-akibat. Metode dan keterbatasannya ada di situs.", "Descriptive analysis, not proof of cause. Methods and limits are on the website."), 32, W.tinta)}
         <div style={{ height: 40 }} />
-        {baris("Sumber data: Badan Pusat Statistik")}
-        {baris("Foto: Otorita Ibu Kota Nusantara · Batas wilayah: geoBoundaries (CC BY 3.0 IGO)")}
-        {baris("Narasi: suara sintetis")}
+        {baris(tr("Sumber data: Badan Pusat Statistik", "Data: BPS-Statistics Indonesia"))}
+        {baris(tr("Foto: Otorita Ibu Kota Nusantara · Batas wilayah: geoBoundaries (CC BY 3.0 IGO)", "Photo: Nusantara Capital City Authority · Boundaries: geoBoundaries (CC BY 3.0 IGO)"))}
+        {baris(tr("Narasi: suara sintetis", "Narration: synthetic voice"))}
         <div style={{ fontFamily: F.mono, fontSize: 28, color: W.inti, marginTop: 46 }}>
           github.com/ENDUGI1/nusantara-effect
         </div>

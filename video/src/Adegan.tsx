@@ -7,7 +7,7 @@
  */
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, getInputProps, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { F, FPS, JEDA_DEPAN, W, segmen } from "./tema";
+import { EN, F, FPS, JEDA_DEPAN, W, segmen } from "./tema";
 
 const TRANSISI = 12; // frame
 
@@ -104,7 +104,7 @@ export const Adegan: React.FC<{
     <AbsoluteFill style={{ background: gelap ? W.malam : W.kertas }}>
       <AbsoluteFill style={{ opacity: opasitas }}>{children}</AbsoluteFill>
       <Sequence from={Math.round(JEDA_DEPAN * FPS)} layout="none">
-        <Audio src={staticFile(`narasi/${id}.mp3`)} />
+        <Audio src={staticFile(`narasi/${EN ? "en/" : ""}${id}.mp3`)} />
       </Sequence>
       {/* `--props='{"tanpaTeks":true}'` untuk sampul: gambar sampul tidak boleh
           memuat sepotong kalimat terjemahan */}

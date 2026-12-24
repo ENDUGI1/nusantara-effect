@@ -1,12 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
+import { RUTE } from "../lib/bahasa";
 
 const halaman = [
-  { href: "/", label: "Temuan", ket: "seberapa besar lonjakan Penajam Paser Utara" },
-  { href: "/sektor", label: "Sektor", ket: "dari lapangan usaha mana pertumbuhan itu datang" },
-  { href: "/momentum", label: "Momentum", ket: "apakah lonjakan itu masih berlangsung" },
-  { href: "/data", label: "Data & Metode", ket: "asal angka, cara reproduksi, dan keterbatasannya" },
-];
+  { h: "beranda", label: "Temuan", ket: "seberapa besar lonjakan Penajam Paser Utara" },
+  { h: "sektor", label: "Sektor", ket: "dari lapangan usaha mana pertumbuhan itu datang" },
+  { h: "momentum", label: "Momentum", ket: "apakah lonjakan itu masih berlangsung" },
+  { h: "uji", label: "Uji", ket: "empat upaya merobohkan temuannya" },
+  { h: "jelajah", label: "Jelajah", ket: "pilih sendiri wilayah dan indikatornya" },
+  { h: "data", label: "Data & Metode", ket: "asal angka, cara reproduksi, dan keterbatasannya" },
+] as const;
 ---
 
 <Base
@@ -21,15 +24,20 @@ const halaman = [
       404
     </p>
     <h1 class="mt-4 mb-5 max-w-2xl text-4xl">Halaman ini tidak ada</h1>
-    <p class="mt-0 mb-10 max-w-xl text-lg leading-relaxed" style="color:var(--muted)">
+    <p class="mt-0 mb-0 max-w-xl text-lg leading-relaxed" style="color:var(--muted)">
       Alamat yang dibuka tidak cocok dengan halaman mana pun di situs ini. Seluruh
-      isinya ada di empat halaman berikut.
+      isinya ada di halaman berikut.
+    </p>
+    <p class="mt-5 mb-10 max-w-xl leading-relaxed" lang="en" style="color:var(--muted)">
+      This page does not exist. <a href={RUTE.beranda[1]} style="color:var(--c-inti)"
+        >Go to the English home page</a
+      >.
     </p>
     <ul class="m-0 max-w-xl list-none p-0">
       {
         halaman.map((h) => (
           <li class="border-t py-4" style="border-color:var(--rule)">
-            <a href={h.href} class="text-lg" style="color:var(--c-inti)">
+            <a href={RUTE[h.h][0]} class="text-lg" style="color:var(--c-inti)">
               {h.label}
             </a>
             <span class="mt-1 block text-sm" style="color:var(--muted)">

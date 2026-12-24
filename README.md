@@ -5,15 +5,17 @@ Kutai Kartanegara. Non-komersial, portofolio. Sumber: BPS Web API.
 
 > Layanan ini menggunakan API Badan Pusat Statistik (BPS)
 
+**Situs:** https://nusantara-effect.vercel.app · **In English:** https://nusantara-effect.vercel.app/en
+
 ## Status pipeline
 
 | tahap | status | keluaran |
 |---|---|---|
-| EXTRACT | selesai | `data/raw/` — 23 tabel, 128 respons mentah verbatim |
-| TRANSFORM | selesai | `data/staging/facts_long.csv` — 3.770 baris, 0 reject |
+| EXTRACT | selesai | `data/raw/` — 23 tabel, 129 respons mentah verbatim |
+| TRANSFORM | selesai | `data/staging/facts_long.csv` — 3.821 baris, 0 reject |
 | CURATED | selesai | `data/curated/*.csv` — 3 irisan siap pakai |
 | ANALISIS | selesai | `data/curated/analisis_*.csv` — DiD deskriptif |
-| SITUS | selesai | `site/` — Astro statis, 4 halaman |
+| SITUS | selesai | `site/` — Astro statis, 6 halaman × 2 bahasa |
 
 ## Temuan utama
 
@@ -89,7 +91,7 @@ data/staging/       facts_long.csv + rejects.csv
 data/curated/       perbandingan_wilayah.csv, triwulanan.csv, komposisi_sektor.csv
 data/catalog/       katalog variabel per domain (referensi)
 site/               situs Astro (baca CSV saat build)
-video/              video naratif 1 menit 57 detik (Remotion + narasi ElevenLabs),
+video/              video naratif ±2 menit, versi Indonesia dan Inggris (Remotion + narasi ElevenLabs),
                     dibangun dari data yang sama; lihat video/README.md
 ```
 
@@ -124,6 +126,11 @@ Keputusan teknis yang menentukan:
 - Font sengaja bukan Inter/Roboto/system-ui.
 - **OG image dibuat dari data** (`scripts/og-image.mjs`, SVG → PNG via sharp),
   jadi kartu pratinjau tidak pernah basi terhadap angkanya.
+- **Dua bahasa dari satu sumber.** Isi halaman ada di `src/halaman/*.astro` dengan
+  teks Indonesia dan Inggris berdampingan; `src/pages/` dan `src/pages/en/` hanya
+  rute tipis. Bahasa dibaca dari alamat (`src/lib/bahasa.ts`), dan semua hitungan
+  dipakai bersama, jadi angka kedua versi tidak bisa berbeda. Mengubah satu kalimat
+  berarti mengubah pasangannya juga.
 - **Cerita gulir (scrollytelling)** di halaman utama: enam langkah, dari peta
   Kaltim yang polos sampai batang rupiah konstruksi vs sektor lain. Grafiknya
   tetap dirender sekali saat build; yang berubah antar-langkah hanya warna dan

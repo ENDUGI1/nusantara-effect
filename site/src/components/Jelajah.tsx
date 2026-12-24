@@ -8,6 +8,7 @@
  * nama wilayah disentuh. Pilihan disimpan di alamat halaman agar bisa dibagikan.
  */
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { buatFormat } from "../lib/format";
 
 type Wilayah = { id: string; nama: string; grup: "inti" | "ring" | "kontrol" | "provinsi" };
 type Indikator = {
@@ -20,7 +21,7 @@ type Indikator = {
   periode: string[];
   nilai: Record<string, (number | null)[]>;
 };
-type Props = { wilayah: Wilayah[]; indikator: Indikator[] };
+type Props = { wilayah: Wilayah[]; indikator: Indikator[]; en: boolean };
 
 const WARNA = {
   inti: "var(--c-inti)",
@@ -29,9 +30,6 @@ const WARNA = {
   provinsi: "var(--c-provinsi)",
 };
 const AWAL = ["6409", "6471", "6472", "6403"];
-
-const fmt = (n: number, d: number) =>
-  n.toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 /** Garis bantu di angka bulat: 1, 2, atau 5 kali pangkat sepuluh. */
 function garisBantu(min: number, maks: number, n = 5): number[] {
@@ -44,7 +42,9 @@ function garisBantu(min: number, maks: number, n = 5): number[] {
   return out;
 }
 
-export default function Jelajah({ wilayah, indikator }: Props) {
+export default function Jelajah({ wilayah, indikator, en }: Props) {
+  const fmt = buatFormat(en).angka;
+  const t = (id: string, inggris: string) => (en ? inggris : id);
   const [idInd, setIdInd] = useState("95");
   const [dipilih, setDipilih] = useState<string[]>(AWAL);
   const [indeks, setIndeks] = useState(false);
@@ -91,6 +91,9 @@ export default function Jelajah({ wilayah, indikator }: Props) {
     if (bawaan && !location.hash) return;
     const m = indeks ? "&m=indeks" : "";
     history.replaceState(null, "", `#i=${idInd}&w=${dipilih.join(",")}${m}`);
+    // tautan ganti bahasa membawa pilihan yang sama
+    const ganti = document.querySelector<HTMLAnchorElement>("[data-ganti-bahasa]");
+    if (ganti) ganti.hash = location.hash;
     setTersalin(false);
   }, [idInd, dipilih, indeks]);
 
@@ -169,14 +172,14 @@ export default function Jelajah({ wilayah, indikator }: Props) {
     setDipilih((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
 
   const unduh = () => {
-    const kop = ["periode", ...seri.map((s) => s.nama)];
+    const kop = [t("periode", "period"), ...seri.map((s) => s.nama)];
     const baris = ind.periode.map((p, i) => [p, ...seri.map((s) => ind.nilai[s.id][i] ?? "")]);
     const url = URL.createObjectURL(
       new Blob([[kop, ...baris].map((b) => b.join(",")).join("\n")], { type: "text/csv;charset=utf-8" }),
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = `efek-nusantara-${ind.id}.csv`;
+    a.download = `${t("efek-nusantara", "nusantara-effect")}-${ind.id}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -199,13 +202,13 @@ export default function Jelajah({ wilayah, indikator }: Props) {
     .sort((p, q) => (q.kini ?? -Infinity) - (p.kini ?? -Infinity));
 
   const tombol = "cursor-pointer rounded-full px-3 py-1.5 text-sm";
-  const satuan = pakaiIndeks ? `indeks, ${ind.periode[0]} = 100` : ind.satuan;
+  const satuan = pakaiIndeks ? `${t("indeks", "index")}, ${ind.periode[0]} = 100` : ind.satuan;
 
   return (
     <div>
       <div class="mb-5 flex flex-wrap items-end gap-x-6 gap-y-4">
         <label class="block min-w-0 flex-1 basis-72">
-          <span class="mb-1 block text-sm" style="color:var(--muted)">Indikator</span>
+          <span class="mb-1 block text-sm" style="color:var(--muted)">{t("Indikator", "Indicator")}</span>
           <select
             class="w-full rounded-sm px-3 py-2.5 text-base"
             style="background:var(--paper-raised);border:1px solid var(--rule);color:var(--ink)"
@@ -223,13 +226,13 @@ export default function Jelajah({ wilayah, indikator }: Props) {
         {ind.level && (
           <label class="flex cursor-pointer items-center gap-2 py-2.5 text-sm">
             <input type="checkbox" checked={indeks} onChange={(e) => setIndeks(e.currentTarget.checked)} />
-            Samakan titik awal (indeks 100)
+            {t("Samakan titik awal (indeks 100)", "Same starting point (index 100)")}
           </label>
         )}
       </div>
 
       <fieldset class="m-0 mb-6 border-0 p-0">
-        <legend class="mb-2 p-0 text-sm" style="color:var(--muted)">Wilayah</legend>
+        <legend class="mb-2 p-0 text-sm" style="color:var(--muted)">{t("Wilayah", "Region")}</legend>
         <div class="flex flex-wrap gap-2">
           {wilayah.map((w) => {
             const aktif = dipilih.includes(w.id) && ada(w.id);
@@ -241,7 +244,7 @@ export default function Jelajah({ wilayah, indikator }: Props) {
                   background:${aktif ? `color-mix(in srgb, ${WARNA[w.grup]} 13%, transparent)` : "transparent"};
                   color:${aktif ? "var(--ink)" : "var(--muted)"};
                   ${ada(w.id) ? "" : "opacity:.5;cursor:not-allowed"}`}
-                title={ada(w.id) ? undefined : "Tidak tersedia untuk indikator ini"}
+                title={ada(w.id) ? undefined : t("Tidak tersedia untuk indikator ini", "Not available for this indicator")}
               >
                 <input
                   type="checkbox"
@@ -267,7 +270,7 @@ export default function Jelajah({ wilayah, indikator }: Props) {
           <b style="color:var(--ink)">{ind.nama}</b>, {satuan}
         </p>
         {seri.length === 0 ? (
-          <p class="py-24 text-center" style="color:var(--muted)">Pilih setidaknya satu wilayah.</p>
+          <p class="py-24 text-center" style="color:var(--muted)">{t("Pilih setidaknya satu wilayah.", "Choose at least one region.")}</p>
         ) : (
           <svg
             width={lebar}
@@ -343,7 +346,7 @@ export default function Jelajah({ wilayah, indikator }: Props) {
       </div>
 
       <label class="mt-3 flex items-center gap-4 text-sm" style="color:var(--muted)">
-        <span class="shrink-0">Periode</span>
+        <span class="shrink-0">{t("Periode", "Period")}</span>
         <input
           type="range" min="0" max={n - 1} value={pos} class="min-w-0 flex-1"
           style="accent-color:var(--c-inti)"
@@ -357,12 +360,12 @@ export default function Jelajah({ wilayah, indikator }: Props) {
 
       {seri.length > 0 && (
         <table class="mt-6 w-full border-collapse text-sm">
-          <caption class="sr-table">{`${ind.nama} pada ${ind.periode[pos]}`}</caption>
+          <caption class="sr-table">{`${ind.nama}, ${ind.periode[pos]}`}</caption>
           <thead>
             <tr style="border-bottom:1px solid var(--rule);color:var(--muted)">
-              <th scope="col" class="py-2 pr-3 text-left font-medium">Wilayah</th>
+              <th scope="col" class="py-2 pr-3 text-left font-medium">{t("Wilayah", "Region")}</th>
               <th scope="col" class="py-2 pr-3 text-right font-medium">{ind.periode[pos]}</th>
-              <th scope="col" class="py-2 text-right font-medium">Sejak {ind.periode[0]}</th>
+              <th scope="col" class="py-2 text-right font-medium">{t("Sejak", "Since")} {ind.periode[0]}</th>
             </tr>
           </thead>
           <tbody>
@@ -381,11 +384,11 @@ export default function Jelajah({ wilayah, indikator }: Props) {
                   />
                   {s.nama}
                 </th>
-                <td class="py-2 pr-3 text-right">{kini === null ? "tidak ada data" : fmt(kini, des)}</td>
+                <td class="py-2 pr-3 text-right">{kini === null ? t("tidak ada data", "no data") : fmt(kini, des)}</td>
                 <td class="py-2 text-right" style="color:var(--muted)">
                   {ubah === null
                     ? "–"
-                    : `${ubah > 0 ? "+" : ""}${fmt(ubah, 1)}${ind.level ? "%" : " poin"}`}
+                    : `${ubah > 0 ? "+" : ""}${fmt(ubah, 1)}${ind.level ? "%" : t(" poin", " pts")}`}
                 </td>
               </tr>
             ))}
@@ -399,13 +402,13 @@ export default function Jelajah({ wilayah, indikator }: Props) {
 
       <div class="mt-6 flex flex-wrap gap-3">
         <button type="button" class={tombol} style="border:1px solid var(--rule);color:var(--ink)" onClick={salin}>
-          {tersalin ? "Tautan tersalin" : "Salin tautan tampilan ini"}
+          {tersalin ? t("Tautan tersalin", "Link copied") : t("Salin tautan tampilan ini", "Copy link to this view")}
         </button>
         <button
           type="button" class={tombol} style="border:1px solid var(--rule);color:var(--ink)"
           onClick={unduh} disabled={seri.length === 0}
         >
-          Unduh CSV
+          {t("Unduh CSV", "Download CSV")}
         </button>
       </div>
     </div>

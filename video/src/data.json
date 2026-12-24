@@ -429,5 +429,35 @@
    "id": "penutup",
    "teks": "Ekonominya tidak menyusut, hanya mendatar. [pause] Lalu, pada triwulan ketiga 2026, ekonominya tumbuh lagi, 7,4 persen. Nilainya kini yang tertinggi sepanjang catatan. [pause] Pertanyaannya sekarang: apakah ukuran barunya akan bertahan, ketika proyek pembangunan selesai?"
   }
+ ],
+ "naskahEn": [
+  {
+   "id": "pembuka",
+   "teks": "In 2022, Indonesia began building its new capital, Nusantara, in the district of Sepaku, in Penajam Paser Utara, East Kalimantan. [pause] What happened to the economy around it?"
+  },
+  {
+   "id": "peta",
+   "teks": "East Kalimantan is made up of ten regencies and cities. Before construction began, the economy of Penajam Paser Utara was barely moving: it grew by an average of just 0.28 percent a year."
+  },
+  {
+   "id": "lonjakan",
+   "teks": "Since construction began, that figure has jumped to 20.3 percent a year. And the nine other regencies and cities? Not one of them grew more than 10.2 percent in a single year."
+  },
+  {
+   "id": "konstruksi",
+   "teks": "Almost all of that surge came from one sector. Construction's share of the Penajam Paser Utara economy rose from about 10 percent… to 52.5 percent in 2024."
+  },
+  {
+   "id": "rupiah",
+   "teks": "In rupiah, between 2021 and 2025, construction added almost 5.8 trillion. The sixteen other sectors, combined, added only about 1.1 trillion."
+  },
+  {
+   "id": "momentum",
+   "teks": "But that surge has stopped. In early 2025, the economy was still growing at 24 percent. By the end of the same year, just 0.2 percent."
+  },
+  {
+   "id": "penutup",
+   "teks": "The economy did not shrink. It leveled off. [pause] Then, in the third quarter of 2026, it grew again, by 7.4 percent. Its output is now the highest on record. [pause] The question now is whether its new size will last, once the building is done."
+  }
  ]
 }

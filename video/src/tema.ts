@@ -6,7 +6,14 @@
 import { loadFont as muatFraunces } from "@remotion/google-fonts/Fraunces";
 import { loadFont as muatPlex } from "@remotion/google-fonts/IBMPlexSans";
 import { loadFont as muatPlexMono } from "@remotion/google-fonts/IBMPlexMono";
-import narasi from "./narasi.json";
+import { getInputProps } from "remotion";
+import narasiId from "./narasi.json";
+import narasiEn from "./narasi-en.json";
+
+/** Versi Inggris: `--props='{"bahasa":"en"}'`. Narasi, jadwal adegan, tulisan,
+ *  dan format angka semuanya ikut berganti; data dan animasinya sama. */
+export const EN = getInputProps().bahasa === "en";
+export const t = <T,>(id: T, en: T): T => (EN ? en : id);
 
 export const FPS = 30;
 
@@ -28,9 +35,9 @@ export const F = {
   mono: muatPlexMono("normal", { weights: ["400", "500"], subsets: ["latin"] }).fontFamily,
 };
 
-/** Angka gaya Indonesia: koma desimal, titik ribuan. */
+/** Gaya angka mengikuti bahasa: 20,3 di versi Indonesia, 20.3 di versi Inggris. */
 export const angka = (n: number, d = 1) =>
-  n.toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+  n.toLocaleString(EN ? "en-US" : "id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // ---------- penjadwalan adegan dari durasi narasi ----------
 
@@ -42,7 +49,7 @@ export const KARTU_PENUTUP = 6;
 export type Kata = [string, number, number];
 export type Segmen = { id: string; durasi: number; kata: Kata[] };
 
-export const SEGMEN = narasi as Segmen[];
+export const SEGMEN = (EN ? narasiEn : narasiId) as Segmen[];
 
 export const jadwal = (() => {
   let mulai = 0;

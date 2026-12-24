@@ -1,0 +1,485 @@
+---
+import Base from "../layouts/Base.astro";
+import { coverage, pipelineStats } from "../lib/data";
+import { pakaiBahasa } from "../lib/bahasa";
+
+const { en, t, bulat } = pakaiBahasa(Astro.url);
+
+/* Uraian indikator di coverage_report.csv berbahasa Indonesia; ini padanannya.
+   Uraian baru tanpa padanan menghentikan build, bukan tampil tercampur. */
+const URAIAN_EN: Record<string, string> = {
+  "PDRB ADHK menurut kab/kota (Miliar Rp)": "GRDP at constant prices by regency/city (billion Rp)",
+  "Laju pertumbuhan PDRB ADHK menurut kab/kota (persen)": "Growth in GRDP at constant prices by regency/city (percent)",
+  "Kontribusi PDRB kab/kota terhadap provinsi (persen)": "Regency/city share of provincial GRDP (percent)",
+  "PDRB per kapita ADHK menurut kab/kota (Juta Rp)": "GRDP per capita at constant prices by regency/city (million Rp)",
+  "TPT menurut kab/kota (persen)": "Unemployment rate by regency/city (percent)",
+  "Proyeksi penduduk SP2020 menurut kab/kota (Ribu Jiwa; 2020+)": "Population projection, 2020 census base, by regency/city (thousand people; 2020+)",
+  "Persentase penduduk miskin P0 menurut kab/kota (persen)": "Share of people in poverty (P0) by regency/city (percent)",
+  "Jumlah penduduk miskin menurut kab/kota (Ribu Jiwa)": "Number of people in poverty by regency/city (thousand people)",
+  "Garis kemiskinan menurut kab/kota (Rp/kapita/bulan)": "Poverty line by regency/city (Rp/person/month)",
+  "PDRB ADHK triwulanan menurut kab/kota (Miliar Rp)": "Quarterly GRDP at constant prices by regency/city (billion Rp)",
+  "Laju pertumbuhan y-on-y PDRB triwulanan menurut kab/kota (persen)": "Year-on-year growth in quarterly GRDP by regency/city (percent)",
+  "PDRB ADHK menurut lapangan usaha (Miliar Rp)": "GRDP at constant prices by sector (billion Rp)",
+  "Distribusi PDRB ADHB menurut lapangan usaha (persen)": "Distribution of GRDP at current prices by sector (percent)",
+  "Laju pertumbuhan PDRB ADHK menurut lapangan usaha (persen)": "Growth in GRDP at constant prices by sector (percent)",
+};
+const uraian = (s: string) => {
+  if (!en) return s;
+  if (!URAIAN_EN[s]) throw new Error(`uraian indikator tanpa padanan Inggris: ${s}`);
+  return URAIAN_EN[s];
+};
+const dimensi = (s: string) => (en ? (/usaha/i.test(s) ? "sectors" : "regions") : s);
+
+const cov = coverage();
+const stats = pipelineStats();
+const REPO = "https://github.com/ENDUGI1/nusantara-effect";
+
+const layerA = cov.filter((c) => c.layer === "A");
+const layerB = cov.filter((c) => c.layer === "B");
+
+const pipeline = [
+  {
+    tahap: t("1. Ambil", "1. Extract"),
+    alat: "extract_ikn.py",
+    hasil: "data/raw/",
+    detail: t(`${stats.nTabel} tabel, ${stats.nMentah} respons mentah disimpan apa adanya`, `${stats.nTabel} tables, ${stats.nMentah} raw responses stored exactly as received`),
+  },
+  {
+    tahap: t("2. Ubah", "2. Transform"),
+    alat: "transform_ikn.py",
+    hasil: "data/staging/facts_long.csv",
+    detail: t(
+      `${bulat(stats.nFacts)} baris tidy long, tidak ada nilai yang hilang${stats.nSalinan ? `; ${stats.nSalinan} salinan dobel dari BPS dibuang` : ""}`,
+      `${bulat(stats.nFacts)} tidy long rows, no values lost${stats.nSalinan ? `; ${stats.nSalinan} duplicate copies from BPS dropped` : ""}`,
+    ),
+  },
+  {
+    tahap: t("3. Kurasi", "3. Curate"),
+    alat: "transform_ikn.py",
+    hasil: "data/curated/",
+    detail: t("3 irisan siap pakai: perbandingan, triwulanan, sektor", "3 ready-to-use slices: comparison, quarterly, sectors"),
+  },
+  {
+    tahap: t("4. Analisis", "4. Analyze"),
+    alat: "analyze_ikn.py",
+    hasil: "data/curated/analisis_*.csv",
+    detail: t("difference-in-differences deskriptif", "descriptive difference-in-differences"),
+  },
+  {
+    tahap: t("5. Uji", "5. Test"),
+    alat: "uji_ikn.py",
+    hasil: "data/curated/uji_*.csv",
+    detail: t("tren sebelum IKN, tanggal palsu, kontrol sintetis, wilayah palsu", "trend before the project, fake dates, synthetic control, fake locations"),
+  },
+  {
+    tahap: t("6. Periksa", "6. Check"),
+    alat: "periksa_ikn.py",
+    hasil: t("lolos atau gagal", "pass or fail"),
+    detail: t("data cocok dengan dirinya sendiri, dan narasi video cocok dengan data", "the data agrees with itself, and the video narration agrees with the data"),
+  },
+];
+
+const skrip = [
+  {
+    nama: "extract_ikn.py",
+    apa: t(
+      `Menarik ${stats.nTabel} tabel dari BPS Web API dan menyimpan tiap respons apa adanya. Menangani batas keras 2 tahun per request dan daftar tahun yang paginated.`,
+      `Pulls ${stats.nTabel} tables from the BPS Web API and stores every response as received. Handles the hard limit of 2 years per request and the paginated list of years.`,
+    ),
+  },
+  {
+    nama: "transform_ikn.py",
+    apa: t("Men-decode key datacontent BPS menjadi tabel tidy long. Key yang ambigu tidak ditebak — dibuang ke rejects.csv.", "Decodes the BPS datacontent keys into a tidy long table. Ambiguous keys are not guessed; they go to rejects.csv."),
+  },
+  {
+    nama: "analyze_ikn.py",
+    apa: t("Menghitung selisih pra/pasca tiap wilayah terhadap kelompok kontrol, plus pergeseran pangsa sektor konstruksi.", "Calculates each region’s before/after change against the control group, plus the shift in construction’s share."),
+  },
+  {
+    nama: "uji_ikn.py",
+    apa: t("Mencoba merobohkan temuan utama: kontrol sintetis, tanggal mulai palsu, dan wilayah palsu. Tanpa pustaka statistik; bobotnya dihitung eksak.", "Tries to bring down the main finding: synthetic control, fake start dates, and fake locations. No statistics library; the weights are solved exactly."),
+  },
+  {
+    nama: "periksa_ikn.py",
+    apa: t("Mencocokkan laju terbitan BPS dengan nilai PDRB-nya, jumlah triwulan dengan setahun, dan ucapan video dengan data. Berjalan otomatis di GitHub setiap ada perubahan.", "Checks published BPS growth rates against GRDP values, quarters against full years, and the video narration against the data. Runs automatically on GitHub with every change."),
+  },
+  {
+    nama: "discover_vars.py",
+    apa: t("Mencari dan memverifikasi var_id per domain. Dipakai saat sebuah tabel kembali kosong.", "Finds and verifies the var_id for each domain. Used when a table comes back empty."),
+  },
+];
+
+const unduhan = [
+  { f: "facts_long.csv", d: t(`seluruh data terdecode — ${bulat(stats.nFacts)} baris`, `all decoded data, ${bulat(stats.nFacts)} rows`) },
+  { f: "perbandingan_wilayah.csv", d: t("indikator tahunan, wilayah fokus + agregat provinsi", "annual indicators, focus regions + provincial aggregate") },
+  { f: "komposisi_sektor.csv", d: t("17 lapangan usaha × 4 wilayah", "17 sectors × 4 regions") },
+  { f: "triwulanan.csv", d: t("PDRB triwulanan, 10 kabupaten dan kota", "quarterly GRDP, 10 regencies and cities") },
+  { f: "analisis_did_pertumbuhan.csv", d: t("hasil DiD: pertumbuhan & per kapita", "DiD results: growth & per capita") },
+  { f: "analisis_kesejahteraan.csv", d: t("hasil DiD: kemiskinan & pengangguran", "DiD results: poverty & unemployment") },
+  { f: "analisis_sektor_konstruksi.csv", d: t("pergeseran pangsa konstruksi", "shift in construction’s share") },
+  { f: "uji_sintetis.csv", d: t("Penajam Paser Utara dan kembaran sintetisnya", "Penajam Paser Utara and its synthetic twin") },
+  { f: "uji_plasebo_wilayah.csv", d: t("hasil uji wilayah palsu", "fake location test results") },
+];
+---
+
+<Base
+  title={t("Data & Metode — Efek Nusantara", "Data & Methods — The Nusantara Effect")}
+  deskripsi={t("Dari mana setiap angka di situs ini berasal, bagaimana cara mengambilnya sendiri, dan apa saja yang tidak bisa disimpulkan darinya. Sumber: BPS Web API.", "Where every figure on this site comes from, how to fetch it yourself, and what cannot be concluded from it. Source: BPS Web API.")}
+>
+  <article class="mx-auto max-w-5xl px-5">
+    <header class="border-b py-16" style="border-color:var(--rule)">
+      <p
+        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
+        style="color:var(--c-inti)"
+      >
+        {t("Transparansi", "Transparency")}
+      </p>
+      <h1 class="mt-3 mb-4 text-4xl md:text-5xl">{t("Data & Metode", "Data & Methods")}</h1>
+      <div class="mb-4 flex items-center gap-3">
+        <img
+          src="/gambar/logo-bps-160.webp"
+          alt={t("Logo Badan Pusat Statistik", "BPS-Statistics Indonesia logo")}
+          width="160"
+          height="160"
+          loading="lazy"
+          style="width:38px;height:auto"
+        />
+        <span class="text-sm" style="color:var(--muted)">
+          {t("Sumber seluruh data: Badan Pusat Statistik", "All data: BPS-Statistics Indonesia (Badan Pusat Statistik)")}
+        </span>
+      </div>
+      <p class="m-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Every figure on this site can be traced back to a single BPS API response. This page
+        explains the chain, shows how to reproduce it yourself, and states openly what
+        <em>cannot</em> be concluded from the data. The BPS tables, the code, and the CSV files
+        use Indonesian names.</>) : (<>Setiap angka di situs ini bisa ditelusuri sampai ke satu respons API BPS.
+        Halaman ini menjelaskan rantainya, memberi cara mereproduksi sendiri, dan
+        menyebutkan terbuka apa saja yang <em>tidak</em> bisa disimpulkan dari data ini.</>)}
+      </p>
+    </header>
+
+    <!-- ringkasan angka -->
+    <section class="grid gap-px border-y py-0 sm:grid-cols-4" style="border-color:var(--rule)">
+      {
+        [
+          { n: stats.nTabel, l: t("tabel BPS", "BPS tables") },
+          { n: bulat(stats.nFacts), l: t("baris data", "rows of data") },
+          { n: stats.nWilayah, l: t("kab/kota", "regencies and cities") },
+          { n: stats.rentang, l: t("rentang tahun", "years covered") },
+        ].map((k) => (
+          <div class="py-8">
+            <div
+              class="font-[family-name:var(--font-display)] text-3xl tabular"
+              style="color:var(--ink)"
+            >
+              {k.n}
+            </div>
+            <div class="mt-1 text-sm" style="color:var(--muted)">
+              {k.l}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- rantai pipeline -->
+    <section class="py-16">
+      <h2 class="mt-0 mb-2 text-2xl">{t("Rantai asal data", "Where the data comes from")}</h2>
+      <p class="mt-0 mb-8 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The pipeline runs when the site is built, not when a page is opened. The browser never
+        contacts BPS, and the API token never reaches the frontend.</>) : (<>ETL berjalan saat build, bukan saat halaman dibuka. Browser tidak pernah
+        menghubungi BPS, dan token API tidak pernah masuk ke frontend.</>)}
+      </p>
+
+      <ol class="m-0 list-none space-y-0 p-0">
+        {
+          pipeline.map((p, i) => (
+            <li
+              class="grid gap-1 border-t py-5 md:grid-cols-[auto_1fr_auto] md:items-baseline md:gap-6"
+              style="border-color:var(--rule)"
+            >
+              <span
+                class="font-[family-name:var(--font-mono)] text-xs"
+                style="color:var(--c-inti)"
+              >
+                {p.tahap}
+              </span>
+              <span>
+                <a
+                  href={`${REPO}/blob/main/${p.alat}`}
+                  rel="noopener"
+                  class="font-[family-name:var(--font-mono)] text-sm"
+                  style="color:var(--ink)"
+                >
+                  {p.alat}
+                </a>
+                <span class="mx-2" style="color:var(--rule)">
+                  →
+                </span>
+                <code class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--muted)">
+                  {p.hasil}
+                </code>
+                <span class="mt-1 block text-sm" style="color:var(--muted)">
+                  {p.detail}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- cara reproduksi -->
+    <section class="py-8">
+      <h2 class="mt-0 mb-2 text-2xl">{t("Mereproduksi sendiri", "Reproduce it yourself")}</h2>
+      <p class="mt-0 mb-6 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Sign up at <a href="https://webapi.bps.go.id" rel="noopener" style="color:var(--c-inti)"
+          >webapi.bps.go.id</a
+        > to get a token, then call this endpoint. Replace
+        <code class="font-[family-name:var(--font-mono)]">{"{TOKEN}"}</code> with your own.</>) : (<>Daftarkan diri di <a
+          href="https://webapi.bps.go.id"
+          rel="noopener"
+          style="color:var(--c-inti)">webapi.bps.go.id</a
+        > untuk mendapat token, lalu panggil endpoint ini. Ganti
+        <code class="font-[family-name:var(--font-mono)]">{"{TOKEN}"}</code> dengan token sendiri.</>)}
+      </p>
+
+      <pre
+        class="overflow-x-auto rounded-sm p-4 text-xs leading-relaxed"
+        style="background:var(--paper-raised);border:1px solid var(--rule);color:var(--ink)"><code
+          >https://webapi.bps.go.id/v1/api/list/model/data/lang/ind
+   /domain/<b style="color:var(--c-inti)">6400</b>/var/<b style="color:var(--c-inti)">111</b>/th/<b style="color:var(--c-inti)">124:125</b>/key/{"{TOKEN}"}</code
+        ></pre>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          [
+            {
+              j: t("th itu wajib", "th is required"),
+              d: t("Tanpa parameter th, API menolak permintaan. Isinya th_id (115 = 2015), bukan angka tahun.", "Without the th parameter the API rejects the request. It takes a th_id (115 = 2015), not a calendar year."),
+            },
+            {
+              j: t("Maksimum 2 tahun", "Two years at most"),
+              d: t("Batas keras per request. Karena itu satu tabel butuh sekitar 6 panggilan, bukan satu.", "A hard limit per request, which is why one table takes about 6 calls rather than one."),
+            },
+            {
+              j: t("var_id per domain", "var_id depends on the domain"),
+              d: t("Angka var yang sama berarti tabel berbeda di domain berbeda — dan API tidak memberi error saat salah.", "The same var number means a different table in a different domain, and the API gives no error when you get it wrong."),
+            },
+          ].map((c) => (
+            <div class="border-t pt-4" style="border-color:var(--rule)">
+              <h3 class="m-0 mb-1 text-base">{c.j}</h3>
+              <p class="m-0 text-sm leading-relaxed" style="color:var(--muted)">
+                {c.d}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- katalog indikator -->
+    <section class="py-16">
+      <h2 class="mt-0 mb-2 text-2xl">{t("Setiap indikator yang dipakai", "Every indicator used")}</h2>
+      <p class="mt-0 mb-8 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>Taken straight from the coverage report the pipeline produces, not retyped. The
+        <em>updated</em> column is BPS’s own <code
+          class="font-[family-name:var(--font-mono)] text-sm">last_update</code
+        > stamp.</>) : (<>Diambil langsung dari laporan cakupan yang dihasilkan pipeline — bukan
+        diketik ulang. Kolom <em>pembaruan</em> adalah stempel <code
+          class="font-[family-name:var(--font-mono)] text-sm">last_update</code
+        > dari BPS sendiri.</>)}
+      </p>
+
+      {
+        [
+          { t: t("Lapis A — perbandingan antar-wilayah (domain provinsi 6400)", "Layer A — comparison across regions (provincial domain 6400)"), rows: layerA },
+          { t: t("Lapis B — komposisi sektor (domain tiap kabupaten/kota)", "Layer B — sector breakdown (one domain per regency/city)"), rows: layerB },
+        ].map((grup) => (
+          <div class="mb-10">
+            <h3 class="mb-3 text-base" style="color:var(--muted)">
+              {grup.t}
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-sm">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--rule)">
+                    {t(["var", "indikator", "dimensi", "nilai", "tahun", "pembaruan"], ["var", "indicator", "covers", "values", "years", "updated"]).map((h) => (
+                      <th
+                        scope="col"
+                        class="py-2 pr-4 text-left font-medium whitespace-nowrap"
+                        style="color:var(--muted)"
+                      >
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {grup.rows.map((r) => (
+                    <tr style="border-bottom:1px solid var(--rule)">
+                      <td class="py-2 pr-4 font-[family-name:var(--font-mono)] text-xs whitespace-nowrap">
+                        {r.domain}/{r.varId}
+                      </td>
+                      <td class="py-2 pr-4">{uraian(r.deskripsi)}</td>
+                      <td class="py-2 pr-4 whitespace-nowrap" style="color:var(--muted)">
+                        {r.nVervar} {dimensi(r.labelVervar)}
+                      </td>
+                      <td class="tabular py-2 pr-4 text-right">{r.nValues}</td>
+                      <td class="py-2 pr-4 whitespace-nowrap" style="color:var(--muted)">
+                        {r.yearRange.replace("..", "–")}
+                      </td>
+                      <td class="py-2 font-[family-name:var(--font-mono)] text-xs whitespace-nowrap" style="color:var(--muted)">
+                        {r.lastUpdate?.slice(0, 10)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- metode -->
+    <section class="border-t py-16" style="border-color:var(--rule)">
+      <h2 class="mt-0 mb-2 text-2xl">{t("Metode", "Method")}</h2>
+      <p class="mt-0 mb-8 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>The question is not “how fast did Penajam Paser Utara grow” but “how much of that surge
+        did <em>not</em> happen in the comparison regions”. Hence a descriptive
+        difference-in-differences.</>) : (<>Pertanyaannya bukan "berapa pertumbuhan PPU", tapi "seberapa banyak dari
+        lonjakan itu yang <em>tidak</em> terjadi di wilayah pembanding". Karena itu
+        dipakai difference-in-differences deskriptif.</>)}
+      </p>
+
+      <dl class="grid gap-6 md:grid-cols-2">
+        {
+          [
+            {
+              t: t("Kelompok perlakuan", "Treatment group"),
+              d: t("Penajam Paser Utara sebagai inti — di situ IKN dibangun. Balikpapan, Samarinda, dan Kutai Kartanegara sebagai ring penyangga.", "Penajam Paser Utara is the core, where the capital is being built. Balikpapan, Samarinda, and Kutai Kartanegara form the ring around it."),
+            },
+            {
+              t: t("Kelompok kontrol", "Control group"),
+              d: t("Enam kabupaten/kota Kalimantan Timur non-penyangga: Paser, Kutai Barat, Kutai Timur, Berau, Mahakam Ulu, Bontang.", "Six regencies and cities in East Kalimantan outside that ring: Paser, Kutai Barat, Kutai Timur, Berau, Mahakam Ulu, Bontang."),
+            },
+            {
+              t: t("Jendela waktu", "Time window"),
+              d: t("Pra 2015–2021 versus pasca 2022–2025. UU IKN disahkan Februari 2022 dan groundbreaking dimulai tahun yang sama.", "Before, 2015–2021, against after, 2022–2025. The capital city law was passed in early 2022 and construction began the same year."),
+            },
+            {
+              t: t("Kenapa bukan agregat provinsi", "Why not the provincial aggregate"),
+              d: t("Agregat Kalimantan Timur memuat wilayah penyangga itu sendiri, jadi memakainya sebagai pembanding membuat kontrolnya terkontaminasi.", "The aggregate for East Kalimantan includes the treated regions themselves, so using it as the comparison would contaminate the control."),
+            },
+          ].map((m) => (
+            <div>
+              <dt class="mb-1 font-[family-name:var(--font-display)] text-lg">{m.t}</dt>
+              <dd class="m-0 leading-relaxed" style="color:var(--muted)">
+                {m.d}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- keterbatasan -->
+    <section class="py-8">
+      <h2 class="mt-0 mb-2 text-2xl">{t("Apa yang tidak bisa diklaim", "What cannot be claimed")}</h2>
+      <p class="mt-0 mb-8 max-w-2xl leading-relaxed" style="color:var(--muted)">
+        {en ? (<>These four limitations are stated up front on purpose, not in a footnote.</>) : (<>Empat keterbatasan berikut sengaja ditaruh di depan, bukan di catatan kaki.</>)}
+      </p>
+
+      <ol class="m-0 list-none space-y-0 p-0">
+        {
+          [
+            {
+              j: t("Ini bukan klaim kausal", "This is not a causal claim"),
+              d: t("Temuannya bertahan pada empat uji ketahanan (lihat halaman Uji), tapi sepuluh wilayah terlalu sedikit untuk bukti statistik yang kuat: nilai p terkecil yang mungkin di sini sekitar 0,14. Uji itu mengukur seberapa tidak biasa lonjakannya, bukan membuktikan penyebabnya.", "The finding survives four stress tests (see the Stress test page), but ten regions are too few for strong statistical evidence: the smallest p-value possible here is about 0.14. Those tests measure how unusual the surge is; they do not prove its cause."),
+            },
+            {
+              j: t("Kelompok kontrol bias batu bara", "The control group is tilted toward coal"),
+              d: t("Kutai Timur, Berau, dan Bontang bertumpu pada batu bara. Lonjakan harga 2021–2022 ikut mengangkat kelompok kontrol, sehingga selisih yang dihitung cenderung MEREMEHKAN dampak IKN, bukan melebih-lebihkan.", "Kutai Timur, Berau, and Bontang lean heavily on coal and gas. The 2021–2022 price spike lifted the control group too, so the calculated difference is more likely to understate the effect of the new capital than to exaggerate it."),
+            },
+            {
+              j: t("Penyebut per kapita sirkular", "The per capita divisor is circular"),
+              d: t("Proyeksi penduduk PPU melonjak dari 178 menjadi 523 ribu jiwa (2020→2026) karena sudah memuat asumsi migrasi IKN milik BPS. Memakainya sebagai penyebut membuat sebagian 'dampak IKN' berasal dari asumsi IKN. Jendela per kapita karena itu dipotong di 2024 dan tetap disajikan sebagai indikatif.", "The projected population of Penajam Paser Utara jumps from 178 to 523 thousand (2020→2026) because it already contains BPS’s own assumption about migration to the capital. Dividing by it means part of the ‘effect’ comes from assuming the effect. The per capita window is therefore cut off at 2024 and still presented as indicative only."),
+            },
+            {
+              j: t("Data sektor tanpa pembanding", "Sector data has no comparison"),
+              d: t("Komposisi lapangan usaha hanya tersedia untuk empat wilayah fokus. Bagian itu murni deskriptif — tidak ada kelompok kontrolnya.", "The sector breakdown is available only for the four focus regions. That part is purely descriptive, with no control group."),
+            },
+          ].map((k, i) => (
+            <li class="grid gap-2 border-t py-6 md:grid-cols-[2.5rem_1fr] md:gap-6" style="border-color:var(--rule)">
+              <span class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 class="m-0 mb-1 text-lg">{k.j}</h3>
+                <p class="m-0 leading-relaxed" style="color:var(--muted)">
+                  {k.d}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- unduh + kode -->
+    <section class="grid gap-12 border-t py-16 md:grid-cols-2" style="border-color:var(--rule)">
+      <div>
+        <h2 class="mt-0 mb-2 text-2xl">{t("Unduh datanya", "Download the data")}</h2>
+        <p class="mt-0 mb-6 leading-relaxed" style="color:var(--muted)">
+          {en ? (<>CSV, UTF-8, exactly as the pipeline produced it. Column names are in Indonesian.</>) : (<>Format CSV, UTF-8, apa adanya dari pipeline.</>)}
+        </p>
+        <ul class="m-0 list-none p-0">
+          {
+            unduhan.map((u) => (
+              <li class="border-t py-3" style="border-color:var(--rule)">
+                <a
+                  href={`/unduh/${u.f}`}
+                  download
+                  class="font-[family-name:var(--font-mono)] text-sm"
+                  style="color:var(--c-inti)"
+                >
+                  {u.f}
+                </a>
+                <span class="mt-0.5 block text-sm" style="color:var(--muted)">
+                  {u.d}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="mt-0 mb-2 text-2xl">{t("Kodenya", "The code")}</h2>
+        <p class="mt-0 mb-6 leading-relaxed" style="color:var(--muted)">
+          {en ? (<>Six Python scripts, no framework, run one after another.</>) : (<>Enam skrip Python, tanpa kerangka kerja, bisa dijalankan berurutan.</>)}
+        </p>
+        <ul class="m-0 list-none p-0">
+          {
+            skrip.map((s) => (
+              <li class="border-t py-3" style="border-color:var(--rule)">
+                <a
+                  href={`${REPO}/blob/main/${s.nama}`}
+                  rel="noopener"
+                  class="font-[family-name:var(--font-mono)] text-sm"
+                  style="color:var(--c-inti)"
+                >
+                  {s.nama}
+                </a>
+                <span class="mt-0.5 block text-sm leading-relaxed" style="color:var(--muted)">
+                  {s.apa}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </article>
+</Base>

@@ -1,4 +1,6 @@
 ---
+import { pakaiBahasa } from "../lib/bahasa";
+
 /**
  * Gambar responsif dengan kredit yang WAJIB.
  *
@@ -21,6 +23,7 @@ interface Props {
 }
 const { nama, lebar, alt, kredit, keterangan, rasio, utama = false, kelas = "" } =
   Astro.props;
+const { t } = pakaiBahasa(Astro.url);
 
 const terbesar = Math.max(...lebar);
 const srcset = lebar.map((w) => `/gambar/${nama}-${w}.webp ${w}w`).join(", ");
@@ -44,6 +47,6 @@ const srcset = lebar.map((w) => `/gambar/${nama}-${w}.webp ${w}w`).join(", ");
   />
   <figcaption class="mt-2 text-sm leading-relaxed" style="color:var(--muted)">
     {keterangan && <span>{keterangan} </span>}
-    <span style="opacity:.8">Foto: {kredit}</span>
+    <span style="opacity:.8">{t("Foto", "Photo")}: {kredit}</span>
   </figcaption>
 </figure>
