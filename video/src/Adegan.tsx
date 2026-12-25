@@ -49,8 +49,8 @@ const Terjemahan: React.FC<{ id: string; gelap: boolean }> = ({ id, gelap }) => 
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const terang = gelap ? "#fffaf1" : W.tinta;
-  const samar = gelap ? "rgba(255,250,241,0.38)" : "rgba(23,20,15,0.3)";
+  const terang = gelap ? "#eef4f0" : W.tinta;
+  const samar = gelap ? "rgba(238,244,240,0.42)" : "rgba(14,33,26,0.32)";
 
   return (
     <div
@@ -66,12 +66,13 @@ const Terjemahan: React.FC<{ id: string; gelap: boolean }> = ({ id, gelap }) => 
     >
       <div
         style={{
-          maxWidth: 1500,
+          maxWidth: 1700,
           padding: "14px 28px",
           borderRadius: 6,
-          background: gelap ? "rgba(17,13,9,0.55)" : "rgba(247,243,236,0.86)",
+          background: gelap ? "rgba(12,42,32,0.72)" : "rgba(243,246,244,0.88)",
           fontFamily: F.teks,
-          fontSize: 40,
+          fontSize: 36,
+          letterSpacing: -0.4,
           fontWeight: 500,
           lineHeight: 1.35,
           textAlign: "center",
@@ -128,10 +129,9 @@ export const Label: React.FC<{ children: React.ReactNode; warna?: string; style?
 }) => (
   <div
     style={{
-      fontFamily: F.mono,
-      fontSize: 24,
-      letterSpacing: 4,
-      textTransform: "uppercase",
+      fontFamily: F.teks,
+      fontSize: 28,
+      fontWeight: 600,
       color: warna,
       ...style,
     }}

@@ -18,43 +18,47 @@ const TINGGI = 1080;
 
 // ===================== 1. PEMBUKA =====================
 
+const CITRA: React.CSSProperties = { position: "absolute", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 42%" };
+
 export const Pembuka: React.FC = () => {
   const f = useCurrentFrame();
   const s = segmen("pembuka");
   const zum = interpolate(f, [0, s.panjang], [1.08, 1]);
+  const sapu = interpolate(f, [22, 100], [100, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: (x) => x * x * (3 - 2 * x),
+  });
   const judul = progres(f, 8, 40);
   const tanya = progres(f, saatKata("pembuka", tr("Apa", "What")), saatKata("pembuka", tr("Apa", "What")) + 20);
   return (
     <Adegan id="pembuka" gelap>
+      {/* Lokasi yang sama dari satelit: 2021, lalu tersapu menjadi 2026. */}
       <AbsoluteFill style={{ overflow: "hidden" }}>
-        <Img
-          src={staticFile("foto/ikn.webp")}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "35% 35%",
-            transform: `scale(${zum})`,
-          }}
-        />
+        <AbsoluteFill style={{ transform: `scale(${zum})` }}>
+          <Img src={staticFile("foto/satelit-2026.webp")} style={CITRA} />
+          <Img src={staticFile("foto/satelit-2021.webp")} style={{ ...CITRA, clipPath: `inset(0 ${100 - sapu}% 0 0)` }} />
+          <div style={{ position: "absolute", top: 0, bottom: 0, left: `${sapu}%`, width: 5, background: "#fff", opacity: sapu > 0.5 ? 1 : 0 }} />
+        </AbsoluteFill>
         <AbsoluteFill
           style={{
             background:
-              "linear-gradient(to top, rgba(17,13,9,.94) 0%, rgba(17,13,9,.75) 38%, rgba(17,13,9,.3) 70%, rgba(17,13,9,.1) 100%)",
+              "linear-gradient(to top, rgba(12,42,32,.97) 0%, rgba(12,42,32,.88) 40%, rgba(12,42,32,.25) 72%, rgba(12,42,32,0) 100%)",
           }}
         />
       </AbsoluteFill>
+      <div style={{ position: "absolute", left: 140, top: 70, fontFamily: F.display, fontWeight: 700, fontSize: 76, letterSpacing: -3, color: "#fff", textShadow: "0 2px 24px rgba(6,24,17,.8)" }}>
+        {sapu > 50 ? 2021 : 2026}
+      </div>
       <div style={{ position: "absolute", left: 140, right: 140, bottom: 250 }}>
-        <Label warna="#f0956a" style={{ opacity: judul }}>
-          {tr("Analisis data · Kalimantan Timur", "Data analysis · East Kalimantan")}
-        </Label>
         <div
           style={{
             fontFamily: F.display,
-            fontWeight: 600,
+            fontWeight: 700,
+            letterSpacing: -7,
             fontSize: 150,
             lineHeight: 1,
-            color: "#fffaf1",
+            color: "#eef4f0",
             marginTop: 24,
             opacity: judul,
             transform: `translateY(${(1 - judul) * 30}px)`,
@@ -66,7 +70,7 @@ export const Pembuka: React.FC = () => {
           style={{
             fontFamily: F.teks,
             fontSize: 44,
-            color: "#e8dcc8",
+            color: "#c9d8cf",
             marginTop: 28,
             opacity: tanya,
             transform: `translateY(${(1 - tanya) * 20}px)`,
@@ -82,10 +86,10 @@ export const Pembuka: React.FC = () => {
           top: 30,
           fontFamily: F.teks,
           fontSize: 20,
-          color: "rgba(239,230,214,.7)",
+          color: "rgba(238,244,240,.85)",
         }}
       >
-        {tr("Foto", "Photo")}: Otorita Ibu Kota Nusantara
+        {tr("Memuat data Copernicus Sentinel 2021 dan 2026 yang diolah", "Contains modified Copernicus Sentinel data 2021 and 2026")}
       </div>
     </Adegan>
   );
@@ -428,9 +432,9 @@ export const Momentum: React.FC = () => {
         {/* label di KIRI titik: di kanannya garis naik lagi ke triwulan berikutnya */}
         <g opacity={tAkhir}>
           <circle cx={sx(z.t)} cy={sy(z.nilai)} r={12} fill={W.inti} />
-          <text x={sx(z.t) - 26} y={sy(z.nilai) - 30} textAnchor="end" fontFamily={F.display} fontWeight={600}
+          <text x={sx(z.t) - 26} y={sy(z.nilai) - 46 - 30} textAnchor="end" fontFamily={F.display} fontWeight={600}
             fontSize={56} fill={W.inti}>{angka(z.nilai, 1)}%</text>
-          <text x={sx(z.t) - 26} y={sy(z.nilai) - 92} textAnchor="end" fontFamily={F.teks} fontSize={24}
+          <text x={sx(z.t) - 26} y={sy(z.nilai) - 46 - 92} textAnchor="end" fontFamily={F.teks} fontSize={24}
             fill={W.redup}>{z.label}</text>
         </g>
       </svg>
@@ -530,13 +534,13 @@ export const Kredit: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: W.kertas, justifyContent: "center", alignItems: "center", opacity: muncul }}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontFamily: F.display, fontWeight: 600, fontSize: 110, color: W.tinta }}>{tr("Efek Nusantara", "The Nusantara Effect")}</div>
+        <div style={{ fontFamily: F.display, fontWeight: 700, letterSpacing: -5, fontSize: 110, color: W.tinta }}>{tr("Efek Nusantara", "The Nusantara Effect")}</div>
         {baris(tr("Analisis deskriptif, bukan bukti sebab-akibat. Metode dan keterbatasannya ada di situs.", "Descriptive analysis, not proof of cause. Methods and limits are on the website."), 32, W.tinta)}
         <div style={{ height: 40 }} />
         {baris(tr("Sumber data: Badan Pusat Statistik", "Data: BPS-Statistics Indonesia"))}
-        {baris(tr("Foto: Otorita Ibu Kota Nusantara · Batas wilayah: geoBoundaries (CC BY 3.0 IGO)", "Photo: Nusantara Capital City Authority · Boundaries: geoBoundaries (CC BY 3.0 IGO)"))}
+        {baris(tr("Citra satelit: data Copernicus Sentinel 2021 dan 2026 yang diolah. Batas wilayah: geoBoundaries (CC BY 3.0 IGO)", "Satellite images: modified Copernicus Sentinel data 2021 and 2026. Boundaries: geoBoundaries (CC BY 3.0 IGO)"))}
         {baris(tr("Narasi: suara sintetis", "Narration: synthetic voice"))}
-        <div style={{ fontFamily: F.mono, fontSize: 28, color: W.inti, marginTop: 46 }}>
+        <div style={{ fontFamily: F.teks, fontSize: 28, color: W.inti, marginTop: 46 }}>
           github.com/ENDUGI1/nusantara-effect
         </div>
       </div>

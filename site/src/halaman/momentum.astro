@@ -51,7 +51,7 @@ const naikLagi = terakhirYoy.t > lembahYoy.t && terakhirYoy.nilai - lembahYoy.ni
 const lajuPraIkn = faktaLapisA("95").filter((d) => d.wilayah_id === CORE_ID && d.tahun >= 2017 && d.tahun <= 2019);
 const praMaks = Math.max(...lajuPraIkn.map((d) => d.nilai));
 
-/* Sembilan wilayah lain: tiga penyangga (teal) dan enam pembanding (abu).
+/* Sembilan wilayah lain: tiga penyangga (biru) dan enam pembanding (abu).
    Ujung garisnya berdekatan, jadi dilabeli sebagai satu kelompok dengan jarak
    minimum dari label PPU supaya tidak bertumpuk. */
 const lainnya = yoy.filter((f) => f.wilayah_id !== CORE_ID);
@@ -84,7 +84,7 @@ const svgMomentum = renderPlot({
   height: 430,
   width: 940,
   marginLeft: 46,
-  marginRight: 150,
+  marginRight: 196,
   x: { label: null, ticks: tickTahun, tickFormat: (d: number) => String(d) },
   y: { label: null, grid: true, tickFormat: (d: number) => `${d}%` },
   marks: [
@@ -204,15 +204,9 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25 && f.t < awalPulih).l
   title={t("Momentum — Efek Nusantara", "Momentum — The Nusantara Effect")}
   deskripsi={t(`Pertumbuhan ekonomi Penajam Paser Utara jatuh dari ${angka(jurang[0].nilai, 0)} ke ${angka(lembahYoy.nilai, 1)} persen sepanjang 2025, tanpa ekonominya menyusut.${naikLagi ? ` Pada ${terakhirYoy.label} ekonominya tumbuh lagi ${angka(terakhirYoy.nilai, 1)} persen.` : ""}`, `Economic growth in Penajam Paser Utara fell from ${angka(jurang[0].nilai, 0)} to ${angka(lembahYoy.nilai, 1)} percent over the course of 2025, without the economy shrinking.${naikLagi ? ` In ${terakhirYoy.label} it grew again, by ${angka(terakhirYoy.nilai, 1)} percent.` : ""}`)}
 >
-  <article class="mx-auto max-w-5xl px-5">
-    <header class="pt-20 pb-8">
-      <p
-        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
-        style="color:var(--c-inti)"
-      >
-        {t("Data triwulanan", "Quarterly data")} · {ppuYoy[0].label} – {terakhirYoy.label}
-      </p>
-      <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
+  <article class="mx-auto max-w-6xl px-5">
+    <header class="malam">
+      <h1>
         {en ? (<>Growth in Penajam Paser Utara ground to a halt over 2025</>) : (<>Pertumbuhan Penajam Paser Utara berhenti sepanjang 2025</>)}
       </h1>
       <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
@@ -278,7 +272,7 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25 && f.t < awalPulih).l
         sublabel={t("Persen terhadap triwulan yang sama tahun sebelumnya", "Percent change from the same quarter a year earlier")}
         svg={svgMomentum}
         ringkasan={t(`Pertumbuhan triwulanan PPU memuncak ${angka(puncakYoy.nilai, 1)} persen pada ${puncakYoy.label}, jatuh ke ${angka(lembahYoy.nilai, 1)} persen pada ${lembahYoy.label}${naikLagi ? `, lalu naik lagi ke ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}` : `, dan ${angka(terakhirYoy.nilai, 1)} persen pada ${terakhirYoy.label}`}. Sembilan kabupaten dan kota lain tidak mengikuti pola itu.`, `Quarterly growth in Penajam Paser Utara peaked at ${angka(puncakYoy.nilai, 1)} percent in ${puncakYoy.label}, fell to ${angka(lembahYoy.nilai, 1)} percent in ${lembahYoy.label}${naikLagi ? `, then rose again to ${angka(terakhirYoy.nilai, 1)} percent in ${terakhirYoy.label}` : `, and was ${angka(terakhirYoy.nilai, 1)} percent in ${terakhirYoy.label}`}. The nine other regencies and cities did not follow that pattern.`)}
-        catatan={t("Jingga: Penajam Paser Utara. Teal: tiga wilayah penyangga. Abu: enam kabupaten dan kota pembanding. Naik-turun triwulanan di daerah kecil memang lebih tajam, jadi satu triwulan jangan dibaca sebagai tren.", "Orange: Penajam Paser Utara. Teal: the three neighboring areas. Gray: the six comparison regencies and cities. Quarterly swings are naturally sharper in small regions, so do not read a single quarter as a trend.")}
+        catatan={t("Jingga: Penajam Paser Utara. Biru: tiga wilayah penyangga. Abu: enam kabupaten dan kota pembanding. Naik-turun triwulanan di daerah kecil memang lebih tajam, jadi satu triwulan jangan dibaca sebagai tren.", "Orange: Penajam Paser Utara. Blue: the three neighboring areas. Gray: the six comparison regencies and cities. Quarterly swings are naturally sharper in small regions, so do not read a single quarter as a trend.")}
         kolom={t(["Wilayah", "Periode", "Laju y-on-y (%)"], ["Region", "Period", "Growth, year on year (%)"])}
         baris={yoy.map((d) => [wil(d.wilayah), d.label, d.nilai])}
       />
@@ -345,7 +339,7 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25 && f.t < awalPulih).l
       />
     </section>
 
-    <section class="mt-12 border-t pt-12" style="border-color:var(--rule)">
+    <section>
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
         {en ? (<>Will it last once the project is finished?</>) : (<>Apakah nilai ini bertahan setelah proyeknya selesai</>)}
       </h2>
@@ -388,8 +382,8 @@ const kuartalDatar = ppuLevel.filter((f) => f.t >= 2025.25 && f.t < awalPulih).l
         ada di halaman ini justru supaya itu tidak tersamarkan.</>)}
       </p>
       <p class="mt-8 mb-0">
-        <a href={rute("data")} class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
-          >{t("Lihat data mentah, metode, dan keterbatasannya →", "See the raw data, methods, and limitations →")}</a
+        <a href={rute("data")} class="tautan"
+          >{t("Lihat data mentah, metode, dan keterbatasannya", "See the raw data, methods, and limitations")}</a
         >
       </p>
     </section>

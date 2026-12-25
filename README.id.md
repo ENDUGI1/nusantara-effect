@@ -139,6 +139,10 @@ Keputusan teknis yang menentukan:
   rute tipis. Bahasa dibaca dari alamat (`src/lib/bahasa.ts`), dan semua hitungan
   dipakai bersama, jadi angka kedua versi tidak bisa berbeda. Mengubah satu kalimat
   berarti mengubah pasangannya juga.
+- **Citra satelit yang bisa digeser** di pembuka (`components/Satelit.astro`): kawasan
+  inti IKN pada 2021 dan 2026. Tiap gambar adalah nilai tengah 22–24 citra Sentinel-2,
+  dibuat `citra_ikn.py`. Penggesernya `<input type="range">`, jadi bisa dipakai lewat
+  keyboard. Warna situs diambil dari citra ini juga.
 - **Cerita gulir (scrollytelling)** di halaman utama: enam langkah, dari peta
   Kaltim yang polos sampai batang rupiah konstruksi vs sektor lain. Grafiknya
   tetap dirender sekali saat build; yang berubah antar-langkah hanya warna dan
@@ -150,11 +154,12 @@ Bobot yang dikirim ke pengunjung (gzip):
 
 | halaman | HTML | JS |
 |---|---|---|
-| `/sektor`, `/momentum`, `/uji`, `/data` | 6–11 KB | **0** |
-| `/jelajah` | 12 KB (termasuk seluruh datanya) | 14 KB |
-| `/` | 36 KB | ~1 KB skrip gulir tersisip + 5 KB island uji kontrol, dimuat saat ter-scroll |
+| `/sektor`, `/momentum`, `/uji`, `/data` | 7–11 KB | **0** |
+| `/jelajah` | 13 KB (termasuk seluruh datanya) | 14 KB |
+| `/` | 40 KB | ~1 KB skrip gulir tersisip + 5 KB island uji kontrol, dimuat saat ter-scroll |
 
-Font 95 KB (4 berkas subset latin). JavaScript hanya ada di halaman utama dan
+Font 26 KB (satu berkas variabel, Plus Jakarta Sans subset latin). Citra satelit di
+pembuka 340 KB di layar lebar dan 115 KB di ukuran kecil. JavaScript hanya ada di halaman utama dan
 `/jelajah`, dan semuanya melayani pembaca, bukan hiasan: skrip gulir mengungkap temuan langkah
 demi langkah, dan penukar kelompok kontrol membiarkan pembaca mengeluarkan
 wilayah pembanding mana pun lalu melihat selisihnya dihitung ulang, dan

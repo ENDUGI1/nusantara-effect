@@ -1,0 +1,355 @@
+/*
+  Tata letak dan bagian gelap.
+
+  Gagasannya satu: situs ini dilihat dari atas. Hijau tua, putih kabut, dan
+  merah tanah laterit diambil dari citra satelit Sepaku yang membuka halaman.
+*/
+
+/* ===================== PITA GELAP =====================
+   Bagian di dalam .malam memakai variabel warna yang sama dengan bagian terang,
+   hanya nilainya yang berbeda, jadi isinya tidak perlu tahu latarnya apa. */
+.malam {
+  --paper: #0c2a20;
+  --paper-raised: #12362a;
+  --ink: #eef4f0;
+  --muted: #b4c6bc;
+  --rule: #2a4a3d;
+  --c-inti: #ff8f5c;
+  --tautan: #a9dcc2;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ===================== KEPALA & KAKI ===================== */
+.kepala {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.kepala-isi {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  min-height: 3.75rem;
+}
+.merek {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navigasi {
+  display: flex;
+  margin-left: auto;
+  gap: 0.25rem 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.navigasi a {
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+}
+.navigasi a:hover {
+  color: var(--ink);
+}
+.navigasi a[aria-current] {
+  color: var(--ink);
+  border-color: var(--c-inti);
+}
+.navigasi a[data-ganti-bahasa] {
+  color: var(--ink);
+}
+@media (max-width: 860px) {
+  .kepala-isi {
+    position: relative;
+    flex-wrap: wrap;
+    padding-top: 0.7rem;
+  }
+  /* Tombol bahasa naik sejajar nama situs supaya tidak bersembunyi di ujung
+     menu yang digeser. */
+  .navigasi a[data-ganti-bahasa] {
+    position: absolute;
+    top: 0.35rem;
+    right: 1.25rem;
+  }
+  /* Satu baris yang bisa digeser; tiga baris menu memakan seperlima layar. */
+  .navigasi {
+    width: calc(100% + 2.5rem);
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+.kaki {
+  margin-top: clamp(5rem, 10vw, 9rem);
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.kaki-isi {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+.kaki p {
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .kaki-isi {
+    grid-template-columns: 5fr 7fr;
+  }
+  .kaki-isi > :first-child {
+    grid-row: span 2;
+  }
+}
+
+/* ===================== PEMBUKA BERANDA ===================== */
+.pahlawan {
+  display: flex;
+  flex-direction: column;
+  min-height: min(calc(100svh - 3.75rem), 1000px);
+}
+.pahlawan-isi {
+  display: grid;
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  width: 100%;
+  padding-top: clamp(2rem, 5vw, 3.75rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.pahlawan h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3.95vw, 3.5rem);
+  line-height: 1.08;
+}
+.pahlawan-isi p {
+  margin: 0;
+}
+@media (min-width: 900px) {
+  .pahlawan-isi {
+    grid-template-columns: minmax(0, 8.8fr) minmax(0, 3.2fr);
+    align-items: end;
+  }
+}
+
+@property --g {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 36%;
+}
+.satelit {
+  position: relative;
+  flex: 1;
+  min-height: clamp(21rem, 50svh, 40rem);
+  overflow: hidden;
+  background: #17382b;
+  /* Satu gerak saat halaman dibuka: garisnya menyapu dan kota muncul dari hutan.
+     Hanya "backwards", supaya setelah selesai posisinya milik pembaca. */
+  animation: sapu 2.4s cubic-bezier(0.65, 0, 0.2, 1) 0.35s backwards;
+}
+.satelit[data-disentuh] {
+  animation: none;
+}
+@keyframes sapu {
+  from { --g: 100%; }
+}
+.satelit img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 40%;
+}
+.satelit-lama {
+  clip-path: inset(0 calc(100% - var(--g)) 0 0);
+}
+.satelit-garis {
+  position: absolute;
+  inset: 0 auto 0 var(--g);
+  width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  pointer-events: none;
+}
+.satelit-garis::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto;
+  width: 3px;
+  background: #fff;
+}
+.satelit-gagang {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #0c2a20;
+}
+.satelit-tahun {
+  position: absolute;
+  bottom: 1.1rem;
+  font-size: clamp(1.6rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-shadow: 0 1px 14px rgb(6 24 17 / 0.75);
+}
+.satelit-tahun:first-child { right: 1.1rem; }
+.satelit-tahun:last-child { left: 1.1rem; }
+.satelit input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  /* geser ke atas-bawah tetap menggulir halaman di ponsel */
+  touch-action: pan-y;
+}
+.satelit:has(input:focus-visible) .satelit-gagang {
+  outline: 3px solid #ff8f5c;
+  outline-offset: 3px;
+}
+.satelit-kredit {
+  padding-top: 0.8rem;
+  padding-bottom: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ===================== KEPALA HALAMAN DALAM ===================== */
+article > header {
+  position: relative;
+  z-index: 0;
+  padding-top: clamp(3.25rem, 7vw, 6rem);
+  padding-bottom: clamp(2.75rem, 6vw, 5rem);
+}
+/* Latar selebar layar tanpa mengeluarkan isinya dari kolom artikel. */
+article > header.malam {
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
+article > header h1 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(2.15rem, 4.8vw, 4rem);
+  line-height: 1.06;
+}
+article > header > h1 + * {
+  margin-top: 1.75rem;
+}
+
+/* ===================== BAB ===================== */
+article > section {
+  padding-top: clamp(4rem, 8vw, 7rem);
+}
+article > section:not(.grid) > h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.65rem, 2.9vw, 2.5rem);
+  line-height: 1.13;
+}
+article > section > p.text-lg {
+  font-size: 1.09rem;
+  line-height: 1.72;
+}
+@media (min-width: 900px) {
+  /* Judul di kiri, penjelasan di kanan, grafik membentang di bawahnya. */
+  article > section:not(.grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-content: start;
+  }
+  article > section:not(.grid) > *,
+  article > section:not(.grid) > astro-island > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  article > section:not(.grid) > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+  article > section:not(.grid) > p:not(.text-sm) {
+    grid-column: 2;
+  }
+  article > section:not(.grid) > h3 + p:not(.text-sm) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===================== FOTO SELEBAR LAYAR ===================== */
+.penuh {
+  width: 100vw;
+  margin: clamp(3.5rem, 7vw, 6rem) calc(50% - 50vw) 0 !important;
+}
+.penuh img {
+  max-height: 78svh;
+  object-fit: cover;
+}
+.penuh figcaption {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Angka kunci di bawah foto. */
+.angka-kunci {
+  display: grid;
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
+}
+.angka-kunci dt {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.angka-kunci dd {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.angka-kunci > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+@media (min-width: 700px) {
+  .angka-kunci {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ===================== TAUTAN ===================== */
+.tautan {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-weight: 600;
+}
+
+article > header + dl {
+  margin-top: clamp(2.5rem, 5vw, 4rem) !important;
+  border-top: 0;
+}
+/* Angka besar di luar .angka-kunci. */
+.tabular[class*="font-display"] {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}

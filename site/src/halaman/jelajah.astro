@@ -22,15 +22,9 @@ const pertanyaan = [
   title={t("Jelajah data — Efek Nusantara", "Explore the data — The Nusantara Effect")}
   deskripsi={t(`Pilih sendiri wilayah dan indikatornya: ${data.indikator.length} indikator BPS untuk ${jumlahKab} kabupaten dan kota di Kalimantan Timur, tahunan dan triwulanan.`, `Pick your own regions and indicators: ${data.indikator.length} BPS indicators for ${jumlahKab} regencies and cities in East Kalimantan, Indonesia, annual and quarterly.`)}
 >
-  <article class="mx-auto max-w-5xl px-5">
-    <header class="pt-20 pb-10">
-      <p
-        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
-        style="color:var(--c-inti)"
-      >
-        {t("Jelajah data", "Explore the data")}
-      </p>
-      <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
+  <article class="mx-auto max-w-6xl px-5">
+    <header class="malam">
+      <h1>
         {en ? (<>Find the answer yourself</>) : (<>Cari jawabannya sendiri</>)}
       </h1>
       <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
@@ -44,7 +38,7 @@ const pertanyaan = [
         {
           pertanyaan.map((p) => (
             <li>
-              <a href={p.h} class="pertanyaan inline-block py-1" style="color:var(--c-inti)">
+              <a href={p.h} class="pertanyaan inline-block py-1">
                 {p.t}
               </a>
             </li>

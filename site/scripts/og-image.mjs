@@ -26,10 +26,9 @@ const muat = (p) => {
 };
 // Berkas statis .woff: opentype.js tidak membaca .woff2.
 const HURUF = {
-  judul: muat("@fontsource/fraunces/files/fraunces-latin-600-normal.woff"),
-  angka: muat("@fontsource/fraunces/files/fraunces-latin-500-normal.woff"),
-  teks: muat("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff"),
-  mono: muat("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff"),
+  judul: muat("@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff"),
+  angka: muat("@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff"),
+  teks: muat("@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff"),
 };
 const lebar = (s, h, uk, spasi = 0) => HURUF[h].getAdvanceWidth(s, uk) + spasi * [...s].length;
 function tulis(s, x, y, uk, h, warna, { spasi = 0, rata = "kiri" } = {}) {
@@ -76,7 +75,7 @@ for (const [n, v] of Object.entries({ did, kon, awal25, terakhir })) if (!v) thr
 if (!pangsa.length || !sint.length) throw new Error("Data kartu kosong: pangsa/sintetis");
 
 /* ---------- gambar kecil di sisi kanan ---------- */
-const [ORANYE, KERTAS, REDUP, GARIS] = ["#d9552a", "#f2ece0", "#a89d8d", "#3a332a"];
+const [ORANYE, KERTAS, REDUP, GARIS] = ["#ff8f5c", "#eef4f0", "#b4c6bc", "#2a4a3d"];
 const KOTAK = { x0: 760, x1: 1120, y0: 190, y1: 440 };
 const skala = (n, maks) => ({
   x: (i) => KOTAK.x0 + (i / (n - 1)) * (KOTAK.x1 - KOTAK.x0),
@@ -108,7 +107,8 @@ function kartu(en) {
   const maksSint = Math.max(...sint.map((r) => +r.ppu_miliar));
   return {
     beranda: {
-      label: `Penajam Paser Utara · ${pangsa[0].tahun}–${pangsa.at(-1).tahun}`,
+      label: `Penajam Paser Utara, ${pangsa[0].tahun}–${pangsa.at(-1).tahun}`,
+      foto: true,
       judul: t(["Ekonominya meledak.", "Yang dibangun cuma", "bangunan."], ["The economy boomed.", "All it built was", "buildings."]),
       angka: [
         [`${f(did.pasca_2022_2025)}%`, t("pertumbuhan per tahun, 2022–2025", "growth per year, 2022–2025")],
@@ -163,24 +163,30 @@ function kartu(en) {
 
 function svg(k, en) {
   // Ukuran judul mengikuti baris terpanjang, supaya tidak menabrak tepi/grafik.
-  const ruang = k.gambar ? 640 : 1040;
-  const uk = Math.min(k.gambar ? 86 : 92, ...k.judul.map((b) => ruang / lebar(b, "judul", 1)));
-  const kolom = [80, 480];
+  const ruang = k.gambar || k.foto ? 620 : 1040;
+  const uk = Math.min(k.gambar || k.foto ? 78 : 88, ...k.judul.map((b) => ruang / lebar(b, "judul", 1)));
+  const kolom = k.foto ? [80, 400] : [80, 480];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#17140f"/><rect width="1200" height="8" fill="${ORANYE}"/>
-  ${tulis(k.label.toUpperCase(), 80, 112, 21, "mono", ORANYE, { spasi: 3 })}
+  <rect width="1200" height="630" fill="#0c2a20"/>
+  ${tulis(k.label, 80, 112, 24, "teks", REDUP)}
   ${k.judul.map((b, i) => tulis(b, 80, 178 + uk * 0.75 + i * uk * 1.08, uk, "judul", KERTAS)).join("")}
   ${k.gambar ?? ""}
-  <line x1="80" y1="500" x2="1120" y2="500" stroke="${GARIS}"/>
-  ${k.angka.map(([a, ket], i) => tulis(a, kolom[i], 556, 44, "angka", ORANYE) + tulis(ket, kolom[i], 590, 20, "teks", REDUP)).join("")}
-  ${tulis(en ? "The Nusantara Effect" : "Efek Nusantara", 1120, 556, 24, "judul", KERTAS, { rata: "kanan" })}
-  ${tulis(en ? "Source: BPS" : "Sumber: BPS", 1120, 590, 20, "teks", REDUP, { rata: "kanan" })}
+  <line x1="80" y1="500" x2="${k.foto ? 700 : 1120}" y2="500" stroke="${GARIS}"/>
+  ${k.angka.map(([a, ket], i) => tulis(a, kolom[i], 556, 44, "angka", ORANYE) + tulis(ket, kolom[i], 590, k.foto ? 16.5 : 20, "teks", REDUP)).join("")}
+  ${k.foto ? "" : tulis(en ? "The Nusantara Effect" : "Efek Nusantara", 1120, 556, 24, "judul", KERTAS, { rata: "kanan" }) + tulis(en ? "Source: BPS" : "Sumber: BPS", 1120, 590, 20, "teks", REDUP, { rata: "kanan" })}
 </svg>`;
 }
 
 mkdirSync(OUT, { recursive: true });
+// Kartu beranda memakai citra satelit kawasan inti IKN tahun 2026.
+const citra = await sharp(resolve(ROOT, "assets/satelit-2026.webp"))
+  .extract({ left: 700, top: 180, width: 460, height: 630 })
+  .toBuffer();
 const tugas = [false, true].flatMap((en) =>
   Object.entries(kartu(en)).map(([nama, k]) =>
-    sharp(Buffer.from(svg(k, en))).png({ palette: true }).toFile(resolve(OUT, `${nama}${en ? "-en" : ""}.png`))));
+    sharp(Buffer.from(svg(k, en)))
+      .composite(k.foto ? [{ input: citra, left: 740, top: 0 }] : [])
+      .png({ palette: true })
+      .toFile(resolve(OUT, `${nama}${en ? "-en" : ""}.png`))));
 await Promise.all(tugas);
 console.log(`[og-image] ${tugas.length} kartu dibuat`);

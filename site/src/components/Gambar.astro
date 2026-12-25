@@ -20,8 +20,12 @@ interface Props {
   rasio: number;
   utama?: boolean;
   kelas?: string;
+  /** Alamat halaman sumber; wajib untuk foto berlisensi CC. */
+  sumber?: string;
+  /** Bentangkan selebar layar, keluar dari kolom artikel. */
+  penuh?: boolean;
 }
-const { nama, lebar, alt, kredit, keterangan, rasio, utama = false, kelas = "" } =
+const { nama, lebar, alt, kredit, keterangan, rasio, utama = false, kelas = "", sumber, penuh = false } =
   Astro.props;
 const { t } = pakaiBahasa(Astro.url);
 
@@ -29,14 +33,14 @@ const terbesar = Math.max(...lebar);
 const srcset = lebar.map((w) => `/gambar/${nama}-${w}.webp ${w}w`).join(", ");
 ---
 
-<figure class={`m-0 ${kelas}`}>
+<figure class={`m-0 ${penuh ? "penuh" : ""} ${kelas}`}>
   <img
     src={`/gambar/${nama}-${terbesar}.webp`}
     srcset={srcset}
-    {/* Lebar tampil sebenarnya: kolom max-w-5xl (1024px) dikurangi padding
-        px-5 di dua sisi = 984px. Kalau `sizes` dibiarkan 100vw, browser
-        memilih varian yang lebih besar dari yang dibutuhkan. */}
-    sizes="(max-width: 1024px) calc(100vw - 2.5rem), 984px"
+    {/* Lebar tampil sebenarnya: kolom max-w-6xl (1152px) dikurangi padding
+        px-5 di dua sisi. Kalau `sizes` dibiarkan 100vw, browser memilih
+        varian yang lebih besar dari yang dibutuhkan. */}
+    sizes={penuh ? "100vw" : "(max-width: 1152px) calc(100vw - 2.5rem), 1112px"}
     alt={alt}
     width={terbesar}
     height={Math.round(terbesar / rasio)}
@@ -47,6 +51,6 @@ const srcset = lebar.map((w) => `/gambar/${nama}-${w}.webp ${w}w`).join(", ");
   />
   <figcaption class="mt-2 text-sm leading-relaxed" style="color:var(--muted)">
     {keterangan && <span>{keterangan} </span>}
-    <span>{t("Foto", "Photo")}: {kredit}</span>
+    <span>{t("Foto", "Photo")}: {sumber ? <a href={sumber} rel="noopener">{kredit}</a> : kredit}</span>
   </figcaption>
 </figure>

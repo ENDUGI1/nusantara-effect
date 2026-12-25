@@ -29,6 +29,10 @@ const BERKAS = [
     nama: "ikn-istana-garuda",
     lebar: [800, 1400],
   },
+  { sumber: "satelit-2021.webp", nama: "satelit-2021", lebar: [900, 1760], mutu: 66 },
+  { sumber: "satelit-2026.webp", nama: "satelit-2026", lebar: [900, 1760], mutu: 66 },
+  { sumber: "nelayan-mentawir.jpg", nama: "nelayan-mentawir", lebar: [800, 1920] },
+  { sumber: "mahakam-ulu.jpg", nama: "mahakam-ulu", lebar: [800, 1920] },
   {
     sumber: "Logo_Nusantara.png",
     nama: "logo-nusantara",
@@ -56,7 +60,7 @@ for (const b of BERKAS) {
     const tujuan = resolve(OUT, `${b.nama}-${w}.webp`);
     await sharp(asal)
       .resize({ width: w, withoutEnlargement: true })
-      .webp({ quality: b.transparan ? 90 : 76, alphaQuality: 100 })
+      .webp({ quality: b.mutu ?? (b.transparan ? 90 : 76), alphaQuality: 100 })
       .toFile(tujuan);
     dibuat++;
   }

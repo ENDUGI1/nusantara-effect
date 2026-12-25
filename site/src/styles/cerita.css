@@ -1,5 +1,5 @@
 /*
-  Hero sinematik + cerita gulir (scrollytelling) halaman utama.
+  Cerita gulir (scrollytelling) halaman utama.
 
   Prinsip yang dipegang di seluruh berkas ini:
 
@@ -17,95 +17,6 @@
      mematikan durasi transisi secara global (global.css); di sini tidak ada
      animasi dekoratif yang berjalan terus.
 */
-
-/* ===================== HERO ===================== */
-
-.pahlawan {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  min-height: min(90svh, 880px);
-  overflow: hidden;
-  background: #17120c;
-}
-
-.pahlawan-foto {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* jaga Istana Garuda (kiri atas foto) tetap masuk bingkai di layar tegak */
-  object-position: 32% 36%;
-  animation: pahlawan-masuk 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-/* Gradasi gelap dari bawah: teks putih di atasnya selalu berada di atas
-   lapisan hampir hitam, berapa pun terangnya lampu di foto. */
-.pahlawan-gelap {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(
-      to top,
-      rgba(17, 13, 9, 0.96) 0%,
-      rgba(17, 13, 9, 0.88) 38%,
-      /* titik 55-62% adalah ketinggian label kecil di atas judul; di situlah
-         lampu Istana Negara paling terang, jadi lapisannya harus tetap pekat */
-      rgba(17, 13, 9, 0.66) 58%,
-      rgba(17, 13, 9, 0.2) 80%,
-      rgba(17, 13, 9, 0.05) 100%
-    );
-}
-
-.pahlawan-isi {
-  width: 100%;
-  padding-top: 9rem;
-  padding-bottom: 3.5rem;
-  color: #efe6d6;
-}
-
-.pahlawan-isi > * {
-  animation: naik-pelan 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.pahlawan-isi > :nth-child(2) { animation-delay: 0.12s; }
-.pahlawan-isi > :nth-child(3) { animation-delay: 0.24s; }
-.pahlawan-isi > :nth-child(4) { animation-delay: 0.36s; }
-
-.pahlawan h1 {
-  color: #fffaf1;
-  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
-}
-
-.pahlawan-label {
-  color: #f0956a; /* jingga yang dicerahkan: 4,5:1 di atas latar gelap */
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
-}
-
-.pahlawan-redup {
-  color: #cfc4b2;
-}
-
-.pahlawan-kredit {
-  position: absolute;
-  right: 1rem;
-  bottom: 0.75rem;
-  margin: 0;
-  font-size: 0.72rem;
-  color: rgba(239, 230, 214, 0.72);
-}
-
-@keyframes pahlawan-masuk {
-  from { transform: scale(1.05); }
-  to { transform: scale(1); }
-}
-@keyframes naik-pelan {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
 
 /* ===================== CERITA GULIR ===================== */
 
@@ -128,7 +39,9 @@
 .gulir .judul-lapis {
   margin: 0 0 0.5rem;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -252,8 +165,8 @@
   max-width: 28rem;
   padding: 1rem 1.15rem;
   background: color-mix(in srgb, var(--paper) 95%, transparent);
-  border: 1px solid var(--rule);
-  box-shadow: 0 10px 30px -12px rgba(23, 20, 15, 0.25);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px -12px rgb(14 33 26 / 0.25);
 }
 
 @media (min-width: 768px) {
@@ -300,7 +213,7 @@
 .gulir[data-siap][data-langkah="1"] :is(.w-kontrol, .w-ring, .w-inti),
 /* langkah 2: hanya PPU yang menyala */
 .gulir[data-siap][data-langkah="2"] :is(.w-kontrol, .w-ring) {
-  fill: #c9c0b0;
+  fill: #bfcbc4;
   fill-opacity: 0.6;
 }
 .gulir[data-siap][data-langkah="1"] .w-inti {

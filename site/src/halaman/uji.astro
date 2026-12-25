@@ -238,15 +238,9 @@ const ringkasan = [
   title={t("Uji ketahanan — Efek Nusantara", "Stress test — The Nusantara Effect")}
   deskripsi={t(`Empat uji untuk merobohkan temuan sendiri: tren sebelum IKN, tanggal palsu, kembaran sintetis, dan wilayah palsu. Ekonomi Penajam Paser Utara ${angka(akhir.persen, 0)} persen lebih besar dari kembaran tanpa IKN-nya.`, `Four tests meant to bring down the main finding: trends before the project, fake dates, a synthetic twin, and fake locations. The economy of Penajam Paser Utara is ${angka(akhir.persen, 0)} percent larger than its twin without the new capital.`)}
 >
-  <article class="mx-auto max-w-5xl px-5">
-    <header class="pt-20 pb-8">
-      <p
-        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
-        style="color:var(--c-inti)"
-      >
-        {t("Uji ketahanan", "Stress test")}
-      </p>
-      <h1 class="mt-4 mb-6 max-w-3xl text-4xl leading-[1.1] md:text-5xl">
+  <article class="mx-auto max-w-6xl px-5">
+    <header class="malam">
+      <h1>
         {en ? (<>Four attempts to bring this finding down</>) : (<>Empat upaya merobohkan temuan ini</>)}
       </h1>
       <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
@@ -373,11 +367,11 @@ const ringkasan = [
           style="color:var(--ink)">{angka(kumulatif / 1000, 1)} trillion rupiah</b
         > at 2010 prices. That is the value of economic activity recorded in Penajam Paser
         Utara, not a net gain for its people or for the state. Most of it is
-        <a href={rute("sektor")} style="color:var(--c-inti)">construction work</a>.</>) : (<>Kalau selisih tiap tahun sejak {awalPasca} dijumlahkan, hasilnya sekitar <b
+        <a href={rute("sektor")}>construction work</a>.</>) : (<>Kalau selisih tiap tahun sejak {awalPasca} dijumlahkan, hasilnya sekitar <b
           style="color:var(--ink)">{angka(kumulatif / 1000, 1)} triliun rupiah</b
         > pada harga 2010. Itu nilai kegiatan ekonomi yang tercatat di Penajam Paser Utara,
         bukan keuntungan bersih bagi warganya maupun bagi negara. Sebagian besar adalah
-        <a href={rute("sektor")} style="color:var(--c-inti)">pekerjaan konstruksi</a>.</>)}
+        <a href={rute("sektor")}>pekerjaan konstruksi</a>.</>)}
       </p>
     </section>
 
@@ -400,7 +394,7 @@ const ringkasan = [
         svgMobile={svgPlaseboMobile}
         minLebar="0px"
         ringkasan={t(`Pada ${akhir.tahun} Penajam Paser Utara ${angka(ppu.persen, 0)} persen di atas kembarannya; sembilan wilayah lain paling jauh ${angka(Math.abs(runnerUp.persen), 0)} persen.`, `In ${akhir.tahun} Penajam Paser Utara was ${angka(ppu.persen, 0)} percent above its twin; the nine other regions were at most ${angka(Math.abs(runnerUp.persen), 0)} percent away from theirs.`)}
-        catatan={t("Jingga: Penajam Paser Utara. Teal: tiga wilayah penyangga. Abu: enam wilayah pembanding.", "Orange: Penajam Paser Utara. Teal: the three neighboring areas. Gray: the six comparison regions.")}
+        catatan={t("Jingga: Penajam Paser Utara. Biru: tiga wilayah penyangga. Abu: enam wilayah pembanding.", "Orange: Penajam Paser Utara. Blue: the three neighboring areas. Gray: the six comparison regions.")}
         kolom={t(["Wilayah", `Selisih ${akhir.tahun} (%)`], ["Region", `Gap in ${akhir.tahun} (%)`])}
         baris={plasebo.map((d) => [d.wilayah, angka(d.persen, 1)])}
       />
@@ -480,7 +474,7 @@ const ringkasan = [
       </p>
     </section>
 
-    <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
+    <section>
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>What still cannot be proved</>) : (<>Yang tetap tidak bisa dibuktikan</>)}</h2>
       <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         {en ? (<><b style="color:var(--ink)">There are too few regions.</b> With {inti7.length} regions, the
@@ -510,14 +504,13 @@ const ringkasan = [
         IKN, bukan dari hitungan di halaman ini.</>)}
       </p>
       <p class="mt-8 mb-0 flex flex-wrap gap-x-8 gap-y-3">
-        <a href={rute("jelajah")} class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
-          >{t("Periksa sendiri datanya →", "Check the data yourself →")}</a
+        <a href={rute("jelajah")} class="tautan"
+          >{t("Periksa sendiri datanya", "Check the data yourself")}</a
         >
         <a
           href="https://github.com/ENDUGI1/nusantara-effect/blob/main/uji_ikn.py"
           rel="noopener"
-          class="font-[family-name:var(--font-mono)] text-sm"
-          style="color:var(--c-inti)">{t("Kode ujinya", "The code for these tests")}: uji_ikn.py →</a
+          class="tautan">{t("Kode ujinya", "The code for these tests")}: uji_ikn.py</a
         >
       </p>
     </section>

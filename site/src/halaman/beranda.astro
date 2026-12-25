@@ -2,6 +2,8 @@
 import * as Plot from "@observablehq/plot";
 import Base from "../layouts/Base.astro";
 import Figure from "../components/Figure.astro";
+import Satelit from "../components/Satelit.astro";
+import Gambar from "../components/Gambar.astro";
 import UjiKontrol from "../components/UjiKontrol";
 import { renderPlot } from "../lib/plot";
 import {
@@ -361,7 +363,7 @@ const svgDid = renderPlot({
   marginLeft: 150,
   marginRight: 56,
   x: {
-    label: t("perubahan rata-rata laju pertumbuhan, pra → pasca (poin persen)", "change in average growth rate, before → after (percentage points)"),
+    label: null,
     grid: true,
     tickFormat: (d: number) => `${d > 0 ? "+" : ""}${d}`,
   },
@@ -472,43 +474,32 @@ const konstruksiLain = konstruksiPembanding();
   deskripsi={t("Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen setahun. Analisis data BPS: seberapa besar lonjakannya, dari sektor apa datangnya, dan apa yang terjadi setelah lonjakannya berhenti.", "Since Indonesia began building its new capital, the economy of Penajam Paser Utara has grown an average of 20 percent a year. An analysis of official BPS data: how big the surge was, which sector it came from, and what happened when it stopped.")}
 >
   <!-- HERO SINEMATIK -->
-  <section class="pahlawan">
-    <img
-      class="pahlawan-foto"
-      src="/gambar/ikn-sumbu-kebangsaan-2000.webp"
-      srcset="/gambar/ikn-sumbu-kebangsaan-800.webp 800w, /gambar/ikn-sumbu-kebangsaan-1400.webp 1400w, /gambar/ikn-sumbu-kebangsaan-2000.webp 2000w"
-      sizes="100vw"
-      width="2000"
-      height="1333"
-      alt={t("Kawasan Sumbu Kebangsaan IKN pada sore hari, dengan Istana Garuda dan Istana Negara di kejauhan serta bangunan perkantoran bertingkat di sisi kanan.", "The National Axis of Indonesia’s new capital in the late afternoon, with the Garuda Palace and the State Palace in the distance and tiered office buildings on the right.")}
-      loading="eager"
-      decoding="sync"
-      fetchpriority="high"
-    />
-    <div class="pahlawan-gelap" aria-hidden="true"></div>
-    <div class="pahlawan-isi mx-auto max-w-5xl px-5">
-      <p
-        class="pahlawan-label m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
-      >
-        {t("Analisis data · Kalimantan Timur · 2015–2026", "Data analysis · East Kalimantan, Indonesia · 2015–2026")}
-      </p>
-      <h1 class="mt-4 mb-5 max-w-3xl text-4xl leading-[1.06] md:text-6xl">
+  <section class="pahlawan malam">
+    <div class="pahlawan-isi mx-auto max-w-6xl px-5">
+      <h1>
         {en ? (<>Since Indonesia began building its new capital, the economy around the site has grown 20 percent a year</>) : (<>Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen
         setahun</>)}
       </h1>
-      <p class="pahlawan-redup m-0 max-w-2xl text-lg leading-relaxed md:text-xl">
+      <p class="text-lg leading-relaxed md:text-xl">
         {en ? (<>Almost all of it came from one sector. And the surge has already stopped.</>) : (<>Hampir seluruhnya dari satu sektor. Dan lonjakan itu sudah berhenti.</>)}
       </p>
-      <p class="pahlawan-redup mt-5 mb-0 text-sm">
-        {t("Data BPS diperbarui terakhir", "BPS data last updated")} {dataTerbaru ? tanggalPanjang(dataTerbaru) : "—"}
+    </div>
+    <Satelit />
+    <div class="w-full">
+      <p class="satelit-kredit mx-auto my-0 max-w-6xl px-5">
+        {en ? (<>The core of the new capital, about 14 km across, before and after building began. Land
+        at left was already cleared in 2021. Each image is the median of cloud-free Sentinel-2
+        scenes from March to November. Contains modified Copernicus Sentinel data 2021 and 2026.</>) : (<>Kawasan inti IKN, sekitar 14 km dari barat ke timur, sebelum dan sesudah dibangun. Lahan
+        terbuka di sisi kiri sudah ada pada 2021. Tiap gambar adalah nilai tengah citra Sentinel-2
+        bebas awan dari Maret sampai November. Memuat data Copernicus Sentinel 2021 dan 2026
+        yang diolah.</>)}
       </p>
     </div>
-    <p class="pahlawan-kredit">{t("Foto: Otorita Ibu Kota Nusantara", "Photo: Nusantara Capital City Authority")}</p>
   </section>
 
   <!-- PEMBUKA -->
-  <section class="mx-auto max-w-5xl px-5 pt-14 pb-4">
-    <p class="m-0 mb-5 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+  <section class="mx-auto grid max-w-6xl gap-x-20 gap-y-6 px-5 pt-20 pb-4 md:grid-cols-2">
+    <p class="m-0 text-xl leading-relaxed" style="color:var(--ink)">
       {en ? (<>In 2022 Indonesia began building a new national capital, Nusantara, to take over
       from Jakarta. The site is in Sepaku, a district of Penajam Paser Utara regency in
       East Kalimantan, on the island of Borneo. Since then the regency’s <b
@@ -522,7 +513,8 @@ const konstruksiLain = konstruksiPembanding();
       Tujuh tahun sebelumnya, angkanya {angka(ppuLaju.pra, 2)} persen — praktis diam
       di tempat.</>)}
     </p>
-    <p class="m-0 max-w-2xl text-xl leading-relaxed" style="color:var(--muted)">
+    <div>
+      <p class="m-0 text-lg leading-relaxed" style="color:var(--muted)">
       {en ? (<>This piece examines three things behind that number: <b style="color:var(--ink)"
         >how big the surge was</b
       > next to parts of East Kalimantan that got no share of the project,
@@ -535,11 +527,13 @@ const konstruksiLain = konstruksiPembanding();
       <b style="color:var(--ink)">apakah masih berlangsung</b>. Seluruh angkanya
       berasal dari Badan Pusat Statistik.</>)}
     </p>
-    <p class="mt-6 mb-0">
-      <a href="#video" class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
-        >{t(`Lebih suka menonton? Versi video, ${video.menit} menit ${video.detik} detik ↓`, `Rather watch? Video version, ${video.menit} min ${video.detik} sec ↓`)}</a
-      >
-    </p>
+      <p class="mt-6 mb-0 text-sm" style="color:var(--muted)">
+        {t("Data BPS diperbarui terakhir", "BPS data last updated")} {dataTerbaru ? tanggalPanjang(dataTerbaru) : "—"}.
+        <a href="#video" class="tautan"
+          >{t(`Tonton versi videonya, ${video.menit} menit ${video.detik} detik`, `Watch the video version, ${video.menit} min ${video.detik} sec`)}</a
+        >
+      </p>
+    </div>
   </section>
 
   <!-- CERITA GULIR -->
@@ -721,44 +715,50 @@ const konstruksiLain = konstruksiPembanding();
     </div>
   </section>
 
-  <!-- ANGKA KUNCI (rangkuman setelah cerita) -->
-  <section class="mx-auto max-w-5xl px-5 pt-8">
-    <div
-      class="grid gap-px border-y sm:grid-cols-3"
-      style="border-color:var(--rule)"
-    >
-      {
-        [
-          {
-            n: `${angka(ppuLaju.pra, 2)}% → ${angka(ppuLaju.pasca, 1)}%`,
-            l: t("pertumbuhan ekonomi PPU per tahun, sebelum dan sesudah 2022", "economic growth per year in Penajam Paser Utara, before and since 2022"),
-          },
-          {
-            n: `${angka(ppuKonstruksi.pra, 0)}% → ${angka(ppuKonstruksi.pasca, 0)}%`,
-            l: t("porsi sektor konstruksi dalam ekonomi PPU", "construction’s share of the Penajam Paser Utara economy"),
-          },
-          {
-            n: `${angka(ppuTpt.pra, 1)}% → ${angka(ppuTpt.pasca, 1)}%`,
-            l: t("pengangguran terbuka di PPU", "unemployment rate in Penajam Paser Utara"),
-          },
-        ].map((k) => (
-          <div class="py-8">
-            <div
-              class="tabular font-[family-name:var(--font-display)] text-2xl md:text-3xl"
-              style="color:var(--ink)"
-            >
-              {k.n}
+  <!-- FOTO + ANGKA KUNCI (rangkuman setelah cerita) -->
+  <section class="malam mt-24">
+    <img
+      src="/gambar/ikn-sumbu-kebangsaan-2000.webp"
+      srcset="/gambar/ikn-sumbu-kebangsaan-800.webp 800w, /gambar/ikn-sumbu-kebangsaan-1400.webp 1400w, /gambar/ikn-sumbu-kebangsaan-2000.webp 2000w"
+      sizes="100vw"
+      width="2000"
+      height="1333"
+      alt={t("Kawasan Sumbu Kebangsaan IKN pada sore hari, dengan Istana Garuda dan Istana Negara di kejauhan serta bangunan perkantoran bertingkat di sisi kanan.", "The National Axis of Indonesia’s new capital in the late afternoon, with the Garuda Palace and the State Palace in the distance and tiered office buildings on the right.")}
+      loading="lazy"
+      decoding="async"
+      style="display:block;width:100%;height:auto;max-height:82svh;object-fit:cover;object-position:32% 30%"
+    />
+    <div class="mx-auto max-w-6xl px-5 pt-4 pb-20">
+      <p class="mt-0 mb-14 text-sm" style="color:var(--muted)">
+        {t("Sumbu Kebangsaan IKN. Foto: Otorita Ibu Kota Nusantara", "The National Axis of the new capital. Photo: Nusantara Capital City Authority")}
+      </p>
+      <dl class="angka-kunci">
+        {
+          [
+            {
+              n: `${angka(ppuLaju.pra, 2)}% → ${angka(ppuLaju.pasca, 1)}%`,
+              l: t("pertumbuhan ekonomi PPU per tahun, sebelum dan sesudah 2022", "economic growth per year in Penajam Paser Utara, before and since 2022"),
+            },
+            {
+              n: `${angka(ppuKonstruksi.pra, 0)}% → ${angka(ppuKonstruksi.pasca, 0)}%`,
+              l: t("porsi sektor konstruksi dalam ekonomi PPU", "construction’s share of the Penajam Paser Utara economy"),
+            },
+            {
+              n: `${angka(ppuTpt.pra, 1)}% → ${angka(ppuTpt.pasca, 1)}%`,
+              l: t("pengangguran terbuka di PPU", "unemployment rate in Penajam Paser Utara"),
+            },
+          ].map((k) => (
+            <div>
+              <dt>{k.l}</dt>
+              <dd class="tabular">{k.n}</dd>
             </div>
-            <div class="mt-1 text-sm leading-snug" style="color:var(--muted)">
-              {k.l}
-            </div>
-          </div>
-        ))
-      }
+          ))
+        }
+      </dl>
     </div>
   </section>
 
-  <article class="mx-auto max-w-5xl px-5">
+  <article class="mx-auto max-w-6xl px-5">
     <!-- SMALL MULTIPLES -->
     <section class="pt-8">
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">
@@ -785,7 +785,7 @@ const konstruksiLain = konstruksiPembanding();
         svgMobile={svgPanelMobile}
         minLebar="540px"
         ringkasan={t("Panel kecil laju pertumbuhan 10 kabupaten/kota Kalimantan Timur ditambah agregat provinsi. Penajam Paser Utara mencapai sekitar 30 persen pada 2023 dan 2024, sementara wilayah lain berada di sekitar atau di bawah 10 persen.", "Small panels showing the growth rate of ten regencies and cities in East Kalimantan plus the provincial aggregate. Penajam Paser Utara reached around 30 percent in 2023 and 2024, while other regions stayed around or below 10 percent.")}
-        catatan={t("Jingga: Penajam Paser Utara. Teal: wilayah penyangga (Balikpapan, Samarinda, Kutai Kartanegara). Abu: kabupaten/kota pembanding.", "Orange: Penajam Paser Utara. Teal: neighboring areas (Balikpapan, Samarinda, Kutai Kartanegara). Gray: comparison regencies and cities.")}
+        catatan={t("Jingga: Penajam Paser Utara. Biru: wilayah penyangga (Balikpapan, Samarinda, Kutai Kartanegara). Abu: kabupaten/kota pembanding.", "Orange: Penajam Paser Utara. Blue: neighboring areas (Balikpapan, Samarinda, Kutai Kartanegara). Gray: comparison regencies and cities.")}
         kolom={t(["Wilayah", "Tahun", "Laju (%)"], ["Region", "Year", "Growth (%)"])}
         baris={laju.map((d) => [wil(d.wilayah), d.tahun, d.nilai])}
       />
@@ -836,25 +836,37 @@ const konstruksiLain = konstruksiPembanding();
         {en ? (<>Construction draws the same picture. From 2021 to {ppuKonstruksi.tahunAkhir}, its real
         output rose {angka(konstruksiLain.tumbuhGabungan, 0)} percent in the six comparison regions
         combined, and <b style="color:var(--ink)">{angka(ppuKonstruksi.tumbuhRiil, 0)} percent</b> in
-        Penajam Paser Utara. <a href={rute("sektor")} style="color:var(--c-inti)">Compare all ten regions →</a></>) : (<>Konstruksinya menunjukkan gambaran yang sama. Dari 2021 ke {ppuKonstruksi.tahunAkhir}, nilai
+        Penajam Paser Utara. <a href={rute("sektor")}>Compare all ten regions</a></>) : (<>Konstruksinya menunjukkan gambaran yang sama. Dari 2021 ke {ppuKonstruksi.tahunAkhir}, nilai
         riilnya naik {angka(konstruksiLain.tumbuhGabungan, 0)} persen di enam daerah pembanding
         digabung, dan <b style="color:var(--ink)">{angka(ppuKonstruksi.tumbuhRiil, 0)} persen</b> di
-        Penajam Paser Utara. <a href={rute("sektor")} style="color:var(--c-inti)">Bandingkan sepuluh daerahnya →</a></>)}
+        Penajam Paser Utara. <a href={rute("sektor")}>Bandingkan sepuluh daerahnya</a></>)}
       </p>
       <p class="mt-0 mb-0 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         {en ? (<>A stricter approach is to build a “twin” of Penajam Paser Utara out of a mix of
         other regions that moved the same way before 2022. In {sintAkhir.tahun}, the real
         economy was <b style="color:var(--ink)">{angka(sintAkhir.persen, 0)} percent
-        larger</b> than its twin. <a href={rute("uji")} style="color:var(--c-inti)"
-          >See all four tests →</a
+        larger</b> than its twin. <a href={rute("uji")}
+          >See all four tests</a
         ></>) : (<>Cara yang lebih ketat adalah membuat “kembaran” Penajam Paser Utara dari campuran
         daerah lain yang bergerak sama sebelum 2022. Pada {sintAkhir.tahun}, ekonomi yang
         sebenarnya <b style="color:var(--ink)">{angka(sintAkhir.persen, 0)} persen lebih
-        besar</b> daripada kembarannya. <a href={rute("uji")} style="color:var(--c-inti)"
-          >Lihat keempat ujinya →</a
+        besar</b> daripada kembarannya. <a href={rute("uji")}
+          >Lihat keempat ujinya</a
         ></>)}
       </p>
     </section>
+
+    <!-- FOTO -->
+      <Gambar
+        penuh
+        nama="nelayan-mentawir"
+        lebar={[800, 1920]}
+        rasio={1920 / 1280}
+        alt={t("Seorang nelayan mendayung perahu biru di antara hutan bakau.", "A fisherman rowing a blue boat through mangrove forest.")}
+        keterangan={t("Nelayan di Mentawir, Kecamatan Sepaku, pada 2018, sebelum lokasi IKN diumumkan.", "A fisherman in Mentawir, Sepaku district, in 2018, before the site of the new capital was announced.")}
+        kredit="Ezagren / Wikimedia Commons, CC BY-SA 4.0"
+        sumber="https://commons.wikimedia.org/wiki/File:Fisherman_in_Mangrove_Areas.jpg"
+      />
 
     <!-- KESEJAHTERAAN -->
     <section class="pt-8 pb-4">
@@ -908,7 +920,7 @@ const konstruksiLain = konstruksiPembanding();
     </section>
 
     <!-- MOMENTUM: babak ketiga -->
-    <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
+    <section>
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>That surge has already stopped</>) : (<>Lonjakan itu sudah berhenti</>)}</h2>
       <p class="mt-0 mb-6 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         {en ? (<>Every figure above is a four-year average, and averages hide when things happen.
@@ -940,36 +952,29 @@ const konstruksiLain = konstruksiPembanding();
           </>
         ) : null}</>)}
       </p>
-      <div class="grid gap-px border-y sm:grid-cols-3" style="border-color:var(--rule)">
+      <dl class="angka-kunci mt-6">
         {
           [
             { n: `${angka(puncakTri, 1)}%`, l: t(`puncak pertumbuhan triwulanan (${labelTri(puncakTriF)})`, `peak quarterly growth (${labelTri(puncakTriF)})`) },
             { n: `${angka(lembahTri.nilai, 1)}%`, l: t(`titik terendah sesudahnya (${labelTri(lembahTri)})`, `lowest point since (${labelTri(lembahTri)})`) },
             { n: `${angka(terakhirTri.nilai, 1)}%`, l: t(`triwulan terbaru (${labelTri(terakhirTri)})`, `latest quarter (${labelTri(terakhirTri)})`) },
           ].map((k) => (
-            <div class="py-8">
-              <div
-                class="tabular font-[family-name:var(--font-display)] text-2xl md:text-3xl"
-                style="color:var(--ink)"
-              >
-                {k.n}
-              </div>
-              <div class="mt-1 text-sm leading-snug" style="color:var(--muted)">
-                {k.l}
-              </div>
+            <div>
+              <dt>{k.l}</dt>
+              <dd class="tabular">{k.n}</dd>
             </div>
           ))
         }
-      </div>
+      </dl>
       <p class="mt-6 mb-0">
-        <a href={rute("momentum")} class="font-[family-name:var(--font-mono)] text-sm" style="color:var(--c-inti)"
-          >{t("Lihat kapan persisnya momentum berubah →", "See exactly when the momentum turned →")}</a
+        <a href={rute("momentum")} class="tautan"
+          >{t("Lihat kapan persisnya momentum berubah", "See exactly when the momentum turned")}</a
         >
       </p>
     </section>
 
     <!-- VIDEO NARATIF -->
-    <section id="video" class="mt-16 border-t pt-12" style="border-color:var(--rule);scroll-margin-top:5rem">
+    <section id="video" class="" style="scroll-margin-top:5rem">
       <h2 class="mt-0 mb-2 max-w-2xl text-3xl">{t("Versi video", "Video version")}</h2>
       <p class="mt-0 mb-6 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         {en ? (<>The same findings in {video.menit} minute {video.detik} seconds, narrated and
@@ -984,19 +989,19 @@ const konstruksiLain = konstruksiPembanding();
         poster={`/video/sampul${en ? "-en" : ""}.webp`}
         width="1920"
         height="1080"
-        style="display:block;width:100%;height:auto;background:#17120c"
+        style="display:block;width:100%;height:auto;background:#0c2a20"
       >
         <source src={berkasVideo} type="video/mp4" />
         {en ? (<>This browser can’t play the video. <a href={berkasVideo}>Download it</a>.</>) : (<>Peramban ini tidak dapat memutar video.
         <a href={berkasVideo}>Unduh videonya</a>.</>)}
       </video>
       <p class="mt-2 mb-0 text-sm" style="color:var(--muted)">
-        {en ? (<>Captions are built into the video. The narration uses a synthetic voice. Opening
-        photo: Nusantara Capital City Authority.</>) : (<>Teks terjemahan sudah tertanam di video. Narasi memakai suara sintetis. Foto
-        pembuka: Otorita Ibu Kota Nusantara.</>)}
+        {en ? (<>Captions are built into the video. The narration uses a synthetic voice. The
+        opening images contain modified Copernicus Sentinel data.</>) : (<>Teks terjemahan sudah tertanam di video. Narasi memakai suara sintetis. Citra
+        pembuka memuat data Copernicus Sentinel yang diolah.</>)}
       </p>
       <details class="mt-5">
-        <summary class="cursor-pointer text-sm" style="color:var(--c-inti)">{t("Baca transkrip", "Read the transcript")}</summary>
+        <summary class="cursor-pointer text-sm" style="color:var(--tautan)">{t("Baca transkrip", "Read the transcript")}</summary>
         <div class="mt-3 max-w-2xl space-y-3 leading-relaxed" style="color:var(--ink)">
           {video.paragraf.map((paragraf) => <p class="m-0">{paragraf}</p>)}
         </div>
@@ -1004,16 +1009,16 @@ const konstruksiLain = konstruksiPembanding();
     </section>
 
     <!-- PENUTUP -->
-    <section class="mt-16 border-t pt-12" style="border-color:var(--rule)">
+    <section>
       <h2 class="mt-0 mb-4 max-w-2xl text-3xl">{en ? (<>What this does not show</>) : (<>Yang tidak bisa disimpulkan dari sini</>)}</h2>
       <p class="mt-0 mb-4 max-w-2xl text-lg leading-relaxed" style="color:var(--muted)">
         {en ? (<>This piece does not prove that the new capital caused the growth. The finding was
         tested in four ways, from trends before the project to a comparison with a <a
-          href={rute("uji")} style="color:var(--c-inti)">synthetic twin</a>, and it held up.
+          href={rute("uji")}>synthetic twin</a>, and it held up.
         But ten regencies and cities are too few for strong statistical evidence, and those
         tests only show how unusual the surge is, not what caused it.</>) : (<>Tulisan ini tidak membuktikan IKN menyebabkan pertumbuhan tersebut. Temuannya
         sudah diuji dengan empat cara, dari tren sebelum IKN sampai membandingkannya
-        dengan <a href={rute("uji")} style="color:var(--c-inti)">kembaran sintetis</a>, dan
+        dengan <a href={rute("uji")}>kembaran sintetis</a>, dan
         bertahan. Tapi sepuluh kabupaten dan kota terlalu sedikit untuk bukti statistik
         yang kuat, dan uji itu hanya menunjukkan seberapa tidak biasa lonjakannya, bukan
         penyebabnya.</>)}
@@ -1032,15 +1037,13 @@ const konstruksiLain = konstruksiPembanding();
       <p class="mt-8 mb-0">
         <a
           href={rute("data")}
-          class="font-[family-name:var(--font-mono)] text-sm"
-          style="color:var(--c-inti)">{t("Lihat data mentah, metode, dan keterbatasannya →", "See the raw data, methods, and limitations →")}</a
+          class="tautan">{t("Lihat data mentah, metode, dan keterbatasannya", "See the raw data, methods, and limitations")}</a
         >
       </p>
       <p class="mt-3 mb-0">
         <a
           href={rute("jelajah")}
-          class="font-[family-name:var(--font-mono)] text-sm"
-          style="color:var(--c-inti)">{t("Pilih sendiri wilayah dan indikatornya →", "Pick your own regions and indicators →")}</a
+          class="tautan">{t("Pilih sendiri wilayah dan indikatornya", "Pick your own regions and indicators")}</a
         >
       </p>
     </section>

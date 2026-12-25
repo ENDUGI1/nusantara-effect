@@ -1,69 +1,55 @@
 @import "tailwindcss";
-
-@import "@fontsource/ibm-plex-sans/latin-400.css";
-@import "@fontsource/ibm-plex-sans/latin-500.css";
-@import "@fontsource/ibm-plex-sans/latin-600.css";
-@import "@fontsource/ibm-plex-mono/latin-400.css";
-@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "./tata.css";
 
 /* Hanya subset latin: situs ini tidak memakai huruf Kiril/Vietnam, dan deklarasi
    semua subset menambah belasan KB pada CSS yang menahan tampilnya halaman. */
 @font-face {
-  font-family: "Fraunces Variable";
+  font-family: "Plus Jakarta Sans Variable";
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2")
+  font-weight: 200 800;
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2")
     format("woff2-variations");
 }
 
 /*
   Sistem desain.
 
-  Tipografi: Fraunces (display serif berkarakter) + IBM Plex Sans (body) +
-  IBM Plex Mono (angka & kode). Sengaja BUKAN Inter/Roboto/system-ui -- pasangan
-  font generik adalah penanda paling cepat bahwa sebuah halaman dibuat mesin.
+  Tipografi: satu keluarga, Plus Jakarta Sans, karya studio Tokotype yang semula
+  dirancang untuk kota Jakarta. Pas untuk cerita tentang ibu kota yang pindah.
+  Hierarki datang dari ukuran dan tebal huruf, bukan dari huruf kedua.
 
-  Warna: satu aksen dikunci HANYA untuk PPU (wilayah perlakuan). Kontrol abu
-  hangat, ring teal redup. Begitu pembaca menangkap "jingga = PPU", semua chart
-  berikutnya terbaca tanpa perlu legenda -- ini keputusan komunikasi analisis,
-  bukan sekadar selera.
+  Warna diambil dari citra satelit Sepaku: hijau rimba, putih kabut, dan merah
+  tanah laterit. Laterit dikunci HANYA untuk PPU (wilayah perlakuan) di grafik;
+  tautan memakai hijau supaya tidak meminjam makna itu. Penyangga biru teluk,
+  pembanding abu.
 */
 
 @theme {
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-
-  --color-paper: #f7f3ec;
-  --color-ink: #17140f;
-  --color-muted: #6f665a;
-  --color-rule: #ddd4c6;
-  --color-accent: #c0431a;
-  --color-ring: #2f6b6b;
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
 :root {
-  --paper: #f7f3ec;
-  --paper-raised: #fffdf9;
-  --ink: #17140f;
-  --muted: #6f665a;
-  --rule: #ddd4c6;
+  --paper: #f3f6f4;
+  --paper-raised: #ffffff;
+  --ink: #0e211a;
+  --muted: #4a5a52;
+  --rule: #d2dcd6;
+  --tautan: #0a6847;
 
   /* Rasio kontras terhadap --paper diukur, bukan dikira-kira. WCAG 1.4.11
-     mensyaratkan minimal 3.0 untuk objek grafis seperti garis chart. */
-  --c-inti: #c0431a; /* PPU -- lokasi IKN          | 4.68 */
-  --c-ring: #2f6b6b; /* Balikpapan, Samarinda, Kukar | 5.53 */
-  --c-kontrol: #877e70; /* 6 kab/kota pembanding      | 3.62 (dulu #a8a094 = 2.34, gagal) */
-  --c-provinsi: #4a4238; /* agregat Kaltim           | 8.99 */
+     mensyaratkan minimal 3.0 untuk objek grafis seperti garis chart. Jarak
+     antarwarnanya juga lolos simulasi buta warna (dE terkecil 14). */
+  --c-inti: #c8420c; /* PPU, lokasi IKN              | 4.55 */
+  --c-ring: #1766a6; /* Balikpapan, Samarinda, Kukar | 5.4 */
+  --c-kontrol: #868c80; /* 6 kab/kota pembanding     | 3.2 */
+  --c-provinsi: #33433b; /* agregat Kaltim           | 9.62 */
 }
 
-/* Situs ini SELALU memakai mode terang, termasuk ketika sistem pembaca disetel
-   gelap. Alasannya bukan teknis: latar kertas hangat inilah tampilan yang
-   dipilih untuk tulisan ini, dan versi gelapnya berubah menjadi cokelat tua
-   yang tidak dikehendaki. Karena itu `prefers-color-scheme` sengaja tidak
-   diikuti — kalau nanti ingin mode gelap, tambahkan tombol pilihan eksplisit,
-   jangan kembalikan deteksi otomatisnya. */
+/* Situs ini SELALU memakai mode terang; bagian gelapnya diatur sendiri lewat
+   kelas .malam. Kalau nanti ingin mode gelap, tambahkan tombol pilihan. */
 :root {
   color-scheme: light;
 }
@@ -90,6 +76,15 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip; /* foto .penuh memakai 100vw, yang ikut menghitung lebar scrollbar */
+}
+
+h3 {
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--tautan);
 }
 
 /* Angka selalu tabular supaya kolom tabel tidak goyang antar baris. */
@@ -103,13 +98,14 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 
 /* ---- Chart: SVG hasil build diwarnai dari sini, bukan di-hardcode ---- */
 figure.chart svg {
+  width: 100%;
   max-width: 100%;
   height: auto;
   overflow: visible;
@@ -172,7 +168,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--c-inti);
+  outline: 2px solid var(--tautan);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -181,7 +177,7 @@ summary:focus-visible {
    terlihat), jadi outline fokusnya harus dipindahkan ke label -- tanpa ini
    pengguna keyboard tidak tahu chip mana yang sedang aktif. */
 label:has(input.sr-table:focus-visible) {
-  outline: 2px solid var(--c-inti);
+  outline: 2px solid var(--tautan);
   outline-offset: 2px;
 }
 

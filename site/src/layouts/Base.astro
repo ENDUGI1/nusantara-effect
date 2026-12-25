@@ -91,38 +91,18 @@ const jsonLd = {
       style="position:absolute;left:1rem;top:1rem;">{t("Lompat ke isi", "Skip to content")}</a
     >
 
-    <header
-      style="border-bottom:1px solid var(--rule)"
-      class="sticky top-0 z-10 backdrop-blur"
-    >
-      <div
-        class="mx-auto flex max-w-5xl flex-wrap items-baseline gap-x-6 gap-y-1 px-5 py-3"
-        style="background:color-mix(in srgb, var(--paper) 88%, transparent)"
-      >
-        <a
-          href={rute("beranda")}
-          class="font-[family-name:var(--font-display)] text-lg font-semibold no-underline"
-          style="color:var(--ink)">{nama}</a
-        >
-        <nav class="ml-auto flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <header class="kepala malam">
+      <div class="kepala-isi mx-auto max-w-6xl px-5">
+        <a href={rute("beranda")} class="merek">{nama}</a>
+        <nav class="navigasi" aria-label={t("Menu utama", "Main menu")}>
           {
             nav.map((n) => (
-              <a
-                href={rute(n.h)}
-                aria-current={halaman === n.h ? "page" : undefined}
-                style={`color:${halaman === n.h ? "var(--ink)" : "var(--muted)"};text-decoration:${halaman === n.h ? "underline" : "none"};text-underline-offset:5px`}
-              >
-                {n.label}
-              </a>
+              <a href={rute(n.h)} aria-current={halaman === n.h ? "page" : undefined}>{n.label}</a>
             ))
           }
-          <a href={REPO} rel="noopener" style="color:var(--muted)">GitHub</a>
-          <a
-            href={t(ruteEn, ruteId)}
-            lang={t("en", "id")}
-            hreflang={t("en", "id")}
-            data-ganti-bahasa
-            style="color:var(--c-inti)">{t("English", "Indonesia")}</a
+          <a href={REPO} rel="noopener">GitHub</a>
+          <a href={t(ruteEn, ruteId)} lang={t("en", "id")} hreflang={t("en", "id")} data-ganti-bahasa
+            >{t("English", "Indonesia")}</a
           >
         </nav>
       </div>
@@ -132,29 +112,28 @@ const jsonLd = {
       <slot />
     </main>
 
-    <footer
-      style="border-top:1px solid var(--rule);color:var(--muted)"
-      class="mt-24 py-10 text-sm"
-    >
-      <div class="mx-auto max-w-5xl space-y-3 px-5">
+    <footer class="kaki malam">
+      <div class="kaki-isi mx-auto max-w-6xl px-5">
         <p style="color:var(--ink)">
           {en ? (<>This service uses the API of BPS-Statistics Indonesia (Badan Pusat Statistik).</>) : (<>Layanan ini menggunakan API Badan Pusat Statistik (BPS).</>)}
         </p>
         <p>
           {en ? (<>A non-commercial portfolio project. Every figure comes straight from BPS,
           with nothing imputed. The code and raw data are on
-          <a href={REPO} rel="noopener" style="color:var(--c-inti)">GitHub</a>.</>) : (<>Proyek non-komersial untuk portofolio. Seluruh angka berasal langsung
+          <a href={REPO} rel="noopener">GitHub</a>.</>) : (<>Proyek non-komersial untuk portofolio. Seluruh angka berasal langsung
           dari BPS tanpa imputasi. Kode dan data mentah tersedia di
-          <a href={REPO} rel="noopener" style="color:var(--c-inti)">GitHub</a>.</>)}
+          <a href={REPO} rel="noopener">GitHub</a>.</>)}
         </p>
         <p>
           {en ? (<><b style="color:var(--ink)">Independent analysis.</b> This site is not affiliated
           with, sponsored by, or speaking for the Nusantara Capital City Authority or
-          BPS-Statistics Indonesia. Photos by the Nusantara Capital City Authority; the
+          BPS-Statistics Indonesia. Photos by the Nusantara Capital City Authority and, where credited, Wikimedia
+          Commons contributors; satellite images contain modified Copernicus Sentinel data; the
           Nusantara logo is in the public domain (Wikimedia Commons); boundaries from
           geoBoundaries, CC&nbsp;BY&nbsp;3.0&nbsp;IGO.</>) : (<><b style="color:var(--ink)">Analisis independen.</b> Situs ini tidak berafiliasi
           dengan, tidak disponsori, dan tidak mewakili Otorita Ibu Kota Nusantara maupun
-          Badan Pusat Statistik. Foto oleh Otorita Ibu Kota Nusantara; logo Ibu Kota
+          Badan Pusat Statistik. Foto oleh Otorita Ibu Kota Nusantara dan, bila disebutkan, kontributor Wikimedia
+          Commons; citra satelit memuat data Copernicus Sentinel yang diolah; logo Ibu Kota
           Nusantara berstatus domain publik (Wikimedia Commons); batas wilayah dari
           geoBoundaries, CC&nbsp;BY&nbsp;3.0&nbsp;IGO.</>)}
         </p>

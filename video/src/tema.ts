@@ -1,11 +1,9 @@
 /**
- * Tema video = tema situs: kertas hangat, satu aksen jingga untuk Penajam Paser
- * Utara, teal untuk wilayah penyangga, abu untuk pembanding. Huruf sama:
- * Fraunces (judul/angka) + IBM Plex Sans (teks).
+ * Tema video = tema situs: warnanya dari citra satelit Sepaku. Hijau rimba, putih
+ * kabut, dan laterit khusus untuk Penajam Paser Utara; biru untuk wilayah
+ * penyangga, abu untuk pembanding. Hurufnya Plus Jakarta Sans.
  */
-import { loadFont as muatFraunces } from "@remotion/google-fonts/Fraunces";
-import { loadFont as muatPlex } from "@remotion/google-fonts/IBMPlexSans";
-import { loadFont as muatPlexMono } from "@remotion/google-fonts/IBMPlexMono";
+import { loadFont } from "@remotion/google-fonts/PlusJakartaSans";
 import { getInputProps } from "remotion";
 import narasiId from "./narasi.json";
 import narasiEn from "./narasi-en.json";
@@ -18,22 +16,19 @@ export const t = <T,>(id: T, en: T): T => (EN ? en : id);
 export const FPS = 30;
 
 export const W = {
-  kertas: "#f7f3ec",
-  tinta: "#17140f",
-  redup: "#6f665a",
-  garis: "#ddd4c6",
-  inti: "#c0431a",
-  ring: "#2f6b6b",
-  kontrol: "#877e70",
-  netral: "#cfc7b8",
-  malam: "#17120c",
+  kertas: "#f3f6f4",
+  tinta: "#0e211a",
+  redup: "#4a5a52",
+  garis: "#d2dcd6",
+  inti: "#c8420c",
+  ring: "#1766a6",
+  kontrol: "#868c80",
+  netral: "#c6d1ca",
+  malam: "#0c2a20",
 };
 
-export const F = {
-  display: muatFraunces("normal", { weights: ["600"], subsets: ["latin"] }).fontFamily,
-  teks: muatPlex("normal", { weights: ["400", "500", "600"], subsets: ["latin"] }).fontFamily,
-  mono: muatPlexMono("normal", { weights: ["400", "500"], subsets: ["latin"] }).fontFamily,
-};
+const huruf = loadFont("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin"] }).fontFamily;
+export const F = { display: huruf, teks: huruf };
 
 /** Gaya angka mengikuti bahasa: 20,3 di versi Indonesia, 20.3 di versi Inggris. */
 export const angka = (n: number, d = 1) =>

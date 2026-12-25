@@ -34,7 +34,7 @@ src/narasi.json   durasi + stempel waktu kata per segmen (dari ElevenLabs)
 src/narasi-en.json  sama, untuk versi Inggris
 src/kaltim.json   batas wilayah (salinan site/src/data/kaltim.geojson)
 public/narasi/    tujuh berkas MP3 narasi; versi Inggris di public/narasi/en/
-public/foto/      foto pembuka (Otorita Ibu Kota Nusantara)
+public/foto/      citra satelit pembuka, 2021 dan 2026 (salinan dari assets/)
 ```
 
 ## Membuat ulang

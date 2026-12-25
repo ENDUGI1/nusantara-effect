@@ -66,6 +66,7 @@ BPS Web API → extract → transform → analyze → stress tests → automated
 | Synthetic control | Solved exactly over all 63 subsets of comparison regions, no statistics package |
 | Checks | `periksa_ikn.py` reconciles growth rates with levels, quarters with full years, sectors with totals, and the video narration with the data. [GitHub Actions](.github/workflows/periksa.yml) reruns the pipeline on every push and fails if any output changes, then checks every page for broken links, missing figures, and untranslated text |
 | Website | Astro, with charts drawn as SVG at build time. Four of the six pages ship no JavaScript, and every chart has a table equivalent for screen readers |
+| Satellite images | `citra_ikn.py` builds two cloud-free composites of the capital’s core, 2021 and 2026, from the median of 22–24 Sentinel-2 scenes each |
 | Two languages | English and Indonesian text sit side by side over one set of calculations, so the numbers cannot drift apart |
 | Video | Two-minute narrated explainer built with Remotion from the same data files |
 
@@ -93,7 +94,8 @@ set as `BPS_API_KEY`. Code comments and file names are in Indonesian.
 ## Sources
 
 This service uses the API of BPS-Statistics Indonesia (Badan Pusat Statistik). Photos by
-the Nusantara Capital City Authority; origins and usage terms for every image are in
+the Nusantara Capital City Authority and Wikimedia Commons contributors. Satellite images
+contain modified Copernicus Sentinel data 2021 and 2026. Origins and usage terms for every image are in
 [assets/SUMBER.md](assets/SUMBER.md). Boundaries from geoBoundaries, CC BY 3.0 IGO.
 
 Independent, non-commercial analysis. Not affiliated with the Nusantara Capital City

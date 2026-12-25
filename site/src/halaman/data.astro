@@ -154,15 +154,9 @@ const skema = {
   skema={skema}
   deskripsi={t("Dari mana setiap angka di situs ini berasal, bagaimana cara mengambilnya sendiri, dan apa saja yang tidak bisa disimpulkan darinya. Sumber: BPS Web API.", "Where every figure on this site comes from, how to fetch it yourself, and what cannot be concluded from it. Source: BPS Web API.")}
 >
-  <article class="mx-auto max-w-5xl px-5">
-    <header class="border-b py-16" style="border-color:var(--rule)">
-      <p
-        class="m-0 font-[family-name:var(--font-mono)] text-xs tracking-widest uppercase"
-        style="color:var(--c-inti)"
-      >
-        {t("Transparansi", "Transparency")}
-      </p>
-      <h1 class="mt-3 mb-4 text-4xl md:text-5xl">{t("Data & Metode", "Data & Methods")}</h1>
+  <article class="mx-auto max-w-6xl px-5">
+    <header class="malam">
+      <h1>{t("Data & Metode", "Data & Methods")}</h1>
       <div class="mb-4 flex items-center gap-3">
         <img
           src="/gambar/logo-bps-160.webp"
@@ -187,7 +181,7 @@ const skema = {
     </header>
 
     <!-- ringkasan angka -->
-    <section class="grid gap-px border-y py-0 sm:grid-cols-4" style="border-color:var(--rule)">
+    <section class="grid grid-cols-2 gap-px border-y py-0 sm:grid-cols-4" style="border-color:var(--rule)">
       {
         [
           { n: stats.nTabel, l: t("tabel BPS", "BPS tables") },
@@ -236,7 +230,7 @@ const skema = {
                 <a
                   href={`${REPO}/blob/main/${p.alat}`}
                   rel="noopener"
-                  class="font-[family-name:var(--font-mono)] text-sm"
+                  class="tautan"
                   style="color:var(--ink)"
                 >
                   {p.alat}
@@ -261,13 +255,12 @@ const skema = {
     <section class="py-8">
       <h2 class="mt-0 mb-2 text-2xl">{t("Mereproduksi sendiri", "Reproduce it yourself")}</h2>
       <p class="mt-0 mb-6 max-w-2xl leading-relaxed" style="color:var(--muted)">
-        {en ? (<>Sign up at <a href="https://webapi.bps.go.id" rel="noopener" style="color:var(--c-inti)"
+        {en ? (<>Sign up at <a href="https://webapi.bps.go.id" rel="noopener"
           >webapi.bps.go.id</a
         > to get a token, then call this endpoint. Replace
         <code class="font-[family-name:var(--font-mono)]">{"{TOKEN}"}</code> with your own.</>) : (<>Daftarkan diri di <a
           href="https://webapi.bps.go.id"
-          rel="noopener"
-          style="color:var(--c-inti)">webapi.bps.go.id</a
+          rel="noopener">webapi.bps.go.id</a
         > untuk mendapat token, lalu panggil endpoint ini. Ganti
         <code class="font-[family-name:var(--font-mono)]">{"{TOKEN}"}</code> dengan token sendiri.</>)}
       </p>
@@ -469,8 +462,7 @@ const skema = {
                 <a
                   href={`/unduh/${u.f}`}
                   download
-                  class="font-[family-name:var(--font-mono)] text-sm"
-                  style="color:var(--c-inti)"
+                  class="tautan"
                 >
                   {u.f}
                 </a>
@@ -495,8 +487,7 @@ const skema = {
                 <a
                   href={`${REPO}/blob/main/${s.nama}`}
                   rel="noopener"
-                  class="font-[family-name:var(--font-mono)] text-sm"
-                  style="color:var(--c-inti)"
+                  class="tautan"
                 >
                   {s.nama}
                 </a>

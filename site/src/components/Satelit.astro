@@ -1,0 +1,76 @@
+---
+import { pakaiBahasa } from "../lib/bahasa";
+
+/**
+ * Pembanding citra satelit kawasan inti IKN: 2021 dan 2026.
+ *
+ * Kedua citra adalah komposit median Sentinel-2 (scripts/../../citra_ikn.py):
+ * tiap piksel diambil dari nilai tengah puluhan hari yang tidak berawan, jadi
+ * tidak ada bagian yang digambar atau dirapikan dengan tangan.
+ *
+ * Penggesernya <input type="range"> asli yang membentang di atas gambar, jadi
+ * bisa dipakai dengan keyboard dan pembaca layar. Tanpa JavaScript kedua citra
+ * tetap tampil berdampingan.
+ */
+const { t } = pakaiBahasa(Astro.url);
+const LEBAR = [900, 1760];
+const set = (n: string) => LEBAR.map((w) => `/gambar/satelit-${n}-${w}.webp ${w}w`).join(", ");
+/* Di ponsel gambar dipotong ke tengah, jadi lebar tampilnya melebihi layar. */
+const sizes = "(max-width: 760px) 170vw, 100vw";
+---
+
+<div class="satelit" data-satelit>
+  <img
+    src="/gambar/satelit-2026-1760.webp"
+    srcset={set("2026")}
+    sizes={sizes}
+    width="1760"
+    height="1118"
+    decoding="sync"
+    fetchpriority="high"
+    alt={t(
+      "Citra satelit kawasan inti IKN tahun 2026: jaringan jalan, gedung, dan lahan terbuka di tengah hutan.",
+      "Satellite image of the new capital’s core in 2026: a web of roads, buildings, and cleared land amid forest.",
+    )}
+  />
+  <img
+    class="satelit-lama"
+    src="/gambar/satelit-2021-1760.webp"
+    srcset={set("2021")}
+    sizes={sizes}
+    width="1760"
+    height="1118"
+    decoding="sync"
+    alt={t(
+      "Citra satelit lokasi yang sama tahun 2021: hutan dan beberapa jalan tanah.",
+      "Satellite image of the same place in 2021: forest and a few dirt roads.",
+    )}
+  />
+  <div class="satelit-garis" aria-hidden="true">
+    <span class="satelit-tahun">2021</span>
+    <span class="satelit-gagang">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg>
+    </span>
+    <span class="satelit-tahun">2026</span>
+  </div>
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="36"
+    aria-label={t("Geser untuk membandingkan citra 2021 dan 2026", "Drag to compare the 2021 and 2026 images")}
+  />
+</div>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>("[data-satelit]")) {
+    const geser = el.querySelector("input")!;
+    const pakai = () => {
+      el.dataset.disentuh = "";
+      el.style.setProperty("--g", `${geser.value}%`);
+    };
+    geser.addEventListener("input", pakai);
+    // Peramban mengingat posisi lama setelah halaman dimuat ulang.
+    if (geser.value !== "36") pakai();
+  }
+</script>
