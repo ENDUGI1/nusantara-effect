@@ -19,20 +19,14 @@ const ROOT = resolve(import.meta.dirname, "../../assets");
 const OUT = resolve(import.meta.dirname, "../public/gambar");
 
 const BERKAS = [
-  {
-    sumber: "ikn1.webp",
-    nama: "ikn-sumbu-kebangsaan",
-    lebar: [800, 1400, 2000],
-  },
-  {
-    sumber: "ikn2.jpeg",
-    nama: "ikn-istana-garuda",
-    lebar: [800, 1400],
-  },
-  { sumber: "satelit-2021.webp", nama: "satelit-2021", lebar: [900, 1760], mutu: 66 },
-  { sumber: "satelit-2026.webp", nama: "satelit-2026", lebar: [900, 1760], mutu: 66 },
-  { sumber: "nelayan-mentawir.jpg", nama: "nelayan-mentawir", lebar: [800, 1920] },
-  { sumber: "mahakam-ulu.jpg", nama: "mahakam-ulu", lebar: [800, 1920] },
+  // Foto pembuka, selebar layar: varian 3840 untuk layar 4K dan retina.
+  { sumber: "ikn1.webp", nama: "ikn-sumbu-kebangsaan", lebar: [960, 1440, 1920, 2560, 3840], mutu: 82 },
+  { sumber: "istana-dibangun.jpg", nama: "istana-dibangun", lebar: [960, 1440, 2240], mutu: 82 },
+  // Satu piksel citra = 10 m di tanah; tidak ada varian yang lebih besar dari aslinya.
+  { sumber: "satelit-2021.webp", nama: "satelit-2021", lebar: [900, 1800], mutu: 84, tajam: true },
+  { sumber: "satelit-2026.webp", nama: "satelit-2026", lebar: [900, 1800], mutu: 84, tajam: true },
+  { sumber: "nelayan-mentawir.jpg", nama: "nelayan-mentawir", lebar: [960, 1920, 2880], mutu: 80 },
+  { sumber: "mahakam-ulu.jpg", nama: "mahakam-ulu", lebar: [960, 1440, 2240], mutu: 80 },
   {
     sumber: "Logo_Nusantara.png",
     nama: "logo-nusantara",
@@ -58,8 +52,9 @@ for (const b of BERKAS) {
   }
   for (const w of b.lebar) {
     const tujuan = resolve(OUT, `${b.nama}-${w}.webp`);
-    await sharp(asal)
-      .resize({ width: w, withoutEnlargement: true })
+    const g = sharp(asal).resize({ width: w, withoutEnlargement: true });
+    if (b.tajam) g.sharpen({ sigma: 0.7 });
+    await g
       .webp({ quality: b.mutu ?? (b.transparan ? 90 : 76), alphaQuality: 100 })
       .toFile(tujuan);
     dibuat++;

@@ -2,7 +2,7 @@
   Tata letak dan bagian gelap.
 
   Gagasannya satu: situs ini dilihat dari atas. Hijau tua, putih kabut, dan
-  merah tanah laterit diambil dari citra satelit Sepaku yang membuka halaman.
+  merah tanah laterit diambil dari citra satelit Sepaku di beranda.
 */
 
 /* ===================== PITA GELAP =====================
@@ -112,32 +112,58 @@
 
 /* ===================== PEMBUKA BERANDA ===================== */
 .pahlawan {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: min(calc(100svh - 3.75rem), 1000px);
+  justify-content: flex-end;
+  min-height: clamp(34rem, calc(100svh - 3.75rem), 72rem);
+  overflow: hidden;
+}
+.pahlawan > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Kedua istana tetap terlihat, baik di layar lebar maupun di ponsel. */
+  object-position: 24% 18%;
+}
+.pahlawan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgb(8 30 22 / 0.95) 0%,
+    rgb(8 30 22 / 0.8) 28%,
+    rgb(8 30 22 / 0.3) 52%,
+    transparent 68%
+  );
 }
 .pahlawan-isi {
   display: grid;
-  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  gap: 1.1rem;
   width: 100%;
-  padding-top: clamp(2rem, 5vw, 3.75rem);
-  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  padding-top: 14rem;
 }
 .pahlawan h1 {
   margin: 0;
-  font-size: clamp(2.1rem, 3.95vw, 3.5rem);
-  line-height: 1.08;
+  font-size: clamp(2.1rem, 3.35vw, 3.4rem);
+  line-height: 1.1;
+  text-wrap: balance;
 }
 .pahlawan-isi p {
   margin: 0;
 }
-@media (min-width: 900px) {
-  .pahlawan-isi {
-    grid-template-columns: minmax(0, 8.8fr) minmax(0, 3.2fr);
-    align-items: end;
-  }
+.pahlawan-kredit {
+  padding-top: 1.75rem;
+  padding-bottom: 1.35rem;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
-
 @property --g {
   syntax: "<percentage>";
   inherits: true;
@@ -145,13 +171,16 @@
 }
 .satelit {
   position: relative;
-  flex: 1;
-  min-height: clamp(21rem, 50svh, 40rem);
+  aspect-ratio: 1800 / 1012;
+  min-height: 25rem;
+  width: 100%;
   overflow: hidden;
   background: #17382b;
-  /* Satu gerak saat halaman dibuka: garisnya menyapu dan kota muncul dari hutan.
-     Hanya "backwards", supaya setelah selesai posisinya milik pembaca. */
-  animation: sapu 2.4s cubic-bezier(0.65, 0, 0.2, 1) 0.35s backwards;
+}
+/* Satu gerak saat pertama terlihat: garisnya menyapu dan kota muncul dari hutan.
+   Hanya "backwards", supaya setelah selesai posisinya milik pembaca. */
+.satelit[data-tampak] {
+  animation: sapu 2.4s cubic-bezier(0.65, 0, 0.2, 1) backwards;
 }
 .satelit[data-disentuh] {
   animation: none;
@@ -165,7 +194,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 53% 40%;
+  object-position: 46% 50%;
 }
 .satelit-lama {
   clip-path: inset(0 calc(100% - var(--g)) 0 0);
@@ -200,7 +229,7 @@
 }
 .satelit-tahun {
   position: absolute;
-  bottom: 1.1rem;
+  top: 1.1rem;
   font-size: clamp(1.6rem, 3.4vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -224,12 +253,20 @@
   outline: 3px solid #ff8f5c;
   outline-offset: 3px;
 }
-.satelit-kredit {
-  padding-top: 0.8rem;
-  padding-bottom: 1.1rem;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--muted);
+.bab-satelit {
+  display: grid;
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+  margin-bottom: 2.25rem;
+}
+.bab-satelit h2 {
+  font-size: clamp(1.65rem, 2.9vw, 2.5rem);
+  line-height: 1.13;
+}
+@media (min-width: 900px) {
+  .bab-satelit {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: end;
+  }
 }
 
 /* ===================== KEPALA HALAMAN DALAM ===================== */
@@ -298,8 +335,9 @@ article > section > p.text-lg {
   margin: clamp(3.5rem, 7vw, 6rem) calc(50% - 50vw) 0 !important;
 }
 .penuh img {
-  max-height: 78svh;
+  max-height: 84svh;
   object-fit: cover;
+  object-position: 50% 88%;
 }
 .penuh figcaption {
   max-width: 72rem;

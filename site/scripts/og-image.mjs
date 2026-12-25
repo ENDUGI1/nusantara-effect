@@ -178,9 +178,10 @@ function svg(k, en) {
 }
 
 mkdirSync(OUT, { recursive: true });
-// Kartu beranda memakai citra satelit kawasan inti IKN tahun 2026.
-const citra = await sharp(resolve(ROOT, "assets/satelit-2026.webp"))
-  .extract({ left: 700, top: 180, width: 460, height: 630 })
+// Kartu beranda memakai foto pembuka, dipotong ke kedua istana.
+const citra = await sharp(resolve(ROOT, "assets/ikn1.webp"))
+  .extract({ left: 420, top: 130, width: 1580, height: 2164 })
+  .resize(460, 630)
   .toBuffer();
 const tugas = [false, true].flatMap((en) =>
   Object.entries(kartu(en)).map(([nama, k]) =>

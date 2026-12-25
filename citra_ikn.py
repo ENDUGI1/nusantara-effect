@@ -25,8 +25,10 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 API = "https://planetarycomputer.microsoft.com/api"
-KOTAK = (116.637, -1.010, 116.763, -0.930)  # barat, selatan, timur, utara
-UKURAN = (1760, 1118)
+KOTAK = (116.619, -1.0155, 116.781, -0.9245)  # barat, selatan, timur, utara
+# 18 km dibagi 1800: satu piksel gambar = satu piksel satelit (10 m). Lebih besar dari
+# ini hanya membesarkan, tidak menambah rincian.
+UKURAN = (1800, 1012)
 MAKS_CITRA = 24
 AWAN = [0, 1, 3, 8, 9, 10]  # tanpa data, rusak, bayangan awan, awan, awan, sirus
 KELUARAN = Path(__file__).parent / "assets"

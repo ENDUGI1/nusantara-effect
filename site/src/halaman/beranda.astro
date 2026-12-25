@@ -475,6 +475,16 @@ const konstruksiLain = konstruksiPembanding();
 >
   <!-- HERO SINEMATIK -->
   <section class="pahlawan malam">
+    <img
+      src="/gambar/ikn-sumbu-kebangsaan-1920.webp"
+      srcset={[960, 1440, 1920, 2560, 3840].map((w) => `/gambar/ikn-sumbu-kebangsaan-${w}.webp ${w}w`).join(", ")}
+      sizes="(max-aspect-ratio: 3/2) 100svh, 100vw"
+      width="3840"
+      height="2559"
+      alt={t("Kawasan Sumbu Kebangsaan IKN pada sore hari, dengan Istana Garuda dan Istana Negara di kejauhan serta bangunan perkantoran bertingkat di sisi kanan.", "The National Axis of Indonesia’s new capital in the late afternoon, with the Garuda Palace and the State Palace in the distance and tiered office buildings on the right.")}
+      decoding="sync"
+      fetchpriority="high"
+    />
     <div class="pahlawan-isi mx-auto max-w-6xl px-5">
       <h1>
         {en ? (<>Since Indonesia began building its new capital, the economy around the site has grown 20 percent a year</>) : (<>Sejak IKN dibangun di Sepaku, ekonomi Penajam Paser Utara tumbuh 20 persen
@@ -484,17 +494,9 @@ const konstruksiLain = konstruksiPembanding();
         {en ? (<>Almost all of it came from one sector. And the surge has already stopped.</>) : (<>Hampir seluruhnya dari satu sektor. Dan lonjakan itu sudah berhenti.</>)}
       </p>
     </div>
-    <Satelit />
-    <div class="w-full">
-      <p class="satelit-kredit mx-auto my-0 max-w-6xl px-5">
-        {en ? (<>The core of the new capital, about 14 km across, before and after building began. Land
-        at left was already cleared in 2021. Each image is the median of cloud-free Sentinel-2
-        scenes from March to November. Contains modified Copernicus Sentinel data 2021 and 2026.</>) : (<>Kawasan inti IKN, sekitar 14 km dari barat ke timur, sebelum dan sesudah dibangun. Lahan
-        terbuka di sisi kiri sudah ada pada 2021. Tiap gambar adalah nilai tengah citra Sentinel-2
-        bebas awan dari Maret sampai November. Memuat data Copernicus Sentinel 2021 dan 2026
-        yang diolah.</>)}
-      </p>
-    </div>
+    <p class="pahlawan-kredit mx-auto my-0 w-full max-w-6xl px-5">
+      {t("Sumbu Kebangsaan IKN. Foto: Otorita Ibu Kota Nusantara", "The National Axis of the new capital. Photo: Nusantara Capital City Authority")}
+    </p>
   </section>
 
   <!-- PEMBUKA -->
@@ -715,22 +717,23 @@ const konstruksiLain = konstruksiPembanding();
     </div>
   </section>
 
-  <!-- FOTO + ANGKA KUNCI (rangkuman setelah cerita) -->
+  <!-- CITRA SATELIT + ANGKA KUNCI (rangkuman setelah cerita) -->
   <section class="malam mt-24">
-    <img
-      src="/gambar/ikn-sumbu-kebangsaan-2000.webp"
-      srcset="/gambar/ikn-sumbu-kebangsaan-800.webp 800w, /gambar/ikn-sumbu-kebangsaan-1400.webp 1400w, /gambar/ikn-sumbu-kebangsaan-2000.webp 2000w"
-      sizes="100vw"
-      width="2000"
-      height="1333"
-      alt={t("Kawasan Sumbu Kebangsaan IKN pada sore hari, dengan Istana Garuda dan Istana Negara di kejauhan serta bangunan perkantoran bertingkat di sisi kanan.", "The National Axis of Indonesia’s new capital in the late afternoon, with the Garuda Palace and the State Palace in the distance and tiered office buildings on the right.")}
-      loading="lazy"
-      decoding="async"
-      style="display:block;width:100%;height:auto;max-height:82svh;object-fit:cover;object-position:32% 30%"
-    />
-    <div class="mx-auto max-w-6xl px-5 pt-4 pb-20">
-      <p class="mt-0 mb-14 text-sm" style="color:var(--muted)">
-        {t("Sumbu Kebangsaan IKN. Foto: Otorita Ibu Kota Nusantara", "The National Axis of the new capital. Photo: Nusantara Capital City Authority")}
+    <div class="mx-auto max-w-6xl px-5 pt-20 pb-20">
+      <div class="bab-satelit">
+        <h2 class="m-0">{t("Lima tahun, dilihat dari satelit", "Five years, seen from orbit")}</h2>
+        <p class="m-0 text-lg leading-relaxed" style="color:var(--muted)">
+          {t("Pembangunan itu kelihatan dari atas. Geser garisnya untuk membandingkan kawasan inti IKN pada 2021 dan 2026.", "The construction is visible from above. Drag the line to compare the core of the new capital in 2021 and 2026.")}
+        </p>
+      </div>
+      <Satelit />
+      <p class="mt-3 mb-16 text-sm leading-relaxed" style="color:var(--muted)">
+        {en ? (<>About 18 km across. Some of the bare land at left was already there in 2021. Each image is the
+        median of cloud-free Sentinel-2 scenes from March to November, shown at the satellite’s own
+        resolution of 10 meters per pixel. Contains modified Copernicus Sentinel data 2021 and 2026.</>) : (<>Sekitar 18 km dari barat ke timur. Sebagian lahan terbuka di sisi kiri sudah ada pada 2021.
+        Tiap gambar adalah nilai tengah citra Sentinel-2 bebas awan dari Maret sampai November, dengan
+        resolusi asli satelitnya, 10 meter per piksel. Memuat data Copernicus Sentinel 2021 dan 2026
+        yang diolah.</>)}
       </p>
       <dl class="angka-kunci">
         {
@@ -860,7 +863,7 @@ const konstruksiLain = konstruksiPembanding();
       <Gambar
         penuh
         nama="nelayan-mentawir"
-        lebar={[800, 1920]}
+        lebar={[960, 1920, 2880]}
         rasio={1920 / 1280}
         alt={t("Seorang nelayan mendayung perahu biru di antara hutan bakau.", "A fisherman rowing a blue boat through mangrove forest.")}
         keterangan={t("Nelayan di Mentawir, Kecamatan Sepaku, pada 2018, sebelum lokasi IKN diumumkan.", "A fisherman in Mentawir, Sepaku district, in 2018, before the site of the new capital was announced.")}
@@ -996,9 +999,9 @@ const konstruksiLain = konstruksiPembanding();
         <a href={berkasVideo}>Unduh videonya</a>.</>)}
       </video>
       <p class="mt-2 mb-0 text-sm" style="color:var(--muted)">
-        {en ? (<>Captions are built into the video. The narration uses a synthetic voice. The
-        opening images contain modified Copernicus Sentinel data.</>) : (<>Teks terjemahan sudah tertanam di video. Narasi memakai suara sintetis. Citra
-        pembuka memuat data Copernicus Sentinel yang diolah.</>)}
+        {en ? (<>Captions are built into the video. The narration uses a synthetic voice. Opening
+        photo: Nusantara Capital City Authority.</>) : (<>Teks terjemahan sudah tertanam di video. Narasi memakai suara sintetis. Foto
+        pembuka: Otorita Ibu Kota Nusantara.</>)}
       </p>
       <details class="mt-5">
         <summary class="cursor-pointer text-sm" style="color:var(--tautan)">{t("Baca transkrip", "Read the transcript")}</summary>
